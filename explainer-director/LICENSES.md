@@ -11,3 +11,5 @@
 | projects/pixelfx/assets/*.mp4 | MIT (patch-gg/pixelfx) | rendered by running the repo's own `tools/render.mjs`; the repo credits Hugo Duprez's method |
 | projects/*/assets README screenshots | the repos' own licences | shown as evidence of what the tool looks like |
 | music, voice-over, host art, engine code | ours | generated in this repo |
+| Open Peeps art (assets/peeps.json, option E) | CC0 (Pablo Stanley, openpeeps.com); vector data from @opeepsfun/open-peeps (MIT) | only used if option E is chosen |
+| tools/watch (claude-video /watch skill) | MIT (Bradley Bonanno) | watches a rendered film: frames + transcript |
