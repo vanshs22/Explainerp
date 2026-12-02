@@ -69,8 +69,8 @@ export function makeFrame(tl, sb, A, hostDraw) {
     let cam = 1 + 0.015 * clamp((t - s.t0) / Math.max(1, s.t1 - s.t0));
     for (const p of tl.punches) if (t >= p && t < p + 0.4) cam += 0.02 * (1 - ease.out((t - p) / 0.5));
     ctx.save(); ctx.translate(W / 2, L.stage.y + L.stage.h / 2); ctx.scale(cam, cam); ctx.translate(-W / 2, -(L.stage.y + L.stage.h / 2));
-    for (const b of blocks.filter((b) => t >= b.t0 - 0.001 && t < b.t1 + 0.09).sort((a, b) => a.z - b.z)) {
-      const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0; const inK = ease.out(clamp((lt + e0) / 0.24)); const outK = t > b.t1 ? clamp((t - b.t1) / 0.1) : 0; // e0: the first scene is already on screen at frame 0
+    for (const b of blocks.filter((b) => t >= b.t0 - 0.001 && t < b.t1 + 0.02).sort((a, b) => a.z - b.z)) {
+      const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0; const inK = ease.out(clamp((lt + e0) / 0.24)); const outK = t > b.t1 - 0.08 ? clamp((t - (b.t1 - 0.08)) / 0.1) : 0; // gone by the boundary: two scenes never overlap // e0: the first scene is already on screen at frame 0
       const a = clamp((lt + e0) / 0.1) * (1 - outK); if (a <= 0) continue;
       ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; const px = pushT.some((p) => Math.abs(p - b.t0) < 0.01) ? (1 - inK) * 140 : pushT.some((p) => Math.abs(p - b.t1) < 0.01) ? -outK * 140 : 0; ctx.translate(cx + px, cy + (1 - inK) * 16); const sc = 0.97 + 0.03 * inK; ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
       DEV[b.type](ctx, { lt, ltf: (fi ?? t * 30) / 30 - b.t0, R: b.rect, th, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A });
@@ -80,9 +80,9 @@ export function makeFrame(tl, sb, A, hostDraw) {
     finish(ctx, th, W, H);
     captions(ctx, s, t, th, L, sb.style);
     furniture(ctx, s, t, th, sb, W);
-    if (hostDraw) hostDraw(ctx, fi, th);
     for (const sc of scenes) if (sc.in === 'wipe' && Math.abs(t - sc.t0) < 0.2) { const p = (t - (sc.t0 - 0.2)) / 0.4, x0 = -W * 1.2 + p * W * 2.4; ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x0 + 140, 0); ctx.lineTo(x0 + W * 1.2 + 140, 0); ctx.lineTo(x0 + W * 1.2, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fill(); }
     // transitions: dots wipe is centred on the scene boundary; flash is a white blink
     for (const sc of scenes) { if (sc.in === 'dots') halftone(ctx, sc.t0, t, W, H); if (sc.in === 'flash' && t >= sc.t0 && t < sc.t0 + 0.14) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - (t - sc.t0) / 0.14)})`; ctx.fillRect(0, 0, W, H); } }
+    if (hostDraw) hostDraw(ctx, fi, th); // the host stays on top of every transition
   };
 }

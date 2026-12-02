@@ -304,5 +304,137 @@
    "voice": 98.1,
    "motion": 94.8
   }
+ },
+ {
+  "at": "2026-12-02T12:21:07",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 98.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9
+  }
+ },
+ {
+  "at": "2026-12-02T12:22:12",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 83.4,
+  "scores": {
+   "frames": 65.2,
+   "voice": 98.3,
+   "motion": 90.5
+  }
+ },
+ {
+  "at": "2026-12-02T12:26:16",
+  "stages": [
+   "frames"
+  ],
+  "overall": 65.9,
+  "scores": {
+   "frames": 65.9
+  }
+ },
+ {
+  "at": "2026-12-02T12:27:21",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 98.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9
+  }
+ },
+ {
+  "at": "2026-12-02T12:32:16",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 90.3,
+  "scores": {
+   "frames": 93.1,
+   "voice": 98.3,
+   "motion": 81.6
+  }
+ },
+ {
+  "at": "2026-12-02T12:33:37",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 98.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9
+  }
+ },
+ {
+  "at": "2026-12-02T12:38:06",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 90.3,
+  "scores": {
+   "frames": 93.1,
+   "voice": 98.3,
+   "motion": 81.4
+  }
+ },
+ {
+  "at": "2026-12-02T12:41:51",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 98.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9
+  }
+ },
+ {
+  "at": "2026-12-02T12:46:19",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 90.3,
+  "scores": {
+   "frames": 93.1,
+   "voice": 98.3,
+   "motion": 81.5
+  }
+ },
+ {
+  "at": "2026-12-02T12:46:43",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 94.1,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9,
+   "frames": 93.1,
+   "voice": 98.3,
+   "motion": 81.5
+  }
  }
 ]

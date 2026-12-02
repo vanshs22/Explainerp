@@ -2,7 +2,7 @@
 // node tools/lint.mjs <project>  : checks the DIRECTION (storyboard + timing + host rig) before any pixel is rendered.
 // Overlays that pop in constantly are the most common complaint, so they are counted here. Exit 1 on FAIL.
 import fs from 'node:fs'; import path from 'node:path';
-import { compile } from '../engine/compile.mjs'; import { buildHost, planGestures } from '../engine/host.mjs';
+import { compile } from '../engine/compile.mjs'; import { buildHost, planGestures } from '../engine/host.mjs'; import { buildLeo } from '../engine/leo.mjs';
 const proj = path.resolve(process.argv[2]); const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))); const tm = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json')));
 const tl = compile(sb, tm); const T = tm.scenes[tm.scenes.length - 1].speech_t1; const rows = [];
 const check = (name, value, ok, note = '') => rows.push([ok ? 'ok  ' : 'FAIL', name, value, note]);
@@ -17,17 +17,18 @@ check('bursts (weight >= 6 within 1.2 s)', burst, burst <= 1, bursts.length ? 'a
 const stamps = tl.blocks.filter((b) => b.type === 'stamp').length; check('stamps (slams)', stamps, stamps <= 3, 'a slam is loud; three per film at most');
 check('camera punches', tl.punches.length, tl.punches.length <= 4, 'a punch is a camera thrust; use sparingly');
 // 2. dead air: stretches with no appearance AND no block state event
-const all = [0, ...tl.blocks.flatMap((b) => [b.t0, ...b.ev.map((e) => e.t)]), T].sort((a, b) => a - b); let gmax = 0, gat = 0; for (let i = 0; i + 1 < all.length; i++) if (all[i + 1] - all[i] > gmax) { gmax = all[i + 1] - all[i]; gat = all[i]; }
+const clipT = tl.blocks.filter((b) => b.type === 'clip').flatMap((b) => Array.from({ length: Math.max(0, Math.floor(b.t1 - b.t0)) }, (_, k) => b.t0 + k + 1)); // a playing clip is motion
+  const all = [0, ...tl.blocks.flatMap((b) => [b.t0, ...b.ev.map((e) => e.t)]), ...clipT, T].sort((a, b) => a - b); let gmax = 0, gat = 0; for (let i = 0; i + 1 < all.length; i++) if (all[i + 1] - all[i] > gmax) { gmax = all[i + 1] - all[i]; gat = all[i]; }
 check('longest stretch with no card event', gmax.toFixed(1) + ' s', gmax <= 3.2, `from ${gat.toFixed(1)} s: give the card a state change on a word`);
 // 3. voice
 const words = tm.scenes.reduce((s, x) => s + x.words.length, 0); const wps = words / T; check('words / s', wps.toFixed(2), wps >= 2.8 && wps <= 3.9);
 const mism = tm.scenes.filter((s) => !(s.ph && s.ph.length)).length; check('scenes with phoneme timing', tm.scenes.length - mism + '/' + tm.scenes.length, mism === 0, 'run tools/voice.py with the v1.1 Kokoro model');
 // 4. host
 if (sb.style === 'host') {
-  const host = buildHost(sb, tl, tm, 30); const plan = host.plan; const per = plan.length / T * 60; check('host gestures / min', per.toFixed(1), per <= 14 && per >= 4, 'each one needs a reason (see plan below)');
+  const host = (sb.hostLook === 'leo' ? buildLeo : buildHost)(sb, tl, tm, 30); const plan = host.plan; const per = plan.length / T * 60; check('host gestures / min', per.toFixed(1), per <= 14 && per >= 4, 'each one needs a reason (see plan below)');
   const gaps = plan.slice(1).map((g, i) => g.t - plan[i].t); check('min gap between gestures', Math.min(...gaps).toFixed(1) + ' s', Math.min(...gaps) >= 2.2);
   const F = host.frames; let rest = 0, rev = 0, vmax = 0; const sp = (a, b) => (b - a) * 30;
-  for (let i = 2; i < F.length; i++) { const w = F[i].wmax; if (w < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry']) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
+  for (let i = 2; i < F.length; i++) { const w = F[i].wmax; if (w < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
   check('hands at rest', (rest / F.length * 100).toFixed(0) + ' %', rest / F.length >= 0.45, 'a presenter who gestures all the time looks nervous');
   check('zig-zag reversals / 10 s', (rev / T * 10).toFixed(1), rev / T * 10 <= 2, 'direction flips of a hand during a gesture');
   check('fastest wrist px/s', Math.round(vmax), vmax <= 2300);

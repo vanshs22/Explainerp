@@ -1,81 +1,80 @@
 {
- "reviewer": "agent, looking at review/frames_sheet_*.jpg",
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg (Leo host)",
  "scenes": {
   "s1": {
    "composition": 8,
    "hierarchy": 9,
    "polish": 8,
-   "notes": "counter reaches 244 exactly as the voice says it; montage of the repo's own effects at frame 0"
+   "notes": "244 lands with the montage; Leo opens palms on 'free'"
   },
   "s2": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "card is clear, numbers ringed; flat but readable"
+   "notes": "repo card clear, stars ringed"
   },
   "s3": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "six tiles + 21 categories; icons consistent"
+   "notes": "six tiles + 21 categories"
   },
   "s4": {
    "composition": 8,
-   "hierarchy": 7,
+   "hierarchy": 8,
    "polish": 8,
-   "notes": "real torch rendered by the repo's own code; subject small inside a tall card"
+   "notes": "torch clip makes the 'frame by frame vs a few lines' point"
   },
   "s5": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "default vs new palette side by side makes the claim visible"
+   "notes": "default vs blue side by side"
   },
   "s6": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "code and the effect it produces on one screen"
+   "notes": "code above the effect it makes"
   },
   "s7": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "real brand logos, 2x2 grid, clean"
+   "notes": "logo tiles present from the start, lit per name"
   },
   "s8": {
-   "composition": 8,
+   "composition": 7,
    "hierarchy": 8,
-   "polish": 8,
-   "notes": "fireball impact now lands on 'the hit' (clip offset -1.5 s); chips below"
+   "polish": 7,
+   "notes": "clip still sparse at its settled frame; Leo's explaining hand helps"
   },
   "s9": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "stat + sword combo clip; clip is small"
+   "notes": "61 + sword combo"
   },
   "s10": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "loop arrow and title fit now"
+   "notes": "flow complete, loop visible"
   },
   "s11": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "tone flip to the white board reads as a section change"
+   "notes": "catch section reads, Leo on the white board without the spotlight"
   },
   "s12": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "CTA card legible; one ask"
+   "notes": "one ask, legible"
   }
  },
  "mute_test": {
-  "followable": true,
-  "notes": "with the sound off the captions, cards and clips still carry every step"
+  "followable": true
  }
 }

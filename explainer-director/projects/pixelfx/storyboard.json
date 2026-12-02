@@ -2,7 +2,7 @@
  "style": "host",
  "theme": "black",
  "palette": "violet",
- "hostLook": "kai",
+ "hostLook": "leo",
  "voice": {
   "name": "am_michael",
   "speed": 1.3
@@ -46,7 +46,7 @@
    "id": "s1",
    "sec": "hook",
    "label": "// 00 \u00b7 the hook",
-   "say": "Two hundred forty four pixel effects, all drawn by code, and all of them are free.",
+   "say": "Two hundred forty four pixel effects for your games, all drawn by code, and all free.",
    "blocks": [
     {
      "type": "stat",
@@ -241,7 +241,7 @@
    "id": "s4",
    "sec": "what",
    "label": "// 03 \u00b7 real code",
-   "say": "They're real code, not images. This fire is drawn by the repo's own code.",
+   "say": "Normally you draw a fire like this frame by frame. Here, it is a few lines of code.",
    "blocks": [
     {
      "type": "clip",
@@ -255,7 +255,7 @@
    ],
    "key": [
     "code",
-    "fire"
+    "frame"
    ]
   },
   {
@@ -465,6 +465,7 @@
      ],
      "props": {
       "cols": 2,
+      "ghost": true,
       "items": [
        {
         "t": "Godot",
@@ -526,10 +527,10 @@
      "props": {
       "src": "fireball",
       "crop": [
-       0,
-       120,
-       712,
-       368
+       30,
+       150,
+       520,
+       290
       ],
       "offset": -1.5,
       "tag": "moves/fireball-throw"
@@ -621,10 +622,10 @@
      "props": {
       "src": "sword",
       "crop": [
-       0,
-       90,
-       792,
-       340
+       60,
+       110,
+       540,
+       300
       ],
       "tag": "moves/sword-combo"
      }
@@ -642,6 +643,7 @@
      "slot": "main",
      "props": {
       "title": "// the Claude Code skill",
+      "ghost": true,
       "loop": "repeat",
       "nodes": [
        {

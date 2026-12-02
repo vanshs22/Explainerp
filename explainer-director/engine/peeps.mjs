@@ -2,12 +2,12 @@
 // Composition offsets copied from the package's Effigy.js so heads, faces, beards and glasses land where the artist put them.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 import { Path2D } from '@napi-rs/canvas';
-const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'peeps.json')));
-const HAIR_OFF = { Bun: [-20, -30], LongCurly: [-50, -40], MediumBangs: [-50, 0], Pomp: [40, 0], ShortOne: [40, -10], Afro: [0, 0] };
-const HEAD_OFF = { Explaining: [0, 30], PointingUp: [0, 30] };
-const VB = [184.2162, 210.7875, 940.2703, 1130.5875];
+export const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'peeps.json')));
+export const HAIR_OFF = { Bun: [-20, -30], LongCurly: [-50, -40], MediumBangs: [-50, 0], Pomp: [40, 0], ShortOne: [40, -10], Afro: [0, 0] };
+export const HEAD_OFF = { Explaining: [0, 30], PointingUp: [0, 30] };
+export const VB = [184.2162, 210.7875, 940.2703, 1130.5875];
 const cache = new Map();
-function part(ctx, key, colors) {
+export function part(ctx, key, colors) {
   const p = DATA[key]; if (!p) return;
   for (const s of p.paths) {
     if (s.rect) { ctx.fillStyle = colors[s.fill] || s.fill || colors.__LINE__; ctx.fillRect(...s.rect); continue; }

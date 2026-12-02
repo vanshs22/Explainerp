@@ -42,7 +42,7 @@ export function planGestures(scenes, blocks) {
   scenes.forEach((s) => {
     const manual = new Map((s.host || []).map(([w, g]) => [w.toLowerCase(), g]));
     const w0 = s.words[0].w.toLowerCase().replace(/[^a-z]/g, '');
-    if (NUMW[w0]) add(s.words[0].t0, 'count' + NUMW[w0], 11, 'enumeration');
+    if (NUMW[w0] && /[,.]$/.test(s.words[0].w)) add(s.words[0].t0, 'count' + NUMW[w0], 11, 'enumeration'); // "Two, build." is a step; "Two hundred..." is a number
     if (s.say.includes('?')) add(s.words[0].t0 + 0.05, 'think', 6, 'question');
     let pointed = false, thumb = false;
     s.words.forEach((w) => {

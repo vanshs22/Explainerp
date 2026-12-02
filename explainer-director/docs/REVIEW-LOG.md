@@ -38,3 +38,8 @@ Honest limits after round 7: lip-sync correlation with loudness is 0.39 (visemes
 | my eyes | muzzle-like beard patch on a closed mouth; code scene half empty; fireball clip mostly black | patch only when the mouth is open; real effect clip below the code; crop |
 | my eyes (final frames) | counters ghosted into smeared digits under motion blur; chips grew from a point | counters use the frame time, not sub-frame time; chips fade and rise |
 Final scores: see `projects/pixelfx/review/report.md`.
+
+## Round 9: watch review + new host (Leo)
+Watched with `/watch` (local engine): fixed empty stages before logos and skill steps (ghost slots), scene text overlapping at boundaries (exits end before the boundary), the dot transition over the host (host now drawn last), one-word captions, the acting clip crop, and two script lines (who it is for; "frame by frame vs a few lines of code").
+Host: user chose Leo (Open Peeps) with a face we draw. Bugs found on the way: tongue outline stroked instead of the lip (path state), the chin column notching the jawline (now: mouth over the tuft), a dissolve between poses showing two ghost bodies (now: a cut + settle), an enumeration rule firing on "Two hundred", crossed arms on a friendly question, and three times an inline `//` comment swallowing the code after it (now comments go on their own line).
+Final gates: see `projects/pixelfx/review/report.md`.

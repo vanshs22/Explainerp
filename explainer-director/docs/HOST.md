@@ -1,6 +1,18 @@
-# The host (engine/host.mjs)
+# The host
 
-Not swapped sprites. One rig, all continuous:
+## Leo (default for new films: `"hostLook": "leo"`), chosen by the user
+- **Body, hair, goatee:** Open Peeps drawings by Pablo Stanley (CC0), vector data from `@opeepsfun/open-peeps` (MIT) in `assets/peeps.json`. Arms and hands are an artist's drawings, so they are correct by construction.
+- **One outfit:** the shirt colour is set to ink, which turns four different bust drawings into the same plain black tee: `Tee` (rest), `Explaining` (hand on chest, open palm), `Whatever` (both palms up), `TeeArmsCrossed` (arms crossed).
+- **Face: ours** (`engine/leo.mjs`), drawn in the same ink style so it can move: ink-oval eyes with a catch-light, blinks (and the odd double blink), small saccades, eyes to the card on `point`; thick brows (raise, worry lifts the inner ends, frown drops them plus a crease, think lifts one); the Open Peeps "3" nose; a mouth with 8 visemes driven by the phonemes the voice model reported (closed M/B/P, teeth on lip F/V, teeth S/Z, T/D/N/L, wide EE, open AH, round OO, schwa), scaled by loudness, read 35 ms ahead; happy squint, surprised white eyes. Beard order: full goatee, then the open mouth over its tuft, then the mustache on the top lip.
+- **Gestures to poses:** the shared planner (`planGestures` in `host.mjs`) decides WHEN and WHY; `MAP` in `leo.mjs` turns a gesture into a body pose and a face: explain/count/point -> Explaining; free/present/wow/question -> Whatever with the matching face; warning/"but" -> TeeArmsCrossed with a frown. Rest = Tee. A pose arrives 0.12 s before its word and holds 1-1.6 s.
+- **Pose changes are cuts**, like drawn animation, with a ~2 % stretch that settles in 8 frames. A dissolve was tried and rejected: two half-transparent bodies read as a ghost.
+- **On black boards** a soft paper-coloured light sits behind Leo so the black ink reads.
+- Sheets: `node tools/leo_sheet.mjs <dir>` writes `leo_poses.png` and `leo_faces.png` (expressions + mouth shapes). Current ones: `docs/cast/leo_*.png`.
+- Limits: four arm poses (no finger counting, no pointing up in the same outfit); the head turns only a few degrees; the mouth sits partly under the mustache, so lip-sync is smaller than on a clean-shaven face.
+
+## Rig hosts (`kai`, `mira`; `engine/host.mjs`, `engine/cast.mjs`)
+Continuous IK arms and fingers, same face logic. Kept for films that need counting or pointing gestures. Options shown to the user: `docs/cast/overview.png`.
+
 - **Gestures are events, not a cycle.** `planGestures` (host.mjs) turns the script into [{t, gesture, why}]: the stroke lands on the word `t`; the arm starts rising 0.46-0.62 s before (min-jerk curve), holds 0.8-1.5 s, returns in 0.6 s. Triggers: "One/Two/..." at the start of a scene -> countN; the card ringing or clicking something -> point; free/open/Apache -> thumbs (max 3); but/warning/alpha -> stop (max 2); a question -> think; thousand/million -> wow (max 2); you/your/try in the last scene -> present; a gap > 8 s with no gesture -> open palms on the first word after a comma. At least 2.4 s between gestures; the stronger one wins a clash. `"host":[["word","gesture"]]` in a scene overrides (priority 10).
 - **Arms**: two-bone IK (upper 215, forearm 205 px) with a FIXED elbow side per arm, so the elbow never flips. Arms hang at rest with hands below the frame. No springs, no loudness beat, no idle hand drift.
 - **Face**: blink every 2-5 s, brows and smile follow the gesture, gaze toward the camera by default and toward the card on `point`, one small nod on each gesture.

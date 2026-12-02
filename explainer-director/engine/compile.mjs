@@ -27,7 +27,7 @@ export function compile(sb, timing) {
     for (const b of s.blocks || []) for (const e of b.ev || []) if (typeof e.at === 'string' && !/^s\w+:/.test(e.at) && !/^[+-]?[\d.]+$/.test(e.at) && e.at !== 'start' && e.at !== 'end') keys.add(norm(e.at.split('#')[0].split(/\s+/)[0]));
     const chunks = []; let cur = [];
     s.words.forEach((w, k) => { cur.push({ ...w, key: keys.has(norm(w.w)) }); const last = k === s.words.length - 1; if (/[,.?!:;]$/.test(w.w) || cur.length >= 4 || last) { chunks.push(cur); cur = []; } });
-    for (let k = chunks.length - 1; k > 0; k--) if (chunks[k].length === 1 && chunks[k - 1].length <= 3) { chunks[k - 1].push(...chunks[k]); chunks.splice(k, 1); }
+    for (let k = chunks.length - 1; k > 0; k--) if (chunks[k].length === 1 && chunks[k - 1].length <= 4) { chunks[k - 1].push(...chunks[k]); chunks.splice(k, 1); } // never a one-word caption
     s.chunks = chunks.map((c, k) => ({ words: c, t0: c[0].t0, t1: k + 1 < chunks.length ? chunks[k + 1][0].t0 : s.t1 }));
   }
   const slotRect = (slot) => {

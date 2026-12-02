@@ -16,7 +16,7 @@
     "name": "specificity",
     "score": 100.0,
     "weight": 10,
-    "value": "7 numbers, 6 proper names, 12.1 per 100 words",
+    "value": "7 numbers, 6 proper names, 11.8 per 100 words",
     "note": "numbers and names make claims believable",
     "fix": "add a hard number or a named thing to the vaguest scenes (replace 'fast' with 'in 3 seconds', 'a tool' with its name).",
     "blocker": false
@@ -25,9 +25,9 @@
     "name": "clarity",
     "score": 100.0,
     "weight": 12,
-    "value": "avg 11.0 words/sentence, longest 16, reading grade 5.1, long words 1%",
+    "value": "avg 11.3 words/sentence, longest 16, reading grade 5.2, long words 1%",
     "note": "short spoken sentences, plain words",
-    "fix": "split the longest sentence ('Two hundred forty four pixel effects, all drawn by code, and all of th...') and swap words of 4+ syllables for plain ones.",
+    "fix": "split the longest sentence ('Two hundred forty four pixel effects for your games, all drawn by code...') and swap words of 4+ syllables for plain ones.",
     "blocker": false
    },
    {
@@ -43,7 +43,7 @@
     "name": "pacing",
     "score": 100.0,
     "weight": 10,
-    "value": "3.10 words/s, 53 s, scene words 10-16",
+    "value": "3.16 words/s, 54 s, scene words 10-18",
     "note": "3.0-3.5 words/s, 40-62 s, 6-20 words per scene",
     "fix": "trim scenes over 20 words or merge scenes under 5; aim for 45-60 s.",
     "blocker": false
@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T11:28:58"
+  "at": "2026-12-02T12:46:20"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -115,16 +115,16 @@
     "name": "mute test (text proxy)",
     "score": 100.0,
     "weight": 8,
-    "value": "avg 41% of spoken content words visible; weak scenes: s8, s12",
+    "value": "avg 37% of spoken content words visible; weak scenes: s8, s12",
     "note": "with the sound off a viewer should still get the point",
     "fix": "add a label or chip carrying the key words in: s8, s12.",
     "blocker": false
    },
    {
     "name": "overlay budget",
-    "score": 99.2,
+    "score": 99.5,
     "weight": 14,
-    "value": "12.2 weighted appearances/10 s, 0 bursts (none), 0 stamps, 0 camera punches",
+    "value": "12.1 weighted appearances/10 s, 0 bursts (none), 0 stamps, 0 camera punches",
     "note": "calm: 6-12 appearances per 10 s, no bursts, few stamps and thrusts",
     "fix": "remove or delay one overlay inside each burst; turn a stamp into a state change; delete `punch` entries.",
     "blocker": false
@@ -160,7 +160,7 @@
     "name": "scene length",
     "score": 100.0,
     "weight": 8,
-    "value": "mean 4.5 s; over 6 s: none; under 1.6 s: none",
+    "value": "mean 4.6 s; over 6 s: none; under 1.6 s: none",
     "note": "2-5 s per scene",
     "fix": "split long scenes at a comma; merge the very short ones: .",
     "blocker": false
@@ -176,9 +176,9 @@
    },
    {
     "name": "host",
-    "score": 99.8,
+    "score": 100.0,
     "weight": 10,
-    "value": "10.1 gestures/min, rest 67%, zig-zag 0.0/10 s, peak 2324 px/s, lip lag 1 frames, 17 mouth shapes",
+    "value": "9.0 gestures/min, rest 79%, zig-zag 0.0/10 s, peak 0 px/s, lip lag 1 frames, 18 mouth shapes",
     "note": "few, purposeful gestures; hands at rest; no zig-zag; lips in sync",
     "fix": "remove gestures without a reason; give the hands longer to rise (PREP in host.mjs) or fewer manual cues.",
     "blocker": false
@@ -187,7 +187,7 @@
     "name": "anchoring + dead air",
     "score": 100.0,
     "weight": 8,
-    "value": "longest stretch with no card event 2.3 s (from 40.3s); first visual at 0.00 s",
+    "value": "longest stretch with no card event 2.3 s (from 40.6s); first visual at 0.00 s",
     "note": "a card event every <= 3 s; the hook is on screen at frame 0",
     "fix": "give the card in the quiet stretch an event on a spoken word (zoom, cursor, check, count).",
     "blocker": false
@@ -204,11 +204,11 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T11:28:58"
+  "at": "2026-12-02T12:46:20"
  },
  "frames": {
   "stage": "frames",
-  "score": 93.2,
+  "score": 93.1,
   "dims": [
    {
     "name": "legibility",
@@ -232,7 +232,7 @@
     "name": "hierarchy",
     "score": 100.0,
     "weight": 10,
-    "value": "largest/median text height 1.78",
+    "value": "largest/median text height 1.80",
     "note": "one clearly dominant element per frame",
     "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s4, s5, s6, s8, s9",
     "blocker": false
@@ -241,7 +241,7 @@
     "name": "balance + space",
     "score": 100.0,
     "weight": 10,
-    "value": "coverage 0.49, centre offset 0.03; empty: none; crowded: none",
+    "value": "coverage 0.48, centre offset 0.03; empty: none; crowded: none",
     "note": "content fills 15-70% of the stage and sits near the centre",
     "fix": "fill or enlarge the content in ; trim .",
     "blocker": false
@@ -266,11 +266,11 @@
    },
    {
     "name": "visual review (LLM eyes)",
-    "score": 80.0,
+    "score": 79.7,
     "weight": 30,
-    "value": "12 scenes judged, mean 80; weak: none; mute test: True",
+    "value": "12 scenes judged, mean 80; weak: s8; mute test: True",
     "note": "composition, hierarchy, polish judged 0-10 per scene by looking at the frames",
-    "fix": "fix what the notes say in: . ",
+    "fix": "fix what the notes say in: s8. [s8] clip still sparse at its settled frame; Leo's explaining hand helps",
     "blocker": false
    }
   ],
@@ -278,30 +278,30 @@
    {
     "dim": "visual review (LLM eyes)",
     "score": 80,
-    "fix": "fix what the notes say in: . "
+    "fix": "fix what the notes say in: s8. [s8] clip still sparse at its settled frame; Leo's explaining hand helps"
    }
   ],
   "blockers": [],
-  "at": "2026-12-02T11:29:08"
+  "at": "2026-12-02T12:46:31"
  },
  "voice": {
   "stage": "voice",
-  "score": 98.1,
+  "score": 98.3,
   "dims": [
    {
     "name": "intelligibility (whisper)",
-    "score": 92.9,
+    "score": 93.9,
     "weight": 22,
-    "value": "word error rate 3.6% (4 wrong, 0 missing, 2 extra); s2:'pixelfx'->'hit', s2:'thousand'->'just', s4:'theyre'->'this', s7:'gamemaker'->'part'",
+    "value": "word error rate 3.6% (4 wrong, 0 missing, 2 extra); s2:'pixelfx'->'hit', s2:'thousand'->'just', s7:'gamemaker'->'part', s10:'claude'->'ones'",
     "note": "an independent listener should hear exactly the script",
-    "fix": "change the voice, the spelling or the sentence for: s2:'pixelfx'->'hit', s2:'thousand'->'just', s4:'theyre'->'this', s7:'gamemaker'->'part' (write the word the way it is said, or add a comma for a pause).",
+    "fix": "change the voice, the spelling or the sentence for: s2:'pixelfx'->'hit', s2:'thousand'->'just', s7:'gamemaker'->'part', s10:'claude'->'ones' (write the word the way it is said, or add a comma for a pause).",
     "blocker": false
    },
    {
     "name": "word-time agreement",
     "score": 100.0,
     "weight": 10,
-    "value": "whisper vs model: spread p90 194 ms (offset -50 ms, whisper runs early)",
+    "value": "whisper vs model: spread p90 176 ms (offset -47 ms, whisper runs early)",
     "note": "two independent clocks (whisper itself jitters ~100 ms) agree within 220 ms",
     "fix": "re-run tools/voice.py; if only some words disagree, check their spelling in the script.",
     "blocker": false
@@ -310,7 +310,7 @@
     "name": "loudness",
     "score": 100.0,
     "weight": 14,
-    "value": "-15.0 LUFS integrated, sample peak -2.0 dBFS",
+    "value": "-15.1 LUFS integrated, sample peak -2.0 dBFS",
     "note": "-16..-13 LUFS, peak below -1 dB",
     "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
     "blocker": false
@@ -319,7 +319,7 @@
     "name": "music under voice",
     "score": 100.0,
     "weight": 8,
-    "value": "gaps are -20.3 dB vs speech",
+    "value": "gaps are -20.4 dB vs speech",
     "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
     "fix": "lower `music()` gain in mix.py or the sfx gain.",
     "blocker": false
@@ -328,7 +328,7 @@
     "name": "pitch variety",
     "score": 100.0,
     "weight": 10,
-    "value": "pitch spread 3.7 semitones",
+    "value": "pitch spread 3.6 semitones",
     "note": "2-6 semitones: alive, not shouting, not monotone",
     "fix": "try another voice (voice.name), vary punctuation (question marks, commas), shorten long flat sentences.",
     "blocker": false
@@ -354,19 +354,19 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T11:29:18"
+  "at": "2026-12-02T12:46:41"
  },
  "motion": {
   "stage": "motion",
-  "score": 94.8,
+  "score": 81.5,
   "dims": [
    {
     "name": "rhythm",
-    "score": 89.6,
+    "score": 85.5,
     "weight": 16,
-    "value": "6.4 visible changes/10 s, median gap 1.18 s, max gap 4.4 s, longest still 1.07 s",
+    "value": "7.5 visible changes/10 s, median gap 1.22 s, max gap 4.3 s, longest still 1.47 s",
     "note": "something changes every ~1 s, never a dead second",
-    "fix": "give the quiet stretch a card event, or shorten the sentence: 15-19s, 36-40s, 40-45s",
+    "fix": "give the quiet stretch a card event, or shorten the sentence: 36-41s, 41-45s, 51-55s",
     "blocker": false
    },
    {
@@ -380,16 +380,22 @@
    },
    {
     "name": "event sync",
-    "score": 94.7,
+    "score": 65.2,
     "weight": 22,
-    "value": "14/17 events land within -140..+80 ms of their word (median -63 ms), 0 produce no visible change",
+    "value": "12/17 events land within -140..+80 ms of their word (median -60 ms), 2 produce no visible change",
     "note": "every event is visible and lands on its word",
-    "fix": "check these events: s3_0:pop lag -214ms, s6_1:enter lag -145ms, s12_1:enter lag -155ms.",
+    "fix": "check these events: s3_0:pop lag -197ms, s6_1:enter lag -144ms, s7_1:pop@29.1s, s10_0:node@42.9s, s12_1:enter lag -164ms.",
     "blocker": false
    }
   ],
-  "fixes": [],
+  "fixes": [
+   {
+    "dim": "event sync",
+    "score": 65,
+    "fix": "check these events: s3_0:pop lag -197ms, s6_1:enter lag -144ms, s7_1:pop@29.1s, s10_0:node@42.9s, s12_1:enter lag -164ms."
+   }
+  ],
   "blockers": [],
-  "at": "2026-12-02T11:29:20"
+  "at": "2026-12-02T12:46:43"
  }
 }

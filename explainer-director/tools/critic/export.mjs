@@ -2,7 +2,7 @@
 // node tools/critic/export.mjs <project>  ->  <project>/review/model.json : everything the critics need, with absolute times
 // (scenes, blocks with rects and events, transitions, host plan + rig metrics). The critics read this, not the engine.
 import fs from 'node:fs'; import path from 'node:path';
-import { PALETTES } from '../../engine/theme.mjs'; import { compile } from '../../engine/compile.mjs'; import { buildHost } from '../../engine/host.mjs'; import { blocks as DEV } from '../../engine/devices.mjs';
+import { PALETTES } from '../../engine/theme.mjs'; import { compile } from '../../engine/compile.mjs'; import { buildHost } from '../../engine/host.mjs'; import { buildLeo } from '../../engine/leo.mjs'; import { blocks as DEV } from '../../engine/devices.mjs';
 const proj = path.resolve(process.argv[2]); fs.mkdirSync(path.join(proj, 'review'), { recursive: true });
 const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))); const tm = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json')));
 const tl = compile(sb, tm); const T = tm.scenes[tm.scenes.length - 1].speech_t1;
@@ -15,8 +15,8 @@ const model = {
   punches: tl.punches, sfx: tl.sfx.length, unknownBlocks: tl.blocks.filter((b) => !DEV[b.type]).map((b) => b.type),
 };
 if (sb.style === 'host') {
-  const host = buildHost(sb, tl, tm, 30); const F = host.frames; let rest = 0, rev = 0, vmax = 0; const sp = (a, b) => (b - a) * 30;
-  for (let i = 2; i < F.length; i++) { if (F[i].wmax < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry']) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
+  const host = (sb.hostLook === 'leo' ? buildLeo : buildHost)(sb, tl, tm, 30); const F = host.frames; let rest = 0, rev = 0, vmax = 0; const sp = (a, b) => (b - a) * 30;
+  for (let i = 2; i < F.length; i++) { if (F[i].wmax < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
   const o = tm.env.open, m = F.map((f) => f.mo); const n = Math.min(o.length, m.length, Math.floor(T * 30)); let best = [-9, 0];
   for (let lag = -6; lag <= 6; lag++) { let sa = 0, sb2 = 0, sab = 0, saa = 0, sbb = 0, c = 0; for (let i = 6; i < n - 6; i++) { const a = o[i], b = m[i + lag]; sa += a; sb2 += b; sab += a * b; saa += a * a; sbb += b * b; c++; } const r = (sab - sa * sb2 / c) / Math.sqrt((saa - sa * sa / c) * (sbb - sb2 * sb2 / c)); if (r > best[0]) best = [r, lag]; }
   let sil = 0, open = 0; for (let i = 0; i < n; i++) if (o[i] < 0.02) { sil++; if (m[i] > 0.2) open++; }

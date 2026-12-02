@@ -47,7 +47,7 @@ Pass = every stage >= 75, overall >= 85, no blocker (`docs/CRITICS.md`). Never h
 2. **One sentence = one scene = one persistent card that changes state** on spoken words (`ev` with `at`). Counters count up and land on the spoken number (`dur`), a pen ring marks it once.
 3. **Real evidence beats drawings.** README screenshots in `shot` blocks with `zoom`, `cursor`, one `ring`; zoom until text is >= 30 px on a phone. Real numbers carry their source in `research.json`.
 4. **Sync.** Word and phoneme times come from the TTS model itself (v1.1 Kokoro), so they are exact. Visuals fire 80 ms before their word (`LEAD`), captions 70 ms before. Run `sync_probe.py`: median word-start error must be within +-35 ms.
-5. **Host**: hands rest unless there is a reason. Gesture planner: count N on "One, Two...", point when the card rings/clicks something, thumbs on "free", stop on a warning, think on a question, wow on "thousand/million", present to the viewer at the end. At most one per 2.4 s; rise 0.5-0.6 s, hold on the word, return 0.6 s. Override with `"host":[["word","gesture"]]`. Never invent a gesture to fill silence.
+5. **Host**: `"hostLook": "leo"` (default; hand-drawn body, our face, see docs/HOST.md). Hands rest unless there is a reason. Gesture planner: count N on "One, Two...", point when the card rings/clicks something, thumbs on "free", stop on a warning, think on a question, wow on "thousand/million", present to the viewer at the end. At most one per 2.4 s; rise 0.5-0.6 s, hold on the word, return 0.6 s. Override with `"host":[["word","gesture"]]`. Never invent a gesture to fill silence.
 6. **Mouth**: visemes from the model's phonemes, scaled by loudness. Lint checks lag <= 1 frame and mouth shut in silence.
 7. **Captions**: 2-4 words per chunk, break on punctuation, fade in (no pop), keyword in the pill / serif accent.
 8. **Section changes**: halftone dot wipe (`"in":"dots"`) or a `tone` flip; `flash` is loud, use rarely.
@@ -69,4 +69,5 @@ Icons: all 2,487 lucide icons by name (`flame`, `shield-check`...), brand logos 
 - The visual review is done by the agent looking at frames; a human may disagree. Scores of 8 mean good, not perfect.
 - `shot` coordinates for rings are image-relative guesses; open the frame and move them until the ring sits on the thing.
 
+Watch a finished film: `tools/watch/` (/watch skill, local engine) then `docs/WATCH-REVIEW-pixelfx.md` shows how to turn it into fixes.
 Files: `docs/PLAN-V3.md` (gap analysis + tools adopted), `docs/CRITICS.md`, `engine/` draw code · `tools/` pipeline · `docs/` references · `projects/craft-anything` (host, white) and `projects/craft-board` (board, black), same script (first generation, no critics); `projects/pixelfx` (host, black board, violet palette) is the reference: it passed the critic gates, see its `review/`.
