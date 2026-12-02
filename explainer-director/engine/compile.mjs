@@ -1,6 +1,7 @@
 // storyboard.json + timing.json -> an absolute-time timeline: scenes, caption chunks, blocks with resolved events, sfx cues.
 import { layout } from './theme.mjs';
 
+export const LEAD = 0.08; // seconds. ITU-R BT.1359: viewers notice video LATE by > 45 ms but video early by up to 125 ms, so visuals lead the word
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 const SFX = { count: 'tick', ring: 'pen', slam: 'thud', check: 'ding', step: 'pop', pop: 'pop', node: 'pop', free: 'pop', rate: 'pop', stars: 'tick', line: 'key', punch: 'thud', zoom: 'whoosh', left: 'pop', right: 'pop', meter: 'tick' };
 
@@ -14,9 +15,9 @@ export function compile(sb, timing) {
     if (s === 'start') return sc[si].t0; if (s === 'end') return sc[si].t1;
     if (/^[+-][\d.]+$/.test(s)) return sc[si].t0 + parseFloat(s);
     const [w, nth = 1] = s.split('#'); const key = norm(w); let seen = 0;
-    for (const x of sc[si].words) if (norm(x.w) === key && ++seen === +nth) return x.t0;
+    for (const x of sc[si].words) if (norm(x.w) === key && ++seen === +nth) return x.t0 - LEAD;
     // multi-word phrase "forty seven"
-    const parts = s.split(/\s+/).map(norm); if (parts.length > 1) { for (let i = 0; i + parts.length <= sc[si].words.length; i++) if (parts.every((p, j) => norm(sc[si].words[i + j].w) === p)) return sc[si].words[i].t0; }
+    const parts = s.split(/\s+/).map(norm); if (parts.length > 1) { for (let i = 0; i + parts.length <= sc[si].words.length; i++) if (parts.every((p, j) => norm(sc[si].words[i + j].w) === p)) return sc[si].words[i].t0 - LEAD; }
     throw new Error(`word "${ref}" not found in scene ${sc[si].id}: "${sc[si].words.map((x) => x.w).join(' ')}"`);
   };
   const scenes = sb.scenes.map((s, i) => ({ ...s, i, t0: sc[i].t0, t1: sc[i].t1, words: sc[i].words }));
@@ -43,15 +44,8 @@ export function compile(sb, timing) {
     if (t0 > s.t0 + 0.05 || bi === 0) sfx.push({ t: t0, kind: 'pop', gain: 0.5 });
     ev.forEach((e) => SFX[e.op] && sfx.push({ t: e.t, kind: SFX[e.op], gain: 0.45 }));
   }));
-  scenes.forEach((s) => { if (s.in === 'dots') sfx.push({ t: s.t0 - 0.3, kind: 'whoosh', gain: 0.5 }); if (s.in === 'flash') sfx.push({ t: s.t0, kind: 'thud', gain: 0.5 }); });
+  scenes.forEach((s) => { if (s.in === 'dots') sfx.push({ t: s.t0 - 0.3, kind: 'whoosh', gain: 0.5 }); if (s.in === 'flash') sfx.push({ t: s.t0, kind: 'thud', gain: 0.4 }); });
   const punches = scenes.flatMap((s, si) => (s.punch || []).map((r) => at(r, si)));
-  // self-heal: any stretch > 0.95 s inside a scene with no visual event gets a camera punch on the nearest spoken word
-  scenes.forEach((s) => {
-    const ts = [s.t0, s.t1, ...blocks.filter((b) => b.t0 >= s.t0 - 0.01 && b.t0 < s.t1).flatMap((b) => [b.t0, ...b.ev.map((e) => e.t)]), ...punches.filter((p) => p >= s.t0 && p < s.t1)].sort((a, b) => a - b);
-    for (let i = 0; i + 1 < ts.length; i++) if (ts[i + 1] - ts[i] > 0.95) {
-      const mid = (ts[i] + ts[i + 1]) / 2; const w = s.words.filter((x) => x.t0 > ts[i] + 0.3 && x.t0 < ts[i + 1] - 0.3).sort((a, b) => Math.abs(a.t0 - mid) - Math.abs(b.t0 - mid))[0];
-      const tp = w ? w.t0 : mid; punches.push(tp); sfx.push({ t: tp, kind: 'tick', gain: 0.3 }); ts.splice(i + 1, 0, tp); if (w) i--;
-    }
-  });
+  // no auto-punches: a camera thrust on every quiet second is exactly what distracts. tools/lint.mjs reports quiet stretches instead.
   return { L, scenes, blocks, sfx: sfx.sort((a, b) => a.t - b.t), punches, duration: timing.duration };
 }

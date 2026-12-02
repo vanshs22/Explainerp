@@ -5,7 +5,7 @@
  "hostLook": "kai",
  "voice": {
   "name": "am_michael",
-  "speed": 1.25
+  "speed": 1.3
  },
  "sections": [
   "hook",
@@ -35,7 +35,7 @@
       0,
       0,
       960,
-      420
+      520
      ],
      "props": {
       "lines": [
@@ -58,46 +58,12 @@
      ]
     },
     {
-     "type": "chips",
-     "slot": [
-      0,
-      440,
-      960,
-      130
-     ],
-     "props": {
-      "items": [
-       "app",
-       "website",
-       "game"
-      ],
-      "size": 54
-     },
-     "ev": [
-      {
-       "at": "app,",
-       "op": "pop",
-       "i": 0
-      },
-      {
-       "at": "website,",
-       "op": "pop",
-       "i": 1
-      },
-      {
-       "at": "game,",
-       "op": "pop",
-       "i": 2
-      }
-     ]
-    },
-    {
      "type": "stamp",
      "slot": [
       0,
-      600,
+      560,
       960,
-      280
+      300
      ],
      "props": {
       "text": "100% FREE",
@@ -112,10 +78,6 @@
       }
      ]
     }
-   ],
-   "punch": [
-    "free",
-    "builds"
    ]
   },
   {
@@ -123,6 +85,10 @@
    "sec": "hook",
    "label": "// 01 \u00b7 the repo",
    "say": "It's called Craft Anything, and it hit forty seven thousand stars in just thirty two days.",
+   "key": [
+    "Craft",
+    "Anything,"
+   ],
    "blocks": [
     {
      "type": "repo",
@@ -145,10 +111,6 @@
        "dur": 3.3
       },
       {
-       "at": "Craft",
-       "op": "free"
-      },
-      {
        "at": "stars",
        "op": "ring"
       },
@@ -158,14 +120,6 @@
       }
      ]
     }
-   ],
-   "key": [
-    "Craft",
-    "Anything,"
-   ],
-   "punch": [
-    "forty",
-    "thirty"
    ]
   },
   {
@@ -174,38 +128,7 @@
    "in": "dots",
    "label": "// 02 \u00b7 how it works",
    "say": "So how does it work? Four steps.",
-   "blocks": [
-    {
-     "id": "steps",
-     "type": "steps",
-     "slot": "main",
-     "props": {
-      "items": [
-       {
-        "title": "Study",
-        "sub": "inspect the original"
-       },
-       {
-        "title": "Build",
-        "sub": "an agent writes your version"
-       },
-       {
-        "title": "Check",
-        "sub": "compare it with the original"
-       },
-       {
-        "title": "Ready",
-        "sub": "open it, play it, refine it"
-       }
-      ]
-     }
-    }
-   ],
    "host": [
-    [
-     "start",
-     "think"
-    ],
     [
      "Four",
      "count4"
@@ -214,8 +137,35 @@
    "key": [
     "Four"
    ],
-   "punch": [
-    "Four"
+   "blocks": [
+    {
+     "type": "steps",
+     "slot": "main",
+     "props": {
+      "items": [
+       {
+        "title": "Study",
+        "sub": "inspect the original",
+        "icon": "search"
+       },
+       {
+        "title": "Build",
+        "sub": "an agent writes your version",
+        "icon": "code"
+       },
+       {
+        "title": "Check",
+        "sub": "compare it with the original",
+        "icon": "check"
+       },
+       {
+        "title": "Ready",
+        "sub": "open it, play it, refine it",
+        "icon": "play"
+       }
+      ]
+     }
+    }
    ]
   },
   {
@@ -225,30 +175,16 @@
    "say": "One, study. It inspects the original: its pages, its layout, how it runs.",
    "blocks": [
     {
-     "type": "hero",
-     "slot": [
-      0,
-      0,
-      960,
-      130
-     ],
-     "props": {
-      "lines": [
-       "*1* \u00b7 Study"
-      ],
-      "size": 84
-     }
-    },
-    {
      "type": "shot",
      "slot": [
       0,
-      150,
+      0,
       960,
-      730
+      880
      ],
      "props": {
       "src": "site",
+      "badge": "*1* \u00b7 Study",
       "tag": "real screenshot \u00b7 project README"
      },
      "ev": [
@@ -287,14 +223,6 @@
        "y": 0.665
       },
       {
-       "at": "layout",
-       "op": "ring",
-       "x": 0.32,
-       "y": 0.665,
-       "rx": 0.13,
-       "ry": 0.03
-      },
-      {
        "at": "runs",
        "op": "zoom",
        "fx": 0.88,
@@ -318,30 +246,16 @@
    "say": "Two, build. A coding agent writes a brand new project, in whatever language you ask for.",
    "blocks": [
     {
-     "type": "hero",
-     "slot": [
-      0,
-      0,
-      960,
-      130
-     ],
-     "props": {
-      "lines": [
-       "*2* \u00b7 Build"
-      ],
-      "size": 84
-     }
-    },
-    {
      "type": "shot",
      "slot": [
       0,
-      150,
+      0,
       960,
-      730
+      880
      ],
      "props": {
       "src": "make",
+      "badge": "*2* \u00b7 Build",
       "tag": "real screenshot \u00b7 project README"
      },
      "ev": [
@@ -367,13 +281,6 @@
        "ry": 0.035
       },
       {
-       "at": "brand",
-       "op": "zoom",
-       "fx": 0.5,
-       "fy": 0.2,
-       "z": 1.0
-      },
-      {
        "at": "language",
        "op": "zoom",
        "fx": 0.5,
@@ -385,14 +292,6 @@
        "op": "cursor",
        "x": 0.5,
        "y": 0.77
-      },
-      {
-       "at": "ask",
-       "op": "ring",
-       "x": 0.51,
-       "y": 0.775,
-       "rx": 0.3,
-       "ry": 0.075
       }
      ]
     }
@@ -405,30 +304,10 @@
    "say": "Three, check. It compares your build with the original, and lists whatever doesn't match yet.",
    "blocks": [
     {
-     "type": "hero",
-     "slot": [
-      0,
-      0,
-      960,
-      130
-     ],
-     "props": {
-      "lines": [
-       "*3* \u00b7 Check"
-      ],
-      "size": 84
-     }
-    },
-    {
      "type": "checklist",
-     "slot": [
-      0,
-      150,
-      960,
-      730
-     ],
+     "slot": "main",
      "props": {
-      "title": "// match report (illustrated)",
+      "title": "STEP 3 \u00b7 CHECK  (illustrated)",
       "items": [
        {
         "t": "Layout and spacing"
@@ -463,9 +342,6 @@
       }
      ]
     }
-   ],
-   "punch": [
-    "compares"
    ]
   },
   {
@@ -475,30 +351,16 @@
    "say": "Four, ready. Open it, play it, or ask for changes.",
    "blocks": [
     {
-     "type": "hero",
-     "slot": [
-      0,
-      0,
-      960,
-      130
-     ],
-     "props": {
-      "lines": [
-       "*4* \u00b7 Ready"
-      ],
-      "size": 84
-     }
-    },
-    {
      "type": "shot",
      "slot": [
       0,
-      150,
+      0,
       960,
-      730
+      880
      ],
      "props": {
       "src": "game",
+      "badge": "*4* \u00b7 Ready",
       "tag": "real screenshot \u00b7 project README"
      },
      "ev": [
@@ -546,6 +408,10 @@
    "in": "dots",
    "label": "// 07 \u00b7 is it safe?",
    "say": "By default it works clean room, so it never reads the original's code.",
+   "key": [
+    "clean",
+    "never"
+   ],
    "blocks": [
     {
      "type": "versus",
@@ -617,14 +483,6 @@
       }
      ]
     }
-   ],
-   "key": [
-    "clean",
-    "never"
-   ],
-   "punch": [
-    "clean",
-    "never"
    ]
   },
   {
@@ -632,24 +490,11 @@
    "sec": "safe",
    "label": "// 07 \u00b7 is it safe?",
    "say": "Only what a visitor can see. Deep mode reads everything, for private use.",
-   "blocks": [],
    "key": [
     "visitor",
     "Deep"
    ],
-   "punch": [
-    "Deep"
-   ],
-   "host": [
-    [
-     "start",
-     "stop"
-    ],
-    [
-     "Deep",
-     "balance"
-    ]
-   ]
+   "blocks": []
   },
   {
    "id": "s9",
@@ -663,7 +508,7 @@
       0,
       0,
       960,
-      220
+      200
      ],
      "props": {
       "lines": [
@@ -683,19 +528,34 @@
      "type": "chips",
      "slot": [
       0,
-      250,
+      260,
       960,
       560
      ],
      "props": {
       "items": [
-       "Mac",
-       "Windows",
-       "Linux",
-       "FreeBSD",
-       "Web browser"
+       {
+        "t": "Mac",
+        "icon": "laptop"
+       },
+       {
+        "t": "Windows",
+        "icon": "window"
+       },
+       {
+        "t": "Linux",
+        "icon": "terminal"
+       },
+       {
+        "t": "FreeBSD",
+        "icon": "server"
+       },
+       {
+        "t": "Web browser",
+        "icon": "globe"
+       }
       ],
-      "size": 88
+      "size": 80
      },
      "ev": [
       {
@@ -728,10 +588,62 @@
    ]
   },
   {
+   "id": "s9b",
+   "sec": "catch",
+   "label": "// 09 \u00b7 how fast it moves",
+   "say": "And it moves fast: almost two thousand commits in its first month.",
+   "key": [
+    "thousand",
+    "commits"
+   ],
+   "blocks": [
+    {
+     "type": "chart",
+     "slot": "main",
+     "props": {
+      "title": "// commits per week \u00b7 github api",
+      "bars": [
+       {
+        "l": "Oct 25",
+        "v": 12
+       },
+       {
+        "l": "Nov 1",
+        "v": 472
+       },
+       {
+        "l": "Nov 8",
+        "v": 534
+       },
+       {
+        "l": "Nov 15",
+        "v": 594
+       },
+       {
+        "l": "Nov 22",
+        "v": 194
+       },
+       {
+        "l": "Nov 29",
+        "v": 159
+       }
+      ],
+      "total": "commits",
+      "dur": 2.2
+     },
+     "ev": [
+      {
+       "at": "almost",
+       "op": "grow"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "s10",
    "sec": "catch",
-   "in": "dots",
-   "label": "// 09 \u00b7 under the hood",
+   "label": "// 10 \u00b7 under the hood",
    "say": "It's written almost entirely in Rust, with an Apache license.",
    "blocks": [
     {
@@ -747,17 +659,13 @@
       "value": 98.5,
       "dec": 1,
       "suffix": "% Rust",
-      "sub": "Apache-2.0 license",
-      "dur": 1.1
+      "sub": "",
+      "dur": 1.2
      },
      "ev": [
       {
        "at": "written",
        "op": "count"
-      },
-      {
-       "at": "Rust,",
-       "op": "ring"
       }
      ]
     },
@@ -782,18 +690,21 @@
       }
      ]
     }
-   ],
-   "punch": [
-    "Rust,"
    ]
   },
   {
    "id": "s11",
    "sec": "catch",
    "tone": "white",
-   "in": "flash",
-   "label": "// 10 \u00b7 the catch",
+   "in": "dots",
+   "label": "// 11 \u00b7 the catch",
    "say": "Fair warning. It's early alpha, and it needs your own coding agent, like Claude Code.",
+   "host": [
+    [
+     "Fair",
+     "stop"
+    ]
+   ],
    "blocks": [
     {
      "type": "hero",
@@ -811,7 +722,7 @@
      },
      "ev": [
       {
-       "at": "Fair",
+       "at": "start",
        "op": "line",
        "i": 0
       }
@@ -823,7 +734,7 @@
       0,
       360,
       960,
-      300
+      260
      ],
      "props": {
       "text": "EARLY ALPHA",
@@ -842,16 +753,22 @@
      "type": "chips",
      "slot": [
       0,
-      680,
+      640,
       960,
-      200
+      240
      ],
      "props": {
       "items": [
-       "your own coding agent",
-       "Claude Code"
+       {
+        "t": "your coding agent",
+        "icon": "bolt"
+       },
+       {
+        "t": "Claude Code",
+        "icon": "code"
+       }
       ],
-      "size": 54
+      "size": 52
      },
      "ev": [
       {
@@ -866,27 +783,45 @@
       }
      ]
     }
-   ],
-   "host": [
-    [
-     "Fair",
-     "stop"
-    ],
-    [
-     "needs",
-     "explain"
-    ]
-   ],
-   "punch": [
-    "alpha,"
    ]
   },
   {
    "id": "s12",
    "sec": "catch",
    "in": "dots",
-   "label": "// 11 \u00b7 your turn",
-   "say": "Only rebuild what you're allowed to. And if you try it, tell me what you'd craft first.",
+   "label": "// 12 \u00b7 one rule",
+   "say": "Only rebuild what you're allowed to.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": "main",
+     "props": {
+      "lines": [
+       "Only rebuild what",
+       "you're *allowed* to."
+      ],
+      "size": 100
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "what",
+       "op": "line",
+       "i": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "sec": "catch",
+   "label": "// 13 \u00b7 your turn",
+   "say": "If you try it, tell me what you'd craft first.",
    "blocks": [
     {
      "type": "cta",
@@ -897,7 +832,8 @@
       "type": "a snake game"
      }
     }
-   ]
+   ],
+   "gap": 1.1
   }
  ]
 }

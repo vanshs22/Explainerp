@@ -1,6 +1,7 @@
 // Infographic blocks. draw(ctx, S): S = { lt (local seconds), R {x,y,w,h}, th, p (props), ev (local events [{t,op,...}]), A (loaded images) }
 // A block that is on screen changes state on spoken words (ev) instead of cutting away: that is the whole style.
 import { clamp, lerp, ease, P, rr, drawCover, wrap, pen, ellipsePts, fmt, compact, rng } from './core.mjs';
+import { icon } from './icons.mjs';
 
 const F = (w, s) => `${w} ${s}px Inter`;
 const SERIF = (s) => `italic ${s}px Serif`;
@@ -42,7 +43,7 @@ export const blocks = {
   hero(ctx, S) {
     const { R, th, p, lt } = S; const lines = p.lines; const size = p.size || 108; const lh = size * 1.22;
     const y0 = R.y + R.h / 2 - ((lines.length - 1) * lh) / 2 + size * 0.3;
-    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.34, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 46); const acc = rich(ctx, ln, R.x + R.w / 2, y0 + i * lh, size, th, clamp(k * 1.4)); ctx.restore();
+    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.34, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 22); const acc = rich(ctx, ln, R.x + R.w / 2, y0 + i * lh, size, th, clamp(k * 1.4)); ctx.restore();
       const t0 = (le ? le.t : 0.05 + i * 0.16) + 0.45; acc.forEach(([ax, aw], j) => pen(ctx, [[ax, y0 + i * lh + size * 0.2], [ax + aw * 0.5, y0 + i * lh + size * 0.26], [ax + aw, y0 + i * lh + size * 0.18]], P(lt, t0, 0.45, ease.inOut), { w: 9, color: th.accent, seed: 11 + i + j, wob: 2 })); });
     if (p.sub) { ctx.font = MONO(34); ctx.fillStyle = th.muted; ctx.textAlign = 'center'; ctx.globalAlpha = P(lt, 0.6, 0.3); ctx.fillText(p.sub, R.x + R.w / 2, y0 + lines.length * lh + 20); ctx.globalAlpha = 1; ctx.textAlign = 'left'; }
   },
@@ -97,7 +98,8 @@ export const blocks = {
       const bx = R.x + 36, by = y + h / 2 - 48; ctx.fillStyle = done ? th.good : on ? th.accent : th.border; rr(ctx, bx, by, 96, 96, 28); ctx.fill();
       ctx.fillStyle = on || done ? '#fff' : th.muted; ctx.font = F(900, 56); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (done) mark(ctx, bx + 48, by + 50, 22, 'ok', '#fff', 10); else ctx.fillText(String(i + 1), bx + 48, by + 52);
       ctx.textAlign = 'left'; ctx.fillStyle = th.ink; ctx.font = F(900, 66); ctx.fillText(it.title, R.x + 170, y + (it.sub ? h * 0.36 : h / 2));
-      if (it.sub) { ctx.fillStyle = th.muted; ctx.font = F(600, 42); wrap(ctx, it.sub, R.w - 210).slice(0, 2).forEach((l, j) => ctx.fillText(l, R.x + 170, y + h * 0.66 + j * 46)); }
+      if (it.icon) icon(ctx, it.icon, R.x + R.w - 84, y + h / 2, 34, on ? th.accent : th.border, 7);
+      if (it.sub) { ctx.fillStyle = th.muted; ctx.font = F(600, 42); wrap(ctx, it.sub, R.w - 300).slice(0, 2).forEach((l, j) => ctx.fillText(l, R.x + 170, y + h * 0.66 + j * 46)); }
       ctx.restore();
     });
   },
@@ -105,7 +107,8 @@ export const blocks = {
   // ---- real screenshot in a window, with zoom + pen circle ---------------------------------
   shot(ctx, S) {
     const { R, th, p, lt, A } = S; const im = A[p.src]; if (!im) return;
-    const cw = R.w, ch = Math.min(R.h - 60, cw * (im.height / im.width) + 64); const x = R.x, y = R.y + (R.h - ch) / 2;
+    const top = p.badge ? 120 : 0; const cw = R.w, ch = Math.min(R.h - 60 - top, cw * (im.height / im.width) + 64); const x = R.x, y = R.y + top + (R.h - top - ch) / 2;
+    if (p.badge) rich(ctx, p.badge, R.x + R.w / 2, R.y + 84, 80, th, P(lt, 0.02, 0.2));
     card(ctx, x, y, cw, ch, th, 34, th.card);
     ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 38 + i * 36, y + 32, 11, 0, 7); ctx.fill(); });
     const ix = x + 14, iy = y + 64, iw = cw - 28, ih = ch - 78;
@@ -181,17 +184,29 @@ export const blocks = {
   chips(ctx, S) {
     const { R, th, p, lt } = S; ctx.textBaseline = 'middle'; const size = p.size || 52; ctx.font = F(800, size);
     const rows = []; let row = [], rw = 0; const pad = 40, hh = size * 1.9, gap = 22;
-    p.items.forEach((it, i) => { const w = ctx.measureText(it).width + pad * 2; if (rw + w > R.w && row.length) { rows.push(row); row = []; rw = 0; } row.push({ it, i, w }); rw += w + gap; }); rows.push(row);
+    p.items.forEach((raw, i) => { const it = typeof raw === 'string' ? raw : raw.t; const w = ctx.measureText(it).width + pad * 2 + (raw.icon ? size * 0.8 : 0); if (rw + w > R.w && row.length) { rows.push(row); row = []; rw = 0; } row.push({ it, i, w, ic: raw.icon }); rw += w + gap; }); rows.push(row);
     const y0 = R.y + (R.h - rows.length * (hh + gap)) / 2;
     rows.forEach((r, ri) => { const tw = r.reduce((s, c) => s + c.w + gap, -gap); let x = R.x + (R.w - tw) / 2; r.forEach((c) => {
       const e = evs(S, 'pop').find((e) => e.i === c.i); const t0 = e ? e.t : 0.15 + c.i * 0.18; const k = pop(lt, t0); const y = y0 + ri * (hh + gap);
-      if (k > 0) { ctx.save(); ctx.translate(x + c.w / 2, y + hh / 2); ctx.scale(k, k); ctx.translate(-c.w / 2, -hh / 2); card(ctx, 0, 0, c.w, hh, th, hh / 2); ctx.fillStyle = th.accent; ctx.beginPath(); ctx.arc(pad - 4, hh / 2, 9, 0, 7); ctx.fill(); ctx.fillStyle = th.ink; ctx.font = F(800, size); ctx.fillText(c.it, pad + 14, hh / 2 + 3); ctx.restore(); }
+      if (k > 0) { ctx.save(); ctx.translate(x + c.w / 2, y + hh / 2); ctx.scale(k, k); ctx.translate(-c.w / 2, -hh / 2); card(ctx, 0, 0, c.w, hh, th, hh / 2); if (c.ic) icon(ctx, c.ic, pad + size * 0.3, hh / 2, size * 0.36, th.accent, 6); else { ctx.fillStyle = th.accent; ctx.beginPath(); ctx.arc(pad - 4, hh / 2, 9, 0, 7); ctx.fill(); } ctx.fillStyle = th.ink; ctx.font = F(800, size); ctx.fillText(c.it, c.ic ? pad + size * 0.9 : pad + 14, hh / 2 + 3); ctx.restore(); }
       x += c.w + gap; }); });
+  },
+
+  // ---- bar chart of real numbers (weekly commits, releases...) --------------------------------------------------------------
+  chart(ctx, S) {
+    const { R, th, p, lt } = S; const n = p.bars.length, h = 640, y = R.y + (R.h - h) / 2; card(ctx, R.x, y, R.w, h, th, 44);
+    ctx.textBaseline = 'alphabetic'; ctx.font = MONO(34); ctx.fillStyle = th.muted; ctx.fillText(p.title || '', R.x + 48, y + 64);
+    const t0 = isFinite(when(S, 'grow')) ? when(S, 'grow') : 0.3, dur = p.dur || 1.6, max = Math.max(...p.bars.map((b) => b.v)), bw = (R.w - 96 - (n - 1) * 20) / n, base = y + h - 110, top = y + 230; let tot = 0;
+    p.bars.forEach((b, i) => { const k = ease.out(clamp((lt - t0 - (i / n) * dur * 0.6) / (dur * 0.5))); const bh = (base - top) * (b.v / max) * k; const x = R.x + 48 + i * (bw + 20); tot += b.v * k;
+      ctx.fillStyle = i === n - 1 ? th.accent : th.accent + '99'; rr(ctx, x, base - bh, bw, Math.max(0, bh), 14); ctx.fill();
+      if (k > 0.3) { ctx.fillStyle = th.ink; ctx.font = F(800, 40); ctx.textAlign = 'center'; ctx.fillText(fmt(b.v * k), x + bw / 2, base - bh - 14); }
+      ctx.fillStyle = th.muted; ctx.font = F(600, 32); ctx.textAlign = 'center'; ctx.fillText(b.l, x + bw / 2, base + 50); ctx.textAlign = 'left'; });
+    if (p.total) { ctx.font = F(900, 64); ctx.fillStyle = th.ink; ctx.fillText(fmt(tot), R.x + 48, y + 140); const w = ctx.measureText(fmt(tot)).width; ctx.font = F(700, 40); ctx.fillStyle = th.muted; ctx.fillText(p.total, R.x + 48 + w + 18, y + 140); }
   },
 
   // ---- slam stamp ----------------------------------------------------------------------------
   stamp(ctx, S) {
-    const { R, th, p, lt } = S; const t0 = isFinite(when(S, 'slam')) ? when(S, 'slam') : 0.2; if (lt < t0) return; const k = clamp((lt - t0) / 0.22); const sc = lerp(2.4, 1, ease.out(k)); const col = p.color === 'good' ? th.good : p.color === 'bad' ? th.bad : th.accent;
+    const { R, th, p, lt } = S; const t0 = isFinite(when(S, 'slam')) ? when(S, 'slam') : 0.2; if (lt < t0) return; const k = clamp((lt - t0) / 0.18); const sc = lerp(1.3, 1, ease.out(k)); const col = p.color === 'good' ? th.good : p.color === 'bad' ? th.bad : th.accent;
     ctx.save(); ctx.translate(R.x + R.w / 2 + (p.dx || 0), R.y + R.h / 2 + (p.dy || 0)); ctx.rotate(((p.tilt ?? -6) * Math.PI) / 180); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 3);
     ctx.font = F(900, p.size || 120); const w = ctx.measureText(p.text).width + 90, h = (p.size || 120) * 1.5;
     ctx.fillStyle = th.name === 'black' ? '#0B0B0F' : '#fff'; rr(ctx, -w / 2, -h / 2, w, h, 26); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 14; rr(ctx, -w / 2, -h / 2, w, h, 26); ctx.stroke();

@@ -6,7 +6,7 @@
 
 research.json holds ONLY facts that came from the API or the README, each with its source, so scripts can cite them.
 """
-import json, os, re, sys, urllib.request, urllib.parse, datetime as dt, pathlib
+import json, os, re, sys, time, urllib.request, urllib.parse, datetime as dt, pathlib
 
 API = "https://api.github.com"
 
@@ -26,6 +26,36 @@ def trending(days=30, n=10):
     for r in get(f"{API}/search/repositories?q={q}&sort=stars&order=desc&per_page={n}")["items"]:
         age = max(1, (dt.date.today() - dt.date.fromisoformat(r["created_at"][:10])).days)
         print(f'{r["full_name"]:40} {r["stargazers_count"]:>7} stars  {r["stargazers_count"]//age:>5}/day  {r["language"]}  {(r["description"] or "")[:70]}')
+
+
+def commit_weeks(full):
+    """52 weeks of commit counts (GitHub computes them on first request, so retry). Leading empty weeks are dropped."""
+    for _ in range(5):
+        try:
+            d = get(f"{API}/repos/{full}/stats/commit_activity")
+            if isinstance(d, list) and d:
+                w = [{"week": dt.date.fromtimestamp(x["week"]).isoformat(), "n": x["total"]} for x in d]
+                while w and w[0]["n"] == 0: w.pop(0)
+                return w
+        except Exception:
+            pass
+        time.sleep(3)
+    return []
+
+
+def star_history(full, stars, samples=12):
+    """Needs a token that may read stargazers (GITHUB_TOKEN). Samples the first entry of evenly spaced pages: [(stars_so_far, date)]."""
+    if not os.environ.get("GITHUB_TOKEN"): return []
+    pages = (stars + 99) // 100; out = []
+    for k in range(samples):
+        p = 1 + round(k * (pages - 1) / max(1, samples - 1))
+        try:
+            h = {"User-Agent": "explainer-director", "Accept": "application/vnd.github.star+json", "Authorization": "Bearer " + os.environ["GITHUB_TOKEN"]}
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(f"{API}/repos/{full}/stargazers?per_page=100&page={p}", headers=h), timeout=30).read())
+            out.append({"stars": (p - 1) * 100, "date": d[0]["starred_at"][:10]})
+        except Exception as e:
+            print("star history skipped:", e, file=sys.stderr); return []
+    return out
 
 
 def download(url, path):
@@ -98,6 +128,7 @@ def repo(full, proj):
         "pushed": r["pushed_at"][:10], "license": (r["license"] or {}).get("spdx_id"),
         "language": r["language"], "languages": {k: round(100 * v / tot, 1) for k, v in langs.items()},
         "topics": r.get("topics", []), "homepage": r.get("homepage"),
+        "commits_weekly": commit_weeks(full), "star_history": star_history(full, r["stargazers_count"]),
         "files": files, "readme_images": readme_imgs, "contributors": cav,
         "readme_headings": re.findall(r"^#{1,3}\s+(.+)$", readme, re.M)[:30],
         "readme_code": re.findall(r"```(?:bash|sh|shell|console)?\n(.+?)```", readme, re.S)[:4],

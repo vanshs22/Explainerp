@@ -7,7 +7,7 @@ export const ease = {
   lin: (t) => t,
   out: (t) => 1 - Math.pow(1 - t, 3),
   inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-  back: (t, s = 1.9) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2), // overshoot ~5% at s=1.9
+  back: (t, s = 0.8) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2), // overshoot ~1.5%: settles, does not bounce
   in: (t) => t * t * t,
 };
 // progress of t inside [t0, t0+d], eased, clamped 0..1

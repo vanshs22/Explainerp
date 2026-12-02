@@ -24,13 +24,14 @@ Needs python3, node 18+. `FFMPEG`, `PY`, `KOKORO_DIR` come from `tools/env.sh`.
 ```
 1 research   python3 tools/research.py trending --days 30          # pick a viral repo, or the user names one
              python3 tools/research.py repo owner/name projects/<name>   # research.json + assets/ (avatar, OG card, README images, contributors)
-2 script     write 10-14 scenes of one sentence each (see "Script")
+2 script     write 12-15 scenes of one sentence each (see "Script")
 3 storyboard projects/<name>/storyboard.json   (schema: docs/STORYBOARD.md; working example: projects/craft-anything)
-4 build      tools/build.sh projects/<name> --scale 0.5     # voice -> render -> mix -> final.mp4, about 25 s
-5 measure    $PY tools/qa.py projects/<name>                # FAIL lines are bugs, fix them
-6 look       open qa_sheet_*.jpg, then pull full-size frames (ffmpeg -ss T -frames:v 1) of every scene and read them
-7 fix        edit storyboard / engine, go to 4. Stop only when qa passes AND the frames look right.
-8 final      tools/build.sh projects/<name>   (full 1080x1920, about 90 s)
+4 lint       node tools/lint.mjs projects/<name>            # direction: overlay count, bursts, host gestures, lip-sync (after voice)
+5 build      tools/build.sh projects/<name> --scale 0.5     # voice -> render -> mix -> final.mp4, about 25 s
+6 measure    $PY tools/qa.py projects/<name> && $PY tools/sync_probe.py projects/<name>
+7 look       open qa_sheet_*.jpg, then pull full-size frames (ffmpeg -ss T -frames:v 1) of every scene and read them
+8 fix        edit storyboard / engine, go to 4. Stop only when qa passes AND the frames look right.
+9 final      tools/build.sh projects/<name>   (full 1080x1920, about 90 s)
 ```
 Never show the user a film you have not looked at frame by frame. Files written by a command are visible to the next tool call, not to a parallel one.
 
@@ -40,27 +41,28 @@ Never show the user a film you have not looked at frame by frame. Files written 
 - 3.0-3.9 words/s (TTS speed 1.2-1.25 gives 3.1), one idea per sentence, sentences 8-16 words. Numbers are written as they are spoken in `say` ("forty seven thousand"); the digits live on the card.
 - Every claim has a source in `research.json` (API field or README line). The catch is never skipped (early alpha, needs your own agent, licence limits). If it cannot be shown real, label the card "illustrated".
 
-## Directing rules (each one is measured by `qa.py` or visible in the frames)
-1. **One sentence = one scene = one persistent card that changes state.** Cards enter, then change on spoken words (`ev` with an `at` word), they do not cut away. 3-6 events per card.
-2. **Every number counts up** and ends on the spoken word (`dur` on the event). Circle it with a pen ring after.
-3. **Real evidence beats drawings.** README screenshots go in `shot` blocks with `zoom`, `cursor`, `ring` events at the words that name the thing. Zoom until the text is readable on a phone (>= 30 px at 1080 wide).
-4. **A visual change every 0.6-0.8 s (host) or 1.0 s (board).** The compiler fills any gap > 0.95 s with a camera punch on the nearest word, but a punch is the fallback, not the design: add a real event instead.
-5. **Section changes** use a halftone dot wipe (`"in":"dots"`), a flash (`"in":"flash"`), or a `tone` flip. Within a section, cards swap with the built-in 7-frame blur-scale-overshoot.
-6. **Captions**: 2-4 words per chunk, break on punctuation, keyword in the pill/serif accent. Keywords are the words your events anchor to plus `key`.
-7. **Host** (style `host`): gestures come from the words (`docs/HOST.md`): count1..5 on "one, two...", `point` toward the card on "this/repo", `thumbs` on "free/open source", `stop` on "but/alpha", `think` on a question, `wow` on big numbers. Override per scene with `"host":[["word","gesture"]]`. The host never covers the card or the caption.
-8. **Sound**: voice -14 LUFS, music bed -27 dB ducked under speech, one generated SFX per visual event on its word (`tools/mix.py`).
-9. Check both board colours and, if the film will be re-cut for landscape, the 16:9 crop of the stage (the stage is centred, so it survives).
+## Directing rules (lint.mjs or qa.py measures each one)
+1. **Calm.** One new thing at a time. No camera thrusts, no bouncing pop-ups: entrances are a 0.24 s fade and 16 px rise. Weighted overlay appearances <= 14 per 10 s (calm films sit at 7-11), no burst of 3+ inside 1.2 s, <= 3 stamps, <= 4 punches (default 0).
+2. **One sentence = one scene = one persistent card that changes state** on spoken words (`ev` with `at`). Counters count up and land on the spoken number (`dur`), a pen ring marks it once.
+3. **Real evidence beats drawings.** README screenshots in `shot` blocks with `zoom`, `cursor`, one `ring`; zoom until text is >= 30 px on a phone. Real numbers carry their source in `research.json`.
+4. **Sync.** Word and phoneme times come from the TTS model itself (v1.1 Kokoro), so they are exact. Visuals fire 80 ms before their word (`LEAD`), captions 70 ms before. Run `sync_probe.py`: median word-start error must be within +-35 ms.
+5. **Host**: hands rest unless there is a reason. Gesture planner: count N on "One, Two...", point when the card rings/clicks something, thumbs on "free", stop on a warning, think on a question, wow on "thousand/million", present to the viewer at the end. At most one per 2.4 s; rise 0.5-0.6 s, hold on the word, return 0.6 s. Override with `"host":[["word","gesture"]]`. Never invent a gesture to fill silence.
+6. **Mouth**: visemes from the model's phonemes, scaled by loudness. Lint checks lag <= 1 frame and mouth shut in silence.
+7. **Captions**: 2-4 words per chunk, break on punctuation, fade in (no pop), keyword in the pill / serif accent.
+8. **Section changes**: halftone dot wipe (`"in":"dots"`) or a `tone` flip; `flash` is loud, use rarely.
+9. **Sound**: voice -14 LUFS, pad -27 dB ducked under speech, one soft SFX per visual event.
+10. Check both boards and read `docs/IMPROVEMENT-PLAN.md` before promising features.
 
 ## Device library (`engine/devices.mjs`; ops and props in `docs/STORYBOARD.md`)
 `hero` kinetic title with pen underline on accent words · `repo` real avatar, counting stars/forks, FREE chip, rate pill, pen ring · `stat` counter · `steps` N cards, active one lights · `shot` real screenshot window with zoom, cursor, rings · `terminal` typed commands, progress bar · `checklist` ticks + similarity meter · `versus` two columns, items reveal on words · `chips` pop one by one · `stamp` slam · `avatars` contributor photos · `hub` hub-and-spoke · `cta` comment box typing then Posted.
 Need a new picture? Add one function to `devices.mjs` (draw with `S.lt`, `S.ev`, `S.p`), nothing else changes.
 
-## The measured gate (`tools/qa.py`)
-host: events/10 s >= 8, median gap <= 0.9 s, max gap <= 2.6 s, longest still <= 0.8 s. board: >= 6, <= 1.2, <= 3.0, <= 1.2. Both: >= 80 % of sound cues land within 0.25 s of a visual change, 2.9-3.9 words/s, loudness -16..-12 LUFS, true peak <= -1 dB, stage never empty > 0.6 s, frame 0 has content. The thresholds come from the reference measurements, not taste.
+## The measured gates
+`tools/lint.mjs` (before rendering) and `tools/qa.py` (after). qa: host events/10 s >= 6, median gap <= 1.2 s, max gap <= 3.2 s, longest still <= 1.2 s; board >= 5, <= 1.5, <= 3.5, <= 1.4 (calm on purpose: the first version's tighter limits could only be met with camera thrusts). Both: >= 80 % of sound cues land within 0.25 s of a visual change, 2.9-3.9 words/s, loudness -16..-12 LUFS, true peak <= -1 dB, stage never empty > 0.6 s, frame 0 has content. The thresholds come from the reference measurements, not taste.
 
 ## What this does not do (say so to the user)
-- The voice is Kokoro TTS: clear but synthetic; nobody has listened to it in the authoring sandbox, only measured it. Swap `voice.name` (am_michael, am_puck, af_heart, bm_george...) after a listen.
-- Hands are simplified vector hands (5 independent fingers, no wrist roll in 3D). Faces do not turn more than a few degrees. Lip-sync is loudness + brightness driven, not phoneme driven.
+- The voice is Kokoro TTS: clear but synthetic; nobody has listened to it in the authoring sandbox, only measured it. Swap `voice.name` (am_michael, am_puck, af_heart, bm_george...) after a listen. The file must be the v1.1-release `kokoro-v1.0.onnx` (duration output); the older one has no timings and `voice.py` refuses it.
+- Hands are simplified vector hands (5 independent fingers, no wrist roll in 3D). Faces do not turn more than a few degrees. Lip-sync is phoneme driven (9 mouth shapes), but there is no tongue and no jaw rotation.
 - No live browser: evidence = API data, README images, GitHub's OG card. A faithful page capture needs Chrome on glibc >= 2.35 (this sandbox has 2.34).
 - Music is a generated pad, not a produced track. Replace `music()` in `mix.py` with a licensed file if wanted.
 - `shot` coordinates for rings are image-relative guesses; open the frame and move them until the ring sits on the thing.

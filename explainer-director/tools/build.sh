@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/build.sh <project> [--scale 0.5] [--skip-voice]   voice -> render -> mix -> mux  =>  <project>/final.mp4
-# env: FFMPEG (path, default ffmpeg), PY (python with kokoro-onnx, faster-whisper, soundfile, scipy), KOKORO_DIR
+# env: FFMPEG (path, default ffmpeg), PY (python with kokoro-onnx (v1.1 model), soundfile, scipy), KOKORO_DIR
 set -euo pipefail
 P=$1; shift; HERE=$(cd "$(dirname "$0")" && pwd); [ -f "$HERE/env.sh" ] && source "$HERE/env.sh"; PY=${PY:-python3}; FF=${FFMPEG:-ffmpeg}; export FFMPEG=$FF
 SCALE=1; SKIP=0

@@ -15,3 +15,14 @@ Final (host, white): events/10 s 14.9, median gap 0.63 s, max gap 1.6 s, longest
 Final (board, black): 13.8, all gates `ok`; two quiet stretches (1.3-3.9 s, 37.1-39.2 s) remain under the board limit and are the next thing to enrich.
 
 Open issues seen but not fixed: README screenshots are dark and small, so rings need hand placement; the `repo` card is the only block with real counting data; the host's 'explain' pose reads slightly like a shrug at thumbnail size; nobody listened to the audio.
+
+
+## Round 7 (user review of the first film): five complaints, five root causes
+| complaint | measured cause | fix |
+|---|---|---|
+| "a little delay in captions and pop-ups" | word times came from a speech recogniser (base.en): p90 error 250 ms; visuals also eased in over 0.16-0.3 s; the mp4 audio was fine (+5 ms) | word/phoneme times from the TTS model's own duration output (median error +2 ms after a 30 ms bias fix); visuals lead the word by 80 ms (ITU-R BT.1359: late video is noticed above 45 ms, early video up to 125 ms); entrance 0.24 s, alpha full in 0.1 s |
+| "constant pop-up like a thrust, distracting" | 11 camera punches (auto-filled every gap > 0.95 s), 4 bursts of 3+ overlays inside 1.2 s, 2.4x slam stamps, bouncy entrances, per-word caption pops, and a QA gate that rewarded it | auto-punch removed (0 by default), overshoot 5 % -> 1.5 %, stamp 2.4x -> 1.3x, captions fade only, hook chips removed, step headers merged into the screenshot block, weighted overlay budget in `lint.mjs`, QA gates re-based |
+| "irrelevant hand movements, zig-zag hands" | a cue cycle changed pose every 1.3 s regardless of meaning; hands lifted with loudness (+-26 px jitter); spring overshoot; elbow candidate flipped as wrists moved; peak wrist speed 3,485 px/s | planned gestures only (10 in 59 s, each with a reason), min-jerk arm curves, fixed-handed IK, no beat jitter; lint: 0 zig-zag reversals, peak 2,200 px/s, hands at rest 57 % |
+| "not proper lip sync" | mouth opening = loudness only (flapping), correlation 0.35, 2 frames late | phoneme visemes from the model, 35 ms look-ahead, loudness as gain only; lint: lag 1 frame, mouth open in silence 2 %; beard cut-out so lips are visible |
+| "make a plan, improve all" | - | `docs/IMPROVEMENT-PLAN.md`; shipped now: commit chart (real weekly commits), 16 icons, shot badge, `lint.mjs`, `sync_probe.py` |
+Honest limits after round 7: lip-sync correlation with loudness is 0.39 (visemes are not loudness, so this is expected, but I have not compared against a human-animated reference); gestures have not been judged by a human eye beyond stills; nobody listened to the voice.

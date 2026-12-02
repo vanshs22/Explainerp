@@ -12,6 +12,9 @@ Voice: one TTS call per scene; `speed` 1.2-1.25 gives ~3.1 words/s. `say` is spo
 
 **Word references** (`at`, `until`, `punch`): `"word"` first occurrence, `"word#2"` second, `"s4:word"` in another scene, `"start"`, `"end"`, `"+0.5"` seconds after scene start, or a number. Punctuation and case are ignored. An unknown word stops the build and prints the scene's words.
 
+Icons: star code check search play lock globe laptop window terminal server bolt gear user file eye shield (`engine/icons.mjs`).
+`punch` (camera thrust) exists but is OFF by default and the linter allows 4 per film; prefer a card state change.
+
 **Block**: `slot` is `main | upper | lower | top | bottom` or `[x,y,w,h]` inside the stage (960 x 880). `span:N` keeps the block for N scenes (events can then point into later scenes with `s5:word`). `at`/`until` override its life. Persisting blocks do not re-enter: they change state.
 
 | block | props | ops (`ev.op`) |
@@ -19,12 +22,13 @@ Voice: one TTS call per scene; `speed` 1.2-1.25 gives ~3.1 words/s. `say` is spo
 | hero | lines[] (`*accent*` = serif italic + pen underline), size, sub | `line` i |
 | repo | avatar, owner, name, desc, stars, forks, lang, license, rate | `stars` (dur), `free`, `ring`, `rate` |
 | stat | label, value, from, dur, prefix, suffix, dec, compact, sub | `count`, `ring` |
-| steps | items[{title,sub}] | `step` i |
-| shot | src (asset key), tag | `zoom` {fx,fy,z}, `ring` {x,y,rx,ry}, `cursor` {x,y} (image-relative 0..1) |
+| steps | items[{title,sub,icon}] | `step` i |
+| shot | src (asset key), tag, badge (`*1* · Study` title above the window) | `zoom` {fx,fy,z}, `ring` {x,y,rx,ry}, `cursor` {x,y} (image-relative 0..1) |
 | terminal | lines[{t,k:cmd/out/ok/dim/bar,dur}] | `line` i |
 | checklist | title, items[{t,bad}], meter{label,pct} | `check` i, `meter` |
 | versus | left/right {title,col:accent/good/bad/muted,items[]} | `left`, `right`, `li` i, `ri` i |
-| chips | items[], size | `pop` i |
+| chips | items[] (strings or {t,icon}), size | `pop` i |
+| chart | title, bars[{l,v}], total (unit word), dur | `grow` |
 | stamp | text, color good/bad/accent, tilt, size | `slam` |
 | avatars | files[] (asset keys), label | none (staggered) |
 | hub | center, img, nodes[] | `node` i |

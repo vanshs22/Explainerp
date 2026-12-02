@@ -15,16 +15,15 @@ function captions(ctx, s, t, th, L, style) {
   const ch = s.chunks.find((c) => t >= c.t0 && t < c.t1) || (t >= s.t0 ? null : null); if (!ch) return;
   const host = style === 'host'; const size = host ? 76 : 84; const maxW = L.caption.w;
   ctx.textBaseline = 'alphabetic';
-  const words = ch.words.filter((w) => t >= w.t0 - 0.02); // appears as spoken
-  const meas = (w) => { ctx.font = w.key && !host ? `italic ${size * 1.16}px Serif` : F(800, size); return ctx.measureText(w.w).width + (w.key && host ? 44 : 0); };
+    const meas = (w) => { ctx.font = w.key && !host ? `italic ${size * 1.16}px Serif` : F(800, size); return ctx.measureText(w.w).width + (w.key && host ? 44 : 0); };
   const sp = size * 0.3; const lines = [[]]; let lw = 0;
   ch.words.forEach((w) => { const m = meas(w); if (lw + m > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ w, m }); lw += m + sp; });
   const lh = size * 1.32; const y0 = L.caption.y + (host ? 80 : 120) + (lines.length > 1 ? 14 : 0);
   lines.forEach((ln, li) => {
     const tw = ln.reduce((a, o) => a + o.m + sp, -sp); let x = L.caption.x + (L.caption.w - tw) / 2; const y = y0 + li * lh;
     ln.forEach(({ w, m }) => {
-      const k = ease.back(clamp((t - w.t0) / 0.16)); if (t >= w.t0 - 0.02 && k > 0) {
-        ctx.save(); ctx.translate(x + m / 2, y - size * 0.3); ctx.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k); ctx.globalAlpha = clamp(k * 2); ctx.translate(0, (1 - k) * 14);
+      const k = clamp((t - (w.t0 - 0.07)) / 0.08); if (k > 0) {
+        ctx.save(); ctx.translate(x + m / 2, y - size * 0.3); ctx.globalAlpha = k;
         if (w.key && host) { ctx.fillStyle = th.accent; rr(ctx, -m / 2, -size * 0.74, m, size * 1.18, 22); ctx.fill(); ctx.fillStyle = th.onAccent; ctx.font = F(800, size); ctx.fillText(w.w, -m / 2 + 22, size * 0.3); }
         else { ctx.fillStyle = w.key ? th.accent : th.ink; ctx.font = w.key && !host ? `italic ${size * 1.16}px Serif` : F(800, size); ctx.fillText(w.w, -m / 2, size * 0.3); }
         ctx.restore();
@@ -56,14 +55,13 @@ export function makeFrame(tl, sb, A, hostDraw) {
     const th = ths[s.tone || sb.theme];
     bg(ctx, th, t, W, H);
     // camera: slow push + punches
-    let cam = 1 + 0.02 * clamp((t - s.t0) / Math.max(1, s.t1 - s.t0));
-    for (const p of tl.punches) if (t >= p && t < p + 0.4) cam += (sb.style === 'board' ? 0.07 : 0.045) * (1 - ease.out((t - p) / 0.4));
+    let cam = 1 + 0.015 * clamp((t - s.t0) / Math.max(1, s.t1 - s.t0));
+    for (const p of tl.punches) if (t >= p && t < p + 0.4) cam += 0.02 * (1 - ease.out((t - p) / 0.5));
     ctx.save(); ctx.translate(W / 2, L.stage.y + L.stage.h / 2); ctx.scale(cam, cam); ctx.translate(-W / 2, -(L.stage.y + L.stage.h / 2));
     for (const b of blocks.filter((b) => t >= b.t0 - 0.001 && t < b.t1 + 0.09).sort((a, b) => a.z - b.z)) {
-      const lt = t - b.t0 + (b.t0 < 0.01 ? 0.45 : 0); const fl = Math.sin(t * 1.5 + b.z * 1.7); const inK = ease.back(clamp(lt / 0.3, 0, 1), 1.5); const outK = t > b.t1 ? ease.in(clamp((t - b.t1) / 0.08)) : 0;
-      const a = clamp(lt / 0.16) * (1 - outK); if (a <= 0) continue;
-      ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; ctx.translate(cx, cy + (1 - inK) * 34 - outK * 14 + fl * 5); ctx.rotate(fl * 0.004); const sc = (0.9 + 0.1 * inK) * (1 - 0.04 * outK); ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
-      if (lt < 0.1) ctx.filter = `blur(${(1 - lt / 0.1) * 6}px)`;
+      const lt = t - b.t0 + (b.t0 < 0.01 ? 0.45 : 0); const inK = ease.out(clamp(lt / 0.24)); const outK = t > b.t1 ? clamp((t - b.t1) / 0.1) : 0;
+      const a = clamp(lt / 0.1) * (1 - outK); if (a <= 0) continue;
+      ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; ctx.translate(cx, cy + (1 - inK) * 16); const sc = 0.97 + 0.03 * inK; ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
       DEV[b.type](ctx, { lt, R: b.rect, th, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A });
       ctx.restore();
     }

@@ -1,30 +1,30 @@
 {
  "events / 10 s": {
-  "value": "13.8",
+  "value": "7.6",
   "pass": true
  },
  "median gap s": {
-  "value": "0.67",
+  "value": "1.10",
   "pass": true
  },
  "max gap s": {
-  "value": "2.6",
+  "value": "3.4",
   "pass": true
  },
  "longest still s": {
-  "value": "0.73",
+  "value": "1.23",
   "pass": true
  },
  "sfx synced to a visual change": {
-  "value": "95%",
+  "value": "87%",
   "pass": true
  },
  "words / s": {
-  "value": "3.16",
+  "value": "3.12",
   "pass": true
  },
  "loudness LUFS": {
-  "value": "-15.5",
+  "value": "-15.0",
   "pass": true
  },
  "true peak dB": {
@@ -36,7 +36,7 @@
   "pass": true
  },
  "frame 0 has content": {
-  "value": "29.8",
+  "value": "31.3",
   "pass": true
  }
 }
