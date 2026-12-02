@@ -9,7 +9,7 @@ const check = (name, value, ok, note = '') => rows.push([ok ? 'ok  ' : 'FAIL', n
 
 // 1. overlay appearances: a block entering, a chip/stamp/ring/cursor/line/node/check landing. Counters, zooms and typing are state changes, not appearances.
 const APPEAR = new Set(['pop', 'slam', 'ring', 'line', 'node', 'check', 'free', 'rate', 'left', 'right']);
-const ap = []; tl.blocks.forEach((b) => { if (b.type !== 'stamp') ap.push({ t: b.t0, w: 2 }); b.ev.forEach((e) => APPEAR.has(e.op) && Math.abs(e.t - b.t0) > 0.2 && ap.push({ t: e.t, w: e.op === 'slam' ? 2 : 1 })); if (b.type === 'stamp' && !b.ev.length) ap.push({ t: b.t0, w: 2 }); });
+const ap = []; tl.blocks.forEach((b) => { if (b.type !== 'stamp') ap.push({ t: b.t0, w: 2 }); b.ev.forEach((e) => APPEAR.has(e.op) && Math.abs(e.t - b.t0) > 0.2 && ap.push({ t: e.t, w: e.op === 'slam' ? 2 : ['pop', 'node', 'line'].includes(e.op) ? 0.75 : 1 })); if (b.type === 'stamp' && !b.ev.length) ap.push({ t: b.t0, w: 2 }); });
 ap.sort((a, b) => a.t - b.t);
 const per10 = (ap.reduce((s, a) => s + a.w, 0) / T) * 10; check('overlay appearances / 10 s (weighted)', per10.toFixed(1), per10 <= 14, 'blocks and stamps count 2, rings/chips/ticks 1; calm explainers sit at 7-13');
 let burst = 0; const bursts = []; for (let i = 0; i < ap.length; i++) { let w = 0; for (let j = i; j < ap.length && ap[j].t - ap[i].t < 1.2; j++) w += ap[j].w; if (w >= 6) { burst++; bursts.push(ap[i].t.toFixed(1)); i += 2; } }

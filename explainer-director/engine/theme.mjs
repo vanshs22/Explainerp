@@ -14,14 +14,16 @@ export function registerFonts() {
 
 // One accent per film. Two boards. Everything else is derived so a new accent never breaks contrast.
 const mix = (hex, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
-export function theme(name = 'white', accent = '#E8481C') {
-  if (name === 'black') accent = mix(accent, 0.28); // the same accent, lifted so it keeps contrast on a black board
+export const PALETTES = { ember: ['#E8481C', '#FFB020'], ocean: ['#2F6BFF', '#38D5FF'], forest: ['#16A06B', '#C8F848'], violet: ['#6B4EFF', '#FF5ACD'], amber: ['#E89A0C', '#E8481C'], rose: ['#E5486E', '#FFB020'], teal: ['#0E9F8E', '#2F6BFF'] };
+export function theme(name = 'white', accent = '#E8481C', accent2) {
+  if (name === 'black') { accent = mix(accent, 0.28); if (accent2) accent2 = mix(accent2, 0.1); } // the same accent, lifted so it keeps contrast on a black board
+  accent2 = accent2 || accent;
   const white = {
-    name, accent, bg: '#FAF7F2', dot: '#E7E1D6', ink: '#141413', muted: '#7D786E', card: '#FFFFFF', border: '#ECE6DA',
+    name, accent, accent2, bg: '#FAF7F2', dot: '#E7E1D6', ink: '#141413', muted: '#7D786E', card: '#FFFFFF', border: '#ECE6DA',
     shadow: 'rgba(60,40,20,0.16)', good: '#2F9E5B', bad: '#D8432F', soft: accent + '1F', onAccent: '#FFFFFF', glow: accent + '14', code: '#16161A', codeInk: '#E9E7E1',
   };
   const black = {
-    name, accent, bg: '#0B0B0F', dot: '#1A1B22', ink: '#F4F2EC', muted: '#8E9099', card: '#15161D', border: '#262833',
+    name, accent, accent2, bg: '#0B0B0F', dot: '#1A1B22', ink: '#F4F2EC', muted: '#8E9099', card: '#15161D', border: '#262833',
     shadow: 'rgba(0,0,0,0.55)', good: '#4ADE80', bad: '#FF5A4E', soft: accent + '26', onAccent: '#0B0B0F', glow: accent + '30', code: '#0E0F14', codeInk: '#E9E7E1',
   };
   return name === 'black' ? black : white;

@@ -26,3 +26,15 @@ Open issues seen but not fixed: README screenshots are dark and small, so rings 
 | "not proper lip sync" | mouth opening = loudness only (flapping), correlation 0.35, 2 frames late | phoneme visemes from the model, 35 ms look-ahead, loudness as gain only; lint: lag 1 frame, mouth open in silence 2 %; beard cut-out so lips are visible |
 | "make a plan, improve all" | - | `docs/IMPROVEMENT-PLAN.md`; shipped now: commit chart (real weekly commits), 16 icons, shot badge, `lint.mjs`, `sync_probe.py` |
 Honest limits after round 7: lip-sync correlation with loudness is 0.39 (visemes are not loudness, so this is expected, but I have not compared against a human-animated reference); gestures have not been judged by a human eye beyond stills; nobody listened to the voice.
+
+## Round 8: critics, second topic (patch-gg/pixelfx)
+| found by | what | fix |
+|---|---|---|
+| motion critic (event sync) | every event in scene 1 fired 0.45 s early: a frame-0 helper shifted the local clock of the first scene's blocks | the offset now only advances the entrance animation; `"start"` in scene 1 resolves to -0.35 s |
+| script critic | "every one" is heard as "everyone", "pixel art effects" as "pixel artifacts" | reworded the hook; `pronounce` respells "pixelfx" for the voice |
+| whisper | heard "pixelfx" as "pixels" | respelled "pixel F X" for the voice only |
+| storyboard critic | 3 bursts of overlays at scene starts, dead air in the CTA, 3 identical transitions, numbers spoken but not on a card, tone flip back to black with no transition | blocks delayed to their words, CTA typing on "me", varied transitions (dots, push, wipe), age on the repo card, tone kept white to the end |
+| frames critic (OCR) | clipped code line, tag text cut, labels under 30 px, loop label at the frame edge | wrapped code, centred tags, larger labels, flow narrowed |
+| my eyes | muzzle-like beard patch on a closed mouth; code scene half empty; fireball clip mostly black | patch only when the mouth is open; real effect clip below the code; crop |
+| my eyes (final frames) | counters ghosted into smeared digits under motion blur; chips grew from a point | counters use the frame time, not sub-frame time; chips fade and rise |
+Final scores: see `projects/pixelfx/review/report.md`.

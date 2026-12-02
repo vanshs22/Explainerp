@@ -1,0 +1,81 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg",
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "counter reaches 244 exactly as the voice says it; montage of the repo's own effects at frame 0"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "card is clear, numbers ringed; flat but readable"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "six tiles + 21 categories; icons consistent"
+  },
+  "s4": {
+   "composition": 8,
+   "hierarchy": 7,
+   "polish": 8,
+   "notes": "real torch rendered by the repo's own code; subject small inside a tall card"
+  },
+  "s5": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "default vs new palette side by side makes the claim visible"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "code and the effect it produces on one screen"
+  },
+  "s7": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "real brand logos, 2x2 grid, clean"
+  },
+  "s8": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "fireball impact now lands on 'the hit' (clip offset -1.5 s); chips below"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "stat + sword combo clip; clip is small"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "loop arrow and title fit now"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tone flip to the white board reads as a section change"
+  },
+  "s12": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "CTA card legible; one ask"
+  }
+ },
+ "mute_test": {
+  "followable": true,
+  "notes": "with the sound off the captions, cards and clips still carry every step"
+ }
+}

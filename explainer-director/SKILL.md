@@ -18,22 +18,23 @@ Two styles, one engine. Pick one per film; both come in a white or a black board
 ```
 tools/setup.sh && source tools/env.sh      # venv, node deps, Kokoro voice model (about 3 min)
 ```
-Needs python3, node 18+. `FFMPEG`, `PY`, `KOKORO_DIR` come from `tools/env.sh`.
+Needs python3, node 18+. The voice model must be the v1.1-release file (duration output); setup downloads it. `FFMPEG`, `PY`, `KOKORO_DIR` come from `tools/env.sh`.
 
-## The loop (do not skip steps, do not skip the looking)
+## The loop (the critics gate it; do not skip the looking)
 ```
-1 research   python3 tools/research.py trending --days 30          # pick a viral repo, or the user names one
-             python3 tools/research.py repo owner/name projects/<name>   # research.json + assets/ (avatar, OG card, README images, contributors)
-2 script     write 12-15 scenes of one sentence each (see "Script")
-3 storyboard projects/<name>/storyboard.json   (schema: docs/STORYBOARD.md; working example: projects/craft-anything)
-4 lint       node tools/lint.mjs projects/<name>            # direction: overlay count, bursts, host gestures, lip-sync (after voice)
-5 build      tools/build.sh projects/<name> --scale 0.5     # voice -> render -> mix -> final.mp4, about 25 s
-6 measure    $PY tools/qa.py projects/<name> && $PY tools/sync_probe.py projects/<name>
-7 look       open qa_sheet_*.jpg, then pull full-size frames (ffmpeg -ss T -frames:v 1) of every scene and read them
-8 fix        edit storyboard / engine, go to 4. Stop only when qa passes AND the frames look right.
-9 final      tools/build.sh projects/<name>   (full 1080x1920, about 90 s)
+1 research   python3 tools/research.py trending --days 30            # pick a viral repo, or the user names one
+             python3 tools/research.py repo owner/name projects/<name>   # research.json + assets/ (avatar, OG card, README images, weekly commits)
+             run the repo's own demo/tools when it has them (pixelfx: node tools/render.mjs fire/torch --mp4) -> real clips as assets
+2 script     write 12-15 scenes of one sentence each (see "Script"); `pronounce` respells brand words for the voice only
+3 storyboard projects/<name>/storyboard.json (docs/STORYBOARD.md); a generator script keeps it readable (projects/pixelfx/make_storyboard.py)
+4 PRE gate   python tools/critic/critic.py projects/<name> --pre      # script + storyboard scores, ranked fixes, BEFORE any render
+5 build      tools/build.sh projects/<name> --scale 0.5               # voice -> PRE gate -> render -> mix -> mux -> POST critics
+6 LOOK       open projects/<name>/review/frames_sheet_*.jpg, write review/visual.json (docs/CRITICS.md), pull full-size frames of the scenes you doubt
+7 POST gate  python tools/critic/critic.py projects/<name> --post     # frames (OCR) + voice (whisper) + motion; read review/report.md
+8 fix        edit storyboard/engine for the top item of the fix list, go to 4. Repeat until the gate passes AND the frames look right.
+9 final      tools/build.sh projects/<name> --skip-voice              # full 1080x1920, 3-sample motion blur, about 5 min; critics run again
 ```
-Never show the user a film you have not looked at frame by frame. Files written by a command are visible to the next tool call, not to a parallel one.
+Pass = every stage >= 75, overall >= 85, no blocker (`docs/CRITICS.md`). Never hand over a film whose last report is a FAIL or whose `visual.json` is older than the last visual change.
 
 ## Script (what the references do)
 - First word at 0.00 s, no greeting. The promise is on screen in frame 0: a number, a rule-break, "9 repos", "10x faster".
@@ -54,8 +55,8 @@ Never show the user a film you have not looked at frame by frame. Files written 
 10. Check both boards and read `docs/IMPROVEMENT-PLAN.md` before promising features.
 
 ## Device library (`engine/devices.mjs`; ops and props in `docs/STORYBOARD.md`)
-`hero` kinetic title with pen underline on accent words · `repo` real avatar, counting stars/forks, FREE chip, rate pill, pen ring · `stat` counter · `steps` N cards, active one lights · `shot` real screenshot window with zoom, cursor, rings · `terminal` typed commands, progress bar · `checklist` ticks + similarity meter · `versus` two columns, items reveal on words · `chips` pop one by one · `stamp` slam · `avatars` contributor photos · `hub` hub-and-spoke · `cta` comment box typing then Posted.
-Need a new picture? Add one function to `devices.mjs` (draw with `S.lt`, `S.ev`, `S.p`), nothing else changes.
+`clip` real animated pictures (mp4/gif frames, pixel art stays crisp, `crop`) · `code` window with typed lines and a lit line · `tiles` icon/logo tiles with counts · `flow` vertical steps with a return loop · `chart` bars of real numbers · `hero` kinetic title with pen underline on accent words · `repo` real avatar, counting stars/forks, FREE chip, rate pill, pen ring · `stat` counter · `steps` N cards, active one lights · `shot` real screenshot window with zoom, cursor, rings · `terminal` typed commands, progress bar · `checklist` ticks + similarity meter · `versus` two columns, items reveal on words · `chips` pop one by one · `stamp` slam · `avatars` contributor photos · `hub` hub-and-spoke · `cta` comment box typing then Posted.
+Icons: all 2,487 lucide icons by name (`flame`, `shield-check`...), brand logos from simple-icons by name (`rust`, `godot`, `github`). Need a new picture? Add one function to `devices.mjs` (draw with `S.lt`, `S.ev`, `S.p`), nothing else changes.
 
 ## The measured gates
 `tools/lint.mjs` (before rendering) and `tools/qa.py` (after). qa: host events/10 s >= 6, median gap <= 1.2 s, max gap <= 3.2 s, longest still <= 1.2 s; board >= 5, <= 1.5, <= 3.5, <= 1.4 (calm on purpose: the first version's tighter limits could only be met with camera thrusts). Both: >= 80 % of sound cues land within 0.25 s of a visual change, 2.9-3.9 words/s, loudness -16..-12 LUFS, true peak <= -1 dB, stage never empty > 0.6 s, frame 0 has content. The thresholds come from the reference measurements, not taste.
@@ -64,7 +65,8 @@ Need a new picture? Add one function to `devices.mjs` (draw with `S.lt`, `S.ev`,
 - The voice is Kokoro TTS: clear but synthetic; nobody has listened to it in the authoring sandbox, only measured it. Swap `voice.name` (am_michael, am_puck, af_heart, bm_george...) after a listen. The file must be the v1.1-release `kokoro-v1.0.onnx` (duration output); the older one has no timings and `voice.py` refuses it.
 - Hands are simplified vector hands (5 independent fingers, no wrist roll in 3D). Faces do not turn more than a few degrees. Lip-sync is phoneme driven (9 mouth shapes), but there is no tongue and no jaw rotation.
 - No live browser: evidence = API data, README images, GitHub's OG card. A faithful page capture needs Chrome on glibc >= 2.35 (this sandbox has 2.34).
-- Music is a generated pad, not a produced track. Replace `music()` in `mix.py` with a licensed file if wanted.
+- Music is generated (pad, soft kick/hat, bass), not a produced track; UI sounds are real CC0 recordings (Kenney). Replace `music()` in `mix.py` with a licensed file if wanted.
+- The visual review is done by the agent looking at frames; a human may disagree. Scores of 8 mean good, not perfect.
 - `shot` coordinates for rings are image-relative guesses; open the frame and move them until the ring sits on the thing.
 
-Files: `engine/` draw code · `tools/` pipeline · `docs/` references · `projects/craft-anything` (host, white) and `projects/craft-board` (board, black), same script, both with `final.mp4` and QA sheets.
+Files: `docs/PLAN-V3.md` (gap analysis + tools adopted), `docs/CRITICS.md`, `engine/` draw code · `tools/` pipeline · `docs/` references · `projects/craft-anything` (host, white) and `projects/craft-board` (board, black), same script (first generation, no critics); `projects/pixelfx` (host, black board, violet palette) is the reference: it passed the critic gates, see its `review/`.

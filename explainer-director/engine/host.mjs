@@ -49,7 +49,7 @@ export function planGestures(scenes, blocks) {
       const k = w.w.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (manual.has(k)) return add(w.t0, manual.get(k), 10, 'manual');
       if (/^(free|open|apache)$/.test(k) && !thumb && nThumb < 3) { thumb = true; nThumb++; add(w.t0, 'thumbs', 7, 'free'); }
-      else if (/^(but|warning|alpha|careful|never)$/.test(k) && nStop < 2) { nStop++; add(w.t0, 'stop', 8, 'warning'); }
+      else if (/^(but|warning|alpha|careful|never|catch)$/.test(k) && nStop < 2) { nStop++; add(w.t0, 'stop', 8, 'warning'); }
       else if (/^(thousand|million|billion)$/.test(k) && nWow < 2) { nWow++; add(w.t0 - 0.35, 'wow', 6, 'big number'); }
       else if (/^(you|your|try|tell)$/.test(k) && s === scenes[scenes.length - 1]) add(w.t0, 'present', 5, 'to the viewer');
     });
@@ -161,7 +161,7 @@ function face(ctx, look, p) {
   if (look.glasses) { ctx.strokeStyle = look.glasses; ctx.lineWidth = 7; for (const s of [-1, 1]) { rr(ctx, s * 42 + fx - 36, -52, 72, 62, 22); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(fx - 6, -30); ctx.lineTo(fx + 6, -30); ctx.stroke(); }
   // mouth from visemes: mo = jaw opening, mw = -1 round .. +1 spread, mt = teeth showing
   const open = clamp(p.mo), w = 60 + p.mw * 26 + p.smile * 14, cy = 80, sm = p.smile * 14, mx = fx; ctx.lineJoin = 'round';
-  if (look.beard) { ctx.save(); ctx.fillStyle = look.skin; ctx.strokeStyle = look.shade; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(mx, cy + 8 + open * 8, 56 + Math.max(0, p.mw) * 10, 28 + open * 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } // the beard is cut away around the mouth so the lips read
+  if (look.beard && open > 0.08) { ctx.save(); ctx.fillStyle = look.skin; ctx.strokeStyle = look.shade; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(mx, cy + 6 + open * 8, 38 + open * 22 + Math.max(0, p.mw) * 8, 16 + open * 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } // the beard is cut away around the mouth so the lips read
   if (open < 0.05) {
     if (p.mt > 0.5) { ctx.fillStyle = '#fff'; ctx.strokeStyle = OUT; ctx.lineWidth = 4; rr(ctx, mx - w * 0.38, cy - 10, w * 0.76, 16, 6); ctx.fill(); ctx.stroke(); ctx.strokeStyle = look.lip; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(mx - w * 0.4, cy + 10); ctx.quadraticCurveTo(mx, cy + 16, mx + w * 0.4, cy + 10); ctx.stroke(); }
     else { ctx.strokeStyle = look.beard ? '#d7a38a' : look.lip; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(mx - w / 2, cy - sm * 0.6); ctx.quadraticCurveTo(mx, cy + 5 + sm * 0.6, mx + w / 2, cy - sm * 0.6); ctx.stroke(); }

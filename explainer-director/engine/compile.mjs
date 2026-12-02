@@ -12,7 +12,7 @@ export function compile(sb, timing) {
   const at = (ref, si) => {
     if (typeof ref === 'number') return sc[si].t0 + ref;
     let s = String(ref); if (/^s\w+:/.test(s)) { const [id, rest] = s.split(/:(.+)/); si = byId[id]; s = rest; if (si === undefined) throw new Error('unknown scene in ref ' + ref); }
-    if (s === 'start') return sc[si].t0; if (s === 'end') return sc[si].t1;
+    if (s === 'start') return si === 0 ? sc[0].t0 - 0.35 : sc[si].t0; // scene 1: on screen at frame 0 if (s === 'end') return sc[si].t1;
     if (/^[+-][\d.]+$/.test(s)) return sc[si].t0 + parseFloat(s);
     const [w, nth = 1] = s.split('#'); const key = norm(w); let seen = 0;
     for (const x of sc[si].words) if (norm(x.w) === key && ++seen === +nth) return x.t0 - LEAD;

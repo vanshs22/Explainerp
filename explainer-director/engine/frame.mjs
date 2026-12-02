@@ -1,14 +1,25 @@
 // Draws one frame: background, stage blocks (swap in/out), captions, furniture, host, transitions, camera.
 import { clamp, lerp, ease, P, rr, rng } from './core.mjs';
+import { createCanvas } from '@napi-rs/canvas';
 import { theme } from './theme.mjs';
 import { blocks as DEV } from './devices.mjs';
 
 const F = (w, s) => `${w} ${s}px Inter`;
 
+let GRAIN = null;
+function grain(ctx, W, H, strength) { // static film grain: the same pattern every frame, so it never reads as motion
+  if (!GRAIN) { GRAIN = createCanvas(270, 480); const g = GRAIN.getContext('2d'); const id = g.createImageData(270, 480); const r = rng(5); for (let i = 0; i < id.data.length; i += 4) { const v = r() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } g.putImageData(id, 0, 0); }
+  ctx.save(); ctx.globalAlpha = strength; ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(GRAIN, 0, 0, W, H); ctx.restore();
+}
 function bg(ctx, th, t, W, H) {
   ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 0, W * 0.5, H * 0.42, H * 0.7); g.addColorStop(0, th.glow); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // five layers: base, drifting colour mesh, dot grid, (content), grade + grain + vignette on top (see the end of draw())
+  const dark = th.name === 'black'; const blobs = [[0.18, 0.22, th.accent, dark ? '33' : '26', 0.9], [0.88, 0.5, th.accent2, dark ? '2B' : '20', 1.1], [0.35, 0.92, th.accent, dark ? '22' : '18', 0.8]];
+  blobs.forEach(([x, y, c, a, sp], i) => { const cx = W * (x + 0.05 * Math.sin(t * 0.25 * sp + i * 2)), cy = H * (y + 0.035 * Math.cos(t * 0.21 * sp + i)); const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, H * 0.5); g.addColorStop(0, c + a); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
   ctx.fillStyle = th.dot; const off = (t * 6) % 54; for (let y = -54 + off; y < H; y += 54) for (let x = 27; x < W; x += 54) ctx.fillRect(x, y, 4, 4);
+}
+function finish(ctx, th, W, H) {
+  const dark = th.name === 'black'; const g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.5)' : 'rgba(60,40,20,0.14)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); grain(ctx, W, H, dark ? 0.07 : 0.05);
 }
 
 function captions(ctx, s, t, th, L, style) {
@@ -49,7 +60,7 @@ function halftone(ctx, T, t, W, H, dur = 0.7) {
 
 export function makeFrame(tl, sb, A, hostDraw) {
   const { L, scenes, blocks } = tl; const W = L.W, H = L.H;
-  const ths = { white: theme('white', sb.accent), black: theme('black', sb.accent) };
+  const ths = { white: theme('white', sb.accent, sb.accent2), black: theme('black', sb.accent, sb.accent2) }; const pushT = scenes.filter((s) => s.in === 'push').map((s) => s.t0);
   return function draw(ctx, t, fi) {
     let si = scenes.findIndex((s) => t >= s.t0 && t < s.t1); if (si < 0) si = t >= scenes[scenes.length - 1].t0 ? scenes.length - 1 : 0; const s = scenes[si];
     const th = ths[s.tone || sb.theme];
@@ -59,16 +70,18 @@ export function makeFrame(tl, sb, A, hostDraw) {
     for (const p of tl.punches) if (t >= p && t < p + 0.4) cam += 0.02 * (1 - ease.out((t - p) / 0.5));
     ctx.save(); ctx.translate(W / 2, L.stage.y + L.stage.h / 2); ctx.scale(cam, cam); ctx.translate(-W / 2, -(L.stage.y + L.stage.h / 2));
     for (const b of blocks.filter((b) => t >= b.t0 - 0.001 && t < b.t1 + 0.09).sort((a, b) => a.z - b.z)) {
-      const lt = t - b.t0 + (b.t0 < 0.01 ? 0.45 : 0); const inK = ease.out(clamp(lt / 0.24)); const outK = t > b.t1 ? clamp((t - b.t1) / 0.1) : 0;
-      const a = clamp(lt / 0.1) * (1 - outK); if (a <= 0) continue;
-      ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; ctx.translate(cx, cy + (1 - inK) * 16); const sc = 0.97 + 0.03 * inK; ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
-      DEV[b.type](ctx, { lt, R: b.rect, th, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A });
+      const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0; const inK = ease.out(clamp((lt + e0) / 0.24)); const outK = t > b.t1 ? clamp((t - b.t1) / 0.1) : 0; // e0: the first scene is already on screen at frame 0
+      const a = clamp((lt + e0) / 0.1) * (1 - outK); if (a <= 0) continue;
+      ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; const px = pushT.some((p) => Math.abs(p - b.t0) < 0.01) ? (1 - inK) * 140 : pushT.some((p) => Math.abs(p - b.t1) < 0.01) ? -outK * 140 : 0; ctx.translate(cx + px, cy + (1 - inK) * 16); const sc = 0.97 + 0.03 * inK; ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
+      DEV[b.type](ctx, { lt, ltf: (fi ?? t * 30) / 30 - b.t0, R: b.rect, th, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A });
       ctx.restore();
     }
     ctx.restore();
+    finish(ctx, th, W, H);
     captions(ctx, s, t, th, L, sb.style);
     furniture(ctx, s, t, th, sb, W);
     if (hostDraw) hostDraw(ctx, fi, th);
+    for (const sc of scenes) if (sc.in === 'wipe' && Math.abs(t - sc.t0) < 0.2) { const p = (t - (sc.t0 - 0.2)) / 0.4, x0 = -W * 1.2 + p * W * 2.4; ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x0 + 140, 0); ctx.lineTo(x0 + W * 1.2 + 140, 0); ctx.lineTo(x0 + W * 1.2, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fill(); }
     // transitions: dots wipe is centred on the scene boundary; flash is a white blink
     for (const sc of scenes) { if (sc.in === 'dots') halftone(ctx, sc.t0, t, W, H); if (sc.in === 'flash' && t >= sc.t0 && t < sc.t0 + 0.14) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - (t - sc.t0) / 0.14)})`; ctx.fillRect(0, 0, W, H); } }
   };
