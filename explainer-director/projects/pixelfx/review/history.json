@@ -436,5 +436,23 @@
    "voice": 98.3,
    "motion": 81.5
   }
+ },
+ {
+  "at": "2026-12-02T14:53:57",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 94.1,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9,
+   "frames": 93.1,
+   "voice": 98.3,
+   "motion": 81.4
+  }
  }
 ]

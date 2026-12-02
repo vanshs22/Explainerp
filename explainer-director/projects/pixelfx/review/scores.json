@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T12:46:20"
+  "at": "2026-12-02T14:53:26"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -204,7 +204,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T12:46:20"
+  "at": "2026-12-02T14:53:26"
  },
  "frames": {
   "stage": "frames",
@@ -282,7 +282,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-02T12:46:31"
+  "at": "2026-12-02T14:53:39"
  },
  "voice": {
   "stage": "voice",
@@ -354,17 +354,17 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-02T12:46:41"
+  "at": "2026-12-02T14:53:54"
  },
  "motion": {
   "stage": "motion",
-  "score": 81.5,
+  "score": 81.4,
   "dims": [
    {
     "name": "rhythm",
-    "score": 85.5,
+    "score": 85.1,
     "weight": 16,
-    "value": "7.5 visible changes/10 s, median gap 1.22 s, max gap 4.3 s, longest still 1.47 s",
+    "value": "6.9 visible changes/10 s, median gap 1.23 s, max gap 4.3 s, longest still 1.47 s",
     "note": "something changes every ~1 s, never a dead second",
     "fix": "give the quiet stretch a card event, or shorten the sentence: 36-41s, 41-45s, 51-55s",
     "blocker": false
@@ -396,6 +396,6 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-02T12:46:43"
+  "at": "2026-12-02T14:53:57"
  }
 }

@@ -37,10 +37,10 @@ function face(ctx, f) {
   // brows: neutral = soft arcs with level ends. worry lifts the inner ends, frown drops them, think lifts the right brow
   const B = (xo, yo, xi, yi) => { ctx.strokeStyle = INK; ctx.lineWidth = 17; ctx.beginPath(); ctx.moveTo(xo, yo); ctx.quadraticCurveTo((xo + xi) / 2, Math.min(yo, yi) - 20, xi, yi); ctx.stroke(); };
   const up = f.brow * 22 + sur * 34, wo = f.worry * 34, fr = f.frown * 28, th = f.think * 34;
-  B(530, 540 - up + wo * 0.25, 618, 532 - up - wo + fr); B(800, 520 - up - th + wo * 0.25, 712, 516 - up - wo + fr - th * 0.6);
+  B(530, 540 - up + wo * 0.25, 618, 532 - up - wo + fr); B(800, 540 - up - th + wo * 0.25, 712, 532 - up - wo + fr - th * 0.6);
   if (f.frown > 0.2) { ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.globalAlpha = clamp(f.frown * 1.5); ctx.beginPath(); ctx.moveTo(660, 528); ctx.quadraticCurveTo(666, 546, 662, 562); ctx.stroke(); ctx.globalAlpha = 1; }
   // eyes: white only when surprised; otherwise ink ovals (the Open Peeps way); happy = upturned arcs; blink = a line
-  for (const [ex, ey] of [[586, 602], [744, 588]]) {
+  for (const [ex, ey] of [[586, 600], [744, 600]]) {
     const open = clamp((1 - bl) * (1 - sq * 0.75)), cx = ex + gx, cy = ey + gy;
     if (sur > 0.05) { ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(ex, ey, 30 + sur * 8, (36 + sur * 8) * Math.max(0.1, open), 0, 0, 7); ctx.fill(); ctx.globalAlpha = sur; ctx.stroke(); ctx.globalAlpha = 1; }
     if (open < 0.18) { ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.beginPath(); if (sq > 0.4 && bl < 0.5) ctx.arc(ex, ey + 14, 24, Math.PI * 1.15, Math.PI * 1.85); else { ctx.moveTo(ex - 17, ey + 2); ctx.quadraticCurveTo(ex, ey + 9, ex + 17, ey + 2); } ctx.stroke(); continue; }
@@ -48,12 +48,12 @@ function face(ctx, f) {
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + 7, cy - 10 * open, 6.5, 0, 7); ctx.fill();
     if (sq > 0.15) { ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(ex - 20, ey + 16 - sq * 6); ctx.quadraticCurveTo(ex, ey + 6 - sq * 10, ex + 20, ey + 16 - sq * 6); ctx.stroke(); }
   }
-  // nose: the Open Peeps "3"
-  ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(692, 612); ctx.bezierCurveTo(730, 622, 734, 664, 694, 670); ctx.quadraticCurveTo(670, 672, 657, 656); ctx.stroke();
+  // nose: a front-view "u"
+  ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(640, 636); ctx.quadraticCurveTo(665, 676, 690, 636); ctx.stroke();
 }
 // mouth (drawn before the mustache so the mustache sits on the top lip)
 function mouth(ctx, f) {
-  const o = clamp(f.mo), w = 118 * (1 + f.mw * 0.22 + f.smile * 0.1), x = 674, y = 752, sm = f.smile * 12 - f.frown * 9, round = f.mw < -0.3;
+  const o = clamp(f.mo), w = 118 * (1 + f.mw * 0.22 + f.smile * 0.1), x = 665, y = 752, sm = f.smile * 12 - f.frown * 9, round = f.mw < -0.3;
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   if (o < 0.06) { // closed: a lip line under the mustache; teeth show on s / f
     if (f.mt > 0.55) { ctx.fillStyle = TEETH; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - w * 0.34, y - 6, w * 0.68, 16, 6); ctx.fill(); ctx.stroke(); return; }
@@ -64,24 +64,36 @@ function mouth(ctx, f) {
   ctx.fillStyle = MOUTH; ctx.fill(M); ctx.save(); ctx.clip(M); ctx.fillStyle = TEETH; ctx.fillRect(x - rw / 2, y - 12, rw, 12 + o * 9 + f.mt * 6); ctx.fillStyle = TONGUE; ctx.beginPath(); ctx.ellipse(x, y + h + 10, rw * 0.3, 10 + o * 8, 0, 0, 7); ctx.fill(); ctx.restore();
   ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.stroke(M);
 }
-// the Goatee in two halves: mustache fixed, chin tuft rides the jaw
-// the goatee is one drawing: draw it whole, open the mouth over its tuft, then redraw only the mustache (above JAW_Y) on the top lip
-function beard(ctx, colors) { ctx.save(); ctx.translate(495, 518); part(ctx, 'beard/Goatee', colors); ctx.restore(); }
-function mustache(ctx, colors) { ctx.save(); ctx.beginPath(); ctx.rect(-4000, -4000, 8000, JAW_Y + 4000); ctx.clip(); ctx.translate(495, 518); part(ctx, 'beard/Goatee', colors); ctx.restore(); }
+// front goatee: the chin tuft rides the jaw (drawn before the mouth), the mustache sits on the top lip (drawn after it). Face design space.
+function tuft(ctx, f) { ctx.save(); ctx.translate(0, f.mo * 18); ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(626, 772); ctx.bezierCurveTo(640, 764, 690, 764, 704, 772); ctx.bezierCurveTo(716, 820, 702, 860, 665, 874); ctx.bezierCurveTo(628, 860, 614, 820, 626, 772); ctx.fill(); ctx.restore(); }
+function mustache(ctx) { ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(583, 740); ctx.bezierCurveTo(590, 703, 640, 698, 665, 718); ctx.bezierCurveTo(690, 698, 740, 703, 747, 740); ctx.bezierCurveTo(725, 728, 695, 732, 665, 740); ctx.bezierCurveTo(635, 732, 605, 728, 583, 740); ctx.fill(); }
+// front head, centred on x=682: afro (ring of curls), hairline with bangs, ears, jaw line. Skull spans y 320..690 so the chin lands where the bodies' necks are.
+function skull(ctx) { const k = new Path2D(); k.moveTo(682, 320); k.bezierCurveTo(770, 320, 817, 400, 817, 490); k.bezierCurveTo(817, 590, 760, 690, 682, 690); k.bezierCurveTo(604, 690, 547, 590, 547, 490); k.bezierCurveTo(547, 400, 594, 320, 682, 320); k.closePath(); return k; }
+function head(ctx, F) {
+  const cx = 682, cy = 450, R = 188, r = 44, pts = []; for (let a = Math.PI - 0.4; a <= 2 * Math.PI + 0.4 + 1e-6; a += 0.2) pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+  ctx.fillStyle = INK; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); for (const [x, y] of pts) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+  for (const sx of [-1, 1]) { ctx.save(); ctx.translate(cx + sx * 135, 548); ctx.fillStyle = SKIN; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(0, 0, 22, 32, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(-sx * 4, 2, 9, sx > 0 ? -1.2 : Math.PI - 1.9, sx > 0 ? 1.9 : Math.PI + 1.2); ctx.stroke(); ctx.restore(); }
+  // skin only below the hairline: a row of small bangs over the forehead
+  ctx.save(); ctx.beginPath(); ctx.moveTo(540, 740); ctx.lineTo(540, 470); ctx.quadraticCurveTo(552, 400, 610, 392); for (let i = 0; i < 4; i++) ctx.quadraticCurveTo(610 + 36 * i + 18, 414, 610 + 36 * (i + 1), 392); ctx.quadraticCurveTo(812, 400, 824, 470); ctx.lineTo(824, 740); ctx.closePath(); ctx.clip();
+  ctx.fillStyle = SKIN; ctx.fill(skull(ctx)); ctx.restore();
+  ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(547, 500); ctx.bezierCurveTo(547, 590, 604, 690, 682, 690); ctx.bezierCurveTo(760, 690, 817, 590, 817, 500); ctx.stroke();
+  // features: a slight turn slides them across the skull
+  ctx.save(); ctx.translate(F.turn * 14, 0); FACE(ctx); tuft(ctx, F); face(ctx, F); mouth(ctx, F); mustache(ctx); ctx.restore();
+}
 
 function drawLeo(ctx, th, F, at) {
   const colors = { __SKIN__: SKIN, __TOP__: INK, __LINE__: INK }; const s = at.scale * 1100 / VB[3];
   ctx.save(); ctx.translate(at.x + F.sway, at.y); ctx.scale(s * (at.mirror ? -1 : 1) * (1 + F.pop * 0.4), s * (1 + F.breathe + F.pop)); ctx.translate(-(VB[0] + VB[2] / 2), -(VB[1] + VB[3]));
   // just enough light behind him for black ink to read on a black board
   if (th.name === 'black') { const cx = VB[0] + VB[2] / 2, cy = VB[1] + VB[3] * 0.62, g = ctx.createRadialGradient(cx, cy, 60, cx, cy, VB[2] * 0.7); g.addColorStop(0, 'rgba(244,240,232,0.62)'); g.addColorStop(0.5, 'rgba(244,240,232,0.34)'); g.addColorStop(1, 'rgba(244,240,232,0)'); ctx.fillStyle = g; ctx.fillRect(VB[0] - 200, VB[1], VB[2] + 400, VB[3] + 40); }
-  // bodies: current pose, dissolving from the previous one
-  const body = (name, a) => { if (a <= 0.01) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(147, 639); part(ctx, 'effigy/' + name, colors); ctx.restore(); };
-  // pose to pose like drawn animation: a clean cut to the new drawing (no see-through bodies); the bounce below sells the change
-  body(F.pose, 1);
+  // bodies: shifted so every neck sits under the head (Whatever's neck is 88 units off); its V-neck is swapped for the Tee's round collar so the shirt never changes at the neck
+  const NECK = { Tee: 608, Explaining: 612, Whatever: 696, TeeArmsCrossed: 606 };
+  ctx.save(); ctx.translate(608 - (NECK[F.pose] ?? 608), 0); ctx.translate(147, 639); part(ctx, 'effigy/' + F.pose, colors); ctx.translate(-147, -639);
+  if (F.pose === 'Whatever') { ctx.save(); ctx.beginPath(); ctx.rect(NECK.Whatever - 150, 600, 300, 330); ctx.clip(); ctx.translate(NECK.Whatever - NECK.Tee, 0); ctx.translate(147, 639); part(ctx, 'effigy/Tee', colors); ctx.restore(); }
+  ctx.restore();
   // head: pivots at the neck
-  ctx.save(); ctx.translate(0, F.headDy + F.nod * 22); ctx.translate(640, 860); ctx.rotate(F.tilt); ctx.translate(-640, -860); ctx.translate(F.turn * 10, 0);
-  ctx.save(); ctx.translate(342, 190); part(ctx, 'head/Afro', colors); ctx.restore();
-  const fc = { ...F }; beard(ctx, colors); ctx.save(); FACE(ctx); face(ctx, fc); mouth(ctx, fc); ctx.restore(); mustache(ctx, colors); // chin, then mouth, then mustache on the top lip
+  ctx.save(); ctx.translate(0, F.headDy + F.nod * 22); ctx.translate(608, 720); ctx.rotate(F.tilt); ctx.translate(-608, -720); ctx.translate(-74, 0);
+  head(ctx, F);
   ctx.restore(); ctx.restore();
 }
 

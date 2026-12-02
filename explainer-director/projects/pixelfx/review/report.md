@@ -8,7 +8,7 @@
 | storyboard | 97.9 | A+ | device variety (88) |
 | frames | 93.1 | A | visual review (LLM eyes) (80) |
 | voice | 98.3 | A+ | intelligibility (whisper) (94) |
-| motion | 81.5 | B | event sync (65) |
+| motion | 81.4 | B | event sync (65) |
 
 ## script  100.0
 
@@ -65,11 +65,11 @@
 | pace + pauses | 100 | 10 | rate CV 0.14, too fast none, too slow none, first sound at -0.01 s |
 | effects density | 100 | 6 | 10.3 sound effects per 10 s |
 
-## motion  81.5
+## motion  81.4
 
 | dimension | score | weight | measured |
 |---|---|---|---|
-| rhythm | 86 | 16 | 7.5 visible changes/10 s, median gap 1.22 s, max gap 4.3 s, longest still 1.47 s |
+| rhythm | 85 | 16 | 6.9 visible changes/10 s, median gap 1.23 s, max gap 4.3 s, longest still 1.47 s |
 | calm (no thrusts) | 100 | 16 | 0 unplanned background flashes, 0 camera punches |
 | event sync | 65 | 22 | 12/17 events land within -140..+80 ms of their word (median -60 ms), 2 produce no visible change |
 
@@ -80,7 +80,6 @@
 
 ## History
 
-- 2026-12-02T12:26:16  65.9  {'frames': 65.9}
 - 2026-12-02T12:27:21  98.8  {'script': 100.0, 'storyboard': 97.9}
 - 2026-12-02T12:32:16  90.3  {'frames': 93.1, 'voice': 98.3, 'motion': 81.6}
 - 2026-12-02T12:33:37  98.8  {'script': 100.0, 'storyboard': 97.9}
@@ -88,3 +87,4 @@
 - 2026-12-02T12:41:51  98.8  {'script': 100.0, 'storyboard': 97.9}
 - 2026-12-02T12:46:19  90.3  {'frames': 93.1, 'voice': 98.3, 'motion': 81.5}
 - 2026-12-02T12:46:43  94.1  {'script': 100.0, 'storyboard': 97.9, 'frames': 93.1, 'voice': 98.3, 'motion': 81.5}
+- 2026-12-02T14:53:57  94.1  {'script': 100.0, 'storyboard': 97.9, 'frames': 93.1, 'voice': 98.3, 'motion': 81.4}

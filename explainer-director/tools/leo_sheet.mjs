@@ -16,7 +16,7 @@ const panel = (x, th, bx, by, bw, bh, label, F, at) => { x.save(); x.beginPath()
   const M = [['M B P (closed)', { mo: 0 }], ['F V (teeth on lip)', { mo: 0.02, mt: 1 }], ['S Z SH (teeth)', { mo: 0.02, mt: 0.9, mw: 0.55 }], ['T D N L', { mo: 0.3, mw: 0.1, mt: 0.2 }], ['EE / IH (wide)', { mo: 0.32, mw: 0.9, mt: 0.3 }], ['AH (open)', { mo: 0.95, mw: 0.15 }], ['OO / W (round)', { mo: 0.42, mw: -0.9 }], ['UH (schwa)', { mo: 0.5, mw: 0.1 }]];
   const T = 300, W = 8 * (T + 16) + 16, H = 2 * (T + 60) + 120, cv = createCanvas(W, H), x = cv.getContext('2d'); x.fillStyle = '#F4F1EA'; x.fillRect(0, 0, W, H); x.fillStyle = '#141413'; x.font = '900 44px Inter'; x.fillText('Expressions (top) and mouth shapes from the voice (bottom)', 16, 56);
   const th = theme('white', '#6B4EFF');
-  [E, M].forEach((row, r) => row.forEach(([l, F], i) => { const bx = 16 + i * (T + 16), by = 90 + r * (T + 60); panel(x, th, bx, by, T, T, '', F, { x: bx + T / 2 - 16, y: by + T / 2 + 560, scale: 0.72 }); x.fillStyle = '#141413'; x.font = '700 22px Inter'; x.fillText(l, bx + 4, by + T + 30); }));
+  [E, M].forEach((row, r) => row.forEach(([l, F], i) => { const bx = 16 + i * (T + 16), by = 90 + r * (T + 60); panel(x, th, bx, by, T, T, '', F, { x: bx + T / 2 + 14, y: by + T / 2 + 610, scale: 0.72 }); x.fillStyle = '#141413'; x.font = '700 22px Inter'; x.fillText(l, bx + 4, by + T + 30); }));
   fs.writeFileSync(path.join(out, 'leo_faces.png'), cv.toBuffer('image/png'));
 }
 console.log('wrote leo_poses.png, leo_faces.png in', out);
