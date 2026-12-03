@@ -1,0 +1,892 @@
+{
+ "style": "host",
+ "theme": "cream",
+ "palette": "ember",
+ "hostLook": "ravi",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "pronounce": {
+  "unslop": "un slop",
+  "vibecoded": "vibe coded",
+  "CC": "C C",
+  "Antigravity": "anti gravity",
+  "Sokolovsky": "Sokolovski"
+ },
+ "assets": {
+  "avatar": "assets/avatar.png",
+  "before": "assets/before.png",
+  "after": "assets/after.png",
+  "frames": "assets/frames.png"
+ },
+ "claims": [
+  25587,
+  35,
+  9,
+  25000
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "label": "// 00 \u00b7 the tell",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+   "blocks": [
+    {
+     "type": "slider",
+     "slot": [
+      0,
+      0,
+      960,
+      880
+     ],
+     "props": {
+      "before": "before",
+      "after": "after",
+      "labelA": "vibecoded",
+      "labelB": "designed",
+      "fx": 0.2,
+      "fy": 0.3
+     },
+     "ev": [
+      {
+       "at": "purple",
+       "op": "ring",
+       "x": 0.74,
+       "y": 0.2,
+       "rx": 0.27,
+       "ry": 0.055
+      },
+      {
+       "at": "exposes",
+       "op": "ring",
+       "x": 0.27,
+       "y": 0.365,
+       "rx": 0.2,
+       "ry": 0.05
+      }
+     ]
+    }
+   ],
+   "key": [
+    "stars",
+    "purple"
+   ]
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "label": "// 01 \u00b7 the repo",
+   "say": "It's called unslop, and it got there in just thirty five days.",
+   "blocks": [
+    {
+     "type": "repo",
+     "slot": "main",
+     "props": {
+      "avatar": "avatar",
+      "owner": "heydamir",
+      "name": "unslop",
+      "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface.",
+      "stars": 25587,
+      "forks": 1648,
+      "lang": "JavaScript",
+      "license": "CC BY",
+      "age": "35 days old",
+      "rate": 731
+     },
+     "ev": [
+      {
+       "at": "called",
+       "op": "stars",
+       "dur": 3.0
+      },
+      {
+       "at": "there",
+       "op": "ring"
+      },
+      {
+       "at": "thirty",
+       "op": "rate"
+      }
+     ]
+    }
+   ],
+   "key": [
+    "unslop"
+   ]
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "label": "// 02 \u00b7 the audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      880
+     ],
+     "props": {
+      "src": "before",
+      "badge": "The *audit*",
+      "tag": "the repo's own example"
+     },
+     "ev": [
+      {
+       "at": "purple",
+       "op": "zoom",
+       "z": 1.9,
+       "fx": 0.8,
+       "fy": 0.9
+      },
+      {
+       "at": "glows,",
+       "op": "zoom",
+       "z": 2.3,
+       "fx": 0.6,
+       "fy": 0.38
+      },
+      {
+       "at": "emoji",
+       "op": "zoom",
+       "z": 2.4,
+       "fx": 0.12,
+       "fy": 0.6
+      },
+      {
+       "at": "shouty",
+       "op": "zoom",
+       "z": 2.3,
+       "fx": 0.78,
+       "fy": 0.2
+      },
+      {
+       "at": "uneven",
+       "op": "zoom",
+       "z": 1.0,
+       "fx": 0.5,
+       "fy": 0.5
+      }
+     ]
+    }
+   ],
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "spacing"
+   ],
+   "in": "dots"
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "label": "// 03 \u00b7 direction",
+   "say": "Then it picks a direction from your product.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      600
+     ],
+     "props": {
+      "lines": [
+       "A *direction*",
+       "from your *product*"
+      ],
+      "size": 110,
+      "badge": 2
+     },
+     "ev": [
+      {
+       "at": "picks",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "product.",
+       "op": "line",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "direction",
+    "product"
+   ],
+   "in": "wipe"
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "label": "// 04 \u00b7 nine passes",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      190
+     ],
+     "props": {
+      "lines": [
+       "*Nine* passes"
+      ],
+      "size": 112
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "tiles",
+     "slot": [
+      0,
+      230,
+      960,
+      650
+     ],
+     "props": {
+      "cols": 3,
+      "ghost": true,
+      "items": [
+       {
+        "t": "Spacing",
+        "icon": "ruler"
+       },
+       {
+        "t": "Color",
+        "icon": "palette"
+       },
+       {
+        "t": "Icons",
+        "icon": "shapes"
+       },
+       {
+        "t": "Copy",
+        "icon": "message-square"
+       },
+       {
+        "t": "Type",
+        "icon": "type"
+       },
+       {
+        "t": "Layout",
+        "icon": "layout-dashboard"
+       },
+       {
+        "t": "Details",
+        "icon": "zoom-in"
+       },
+       {
+        "t": "Visuals",
+        "icon": "image"
+       },
+       {
+        "t": "Motion",
+        "icon": "play"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "spacing,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "color,",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "icons,",
+       "op": "pop",
+       "i": 2
+      },
+      {
+       "at": "copy,",
+       "op": "pop",
+       "i": 3
+      },
+      {
+       "at": "type,",
+       "op": "pop",
+       "i": 4
+      },
+      {
+       "at": "layout,",
+       "op": "pop",
+       "i": 5
+      },
+      {
+       "at": "details,",
+       "op": "pop",
+       "i": 6
+      },
+      {
+       "at": "visuals,",
+       "op": "pop",
+       "i": 7
+      },
+      {
+       "at": "motion.",
+       "op": "pop",
+       "i": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "label": "// 05 \u00b7 before / after",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear.",
+   "blocks": [
+    {
+     "type": "slider",
+     "slot": [
+      0,
+      0,
+      960,
+      880
+     ],
+     "props": {
+      "before": "before",
+      "after": "after",
+      "labelA": "vibecoded",
+      "labelB": "unslopped",
+      "fx": 0.2,
+      "fy": 0.3,
+      "tag": "the repo's own example"
+     },
+     "ev": [
+      {
+       "at": "dashboard,",
+       "op": "ring",
+       "x": 0.3,
+       "y": 0.2,
+       "rx": 0.2,
+       "ry": 0.05
+      },
+      {
+       "at": "data.",
+       "op": "ring",
+       "x": 0.58,
+       "y": 0.36,
+       "rx": 0.16,
+       "ry": 0.06
+      },
+      {
+       "at": "Watch",
+       "op": "ring",
+       "x": 0.74,
+       "y": 0.2,
+       "rx": 0.27,
+       "ry": 0.055
+      },
+      {
+       "at": "glow,",
+       "op": "reveal"
+      }
+     ]
+    }
+   ],
+   "key": [
+    "purple",
+    "glow"
+   ],
+   "in": "push"
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "label": "// 06 \u00b7 install",
+   "say": "Install it with one line in Claude Code,",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      200
+     ],
+     "props": {
+      "lines": [
+       "*One* line"
+      ],
+      "size": 130,
+      "badge": 3
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "slot": [
+      0,
+      250,
+      960,
+      420
+     ],
+     "props": {
+      "title": "terminal",
+      "size": 31,
+      "lines": [
+       "claude plugin install unslop",
+       "  --marketplace heydamir/unslop"
+      ]
+     },
+     "ev": [
+      {
+       "at": "Install",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "line",
+       "op": "line",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "install"
+   ],
+   "in": "wipe"
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "label": "// 07 \u00b7 run it",
+   "say": "then type slash unslop and point it at your screen.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      200
+     ],
+     "props": {
+      "lines": [
+       "Then */unslop*"
+      ],
+      "size": 120
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "slot": [
+      0,
+      250,
+      960,
+      420
+     ],
+     "props": {
+      "title": "claude code",
+      "size": 36,
+      "lines": [
+       "/unslop this dashboard",
+       "",
+       "audit > direction > nine passes"
+      ]
+     },
+     "ev": [
+      {
+       "at": "slash",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "screen.",
+       "op": "line",
+       "i": 2
+      }
+     ]
+    }
+   ],
+   "key": [
+    "slash",
+    "screen"
+   ]
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "label": "// 08 \u00b7 where it runs",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      190
+     ],
+     "props": {
+      "lines": [
+       "Works *anywhere*"
+      ],
+      "size": 100
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "tiles",
+     "slot": [
+      0,
+      230,
+      960,
+      650
+     ],
+     "props": {
+      "cols": 2,
+      "ghost": true,
+      "items": [
+       {
+        "t": "Claude Code",
+        "logo": "claude"
+       },
+       {
+        "t": "Codex",
+        "icon": "terminal"
+       },
+       {
+        "t": "Antigravity",
+        "logo": "google"
+       },
+       {
+        "t": "Any live link",
+        "icon": "link"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "works",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "Codex",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "Antigravity,",
+       "op": "pop",
+       "i": 2
+      },
+      {
+       "at": "live",
+       "op": "pop",
+       "i": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "label": "// 09 \u00b7 story video",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      560
+     ],
+     "props": {
+      "src": "frames",
+      "badge": "A *story video*",
+      "tag": "frames from the repo's own story video"
+     },
+     "ev": [
+      {
+       "at": "cleaning",
+       "op": "zoom",
+       "z": 1.25,
+       "fx": 0.1,
+       "fy": 0.5
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      600,
+      960,
+      280
+     ],
+     "props": {
+      "size": 54,
+      "items": [
+       {
+        "t": "under 10 seconds",
+        "icon": "clock"
+       },
+       {
+        "t": "ready to post",
+        "icon": "send"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "short",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "ready",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "video"
+   ]
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "label": "// 10 \u00b7 the catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      280
+     ],
+     "props": {
+      "lines": [
+       "The *catch*"
+      ],
+      "size": 130
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      320,
+      960,
+      560
+     ],
+     "props": {
+      "size": 54,
+      "items": [
+       {
+        "t": "fixes looks, not features",
+        "icon": "palette"
+       },
+       {
+        "t": "asks before it edits",
+        "icon": "user"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "fixes",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "asks",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "in": "wipe"
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "label": "// 11 \u00b7 license",
+   "say": "And the license is CC BY, so credit Damir if you remix it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      330
+     ],
+     "props": {
+      "lines": [
+       "*CC BY* 4.0"
+      ],
+      "size": 170
+     },
+     "ev": [
+      {
+       "at": "license",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      380,
+      960,
+      500
+     ],
+     "props": {
+      "size": 60,
+      "items": [
+       {
+        "t": "credit @heydamir",
+        "icon": "user"
+       },
+       {
+        "t": "remix it, even for money",
+        "icon": "badge-check"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "credit",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "remix",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "license",
+    "credit"
+   ],
+   "in": "push"
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "label": "// 12 \u00b7 your turn",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "blocks": [
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      0,
+      960,
+      190
+     ],
+     "props": {
+      "size": 70,
+      "items": [
+       {
+        "t": "Star it",
+        "icon": "star"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "Star",
+       "op": "pop",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "slot": [
+      0,
+      230,
+      960,
+      650
+     ],
+     "at": "tell",
+     "props": {
+      "kicker": "// your turn",
+      "text": "Which slop sign do you hate most?",
+      "type": "purple gradients"
+     },
+     "ev": [
+      {
+       "at": "me",
+       "op": "type"
+      }
+     ]
+    }
+   ],
+   "gap": 1.1
+  }
+ ]
+}

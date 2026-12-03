@@ -24,29 +24,29 @@ let HAIR_BACK, HAIR_FRONT;
 function buildHair() {
   const R = rng(21);
   HAIR_BACK = layer(440, 400, 220, 350, 2, (g) => {
-    g.fillStyle = HAIR; g.beginPath(); g.ellipse(0, -128, 176, 168, 0, 0, 7); g.fill();
-    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 138, -50, 44, 88, 0, 0, 7); g.fill(); }
+    g.fillStyle = HAIR; g.beginPath(); g.ellipse(0, -140, 172, 178, 0, 0, 7); g.fill();
+    for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 132, -78, 38, 62, 0, 0, 7); g.fill(); }
     const pts = []; let tries = 0;
-    while (pts.length < 230 && tries++ < 6000) { const x = (R() - 0.5) * 400, y = -310 + R() * 360; const inE = (x / 178) ** 2 + ((y + 128) / 170) ** 2 < 1, inS = Math.abs(x) > 100 && Math.abs(x) < 182 && y > -120 && y < 36; if (inE || inS) pts.push([x, y]); }
+    while (pts.length < 230 && tries++ < 6000) { const x = (R() - 0.5) * 400, y = -310 + R() * 360; const inE = (x / 174) ** 2 + ((y + 140) / 180) ** 2 < 1, inS = Math.abs(x) > 100 && Math.abs(x) < 168 && y > -130 && y < -40; if (inE || inS) pts.push([x, y]); }
     pts.sort((a, b) => a[1] - b[1]).forEach(([x, y]) => curl(g, x, y, 14 + R() * 9, R() * 6.3));
   });
   HAIR_FRONT = layer(440, 400, 220, 350, 2, (g) => {
     const edge = () => { g.beginPath(); g.moveTo(-200, -330); g.lineTo(200, -330); g.lineTo(200, -22); g.lineTo(124, -22); g.lineTo(118, -64); for (let x = 112; x >= -112; x -= 8) g.lineTo(x, hairlineY(x)); g.lineTo(-118, -64); g.lineTo(-124, -22); g.lineTo(-200, -22); g.closePath(); };
-    g.save(); edge(); g.clip(); g.beginPath(); g.ellipse(0, -128, 176, 168, 0, 0, 7); for (const sx of [-1, 1]) { g.moveTo(sx * 182, -50); g.ellipse(sx * 138, -50, 44, 88, 0, 0, 7); } g.clip(); g.fillStyle = HAIR; g.fillRect(-300, -400, 600, 500);
-    const pts = []; let tries = 0; while (pts.length < 190 && tries++ < 6000) { const x = (R() - 0.5) * 400, y = -320 + R() * 300; if ((x / 182) ** 2 + ((y + 128) / 172) ** 2 < 1) pts.push([x, y]); }
+    g.save(); edge(); g.clip(); g.beginPath(); g.ellipse(0, -140, 172, 178, 0, 0, 7); for (const sx of [-1, 1]) { g.moveTo(sx * 170, -78); g.ellipse(sx * 132, -78, 38, 62, 0, 0, 7); } g.clip(); g.fillStyle = HAIR; g.fillRect(-300, -400, 600, 500);
+    const pts = []; let tries = 0; while (pts.length < 190 && tries++ < 6000) { const x = (R() - 0.5) * 400, y = -320 + R() * 300; if ((x / 176) ** 2 + ((y + 140) / 182) ** 2 < 1) pts.push([x, y]); }
     pts.sort((a, b) => a[1] - b[1]).forEach(([x, y]) => curl(g, x, y, 14 + R() * 9, R() * 6.3));
     g.restore();
     // fringe: bigger curls hanging over the hairline so it reads as hair and not a cut-out
     for (let x = -118; x <= 118; x += 21) curl(g, x + (R() - 0.5) * 6, hairlineY(x) + R() * 8, 13 + R() * 6, R() * 6.3);
-    for (const sx of [-1, 1]) for (let y = -70; y < -14; y += 24) curl(g, sx * (120 + R() * 6), y, 13 + R() * 5, R() * 6.3);
+    for (const sx of [-1, 1]) for (let y = -104; y < -56; y += 24) curl(g, sx * (122 + R() * 6), y, 12 + R() * 4, R() * 6.3);
   });
 }
 
 // ---- head parts ------------------------------------------------------------------------------------------------------------------
-function facePath(g) { g.beginPath(); g.moveTo(0, -175); g.bezierCurveTo(104, -175, 128, -70, 122, 10); g.bezierCurveTo(116, 95, 82, 178, 0, 192); g.bezierCurveTo(-82, 178, -116, 95, -122, 10); g.bezierCurveTo(-128, -70, -104, -175, 0, -175); g.closePath(); }
+function facePath(g) { g.beginPath(); g.moveTo(0, -175); g.bezierCurveTo(104, -175, 126, -70, 121, 4); g.bezierCurveTo(118, 66, 108, 122, 74, 160); g.bezierCurveTo(50, 186, 22, 194, 0, 194); g.bezierCurveTo(-22, 194, -50, 186, -74, 160); g.bezierCurveTo(-108, 122, -118, 66, -121, 4); g.bezierCurveTo(-126, -70, -104, -175, 0, -175); g.closePath(); }
 
 function eye(g, sx, F) {
-  const w = 26, o = clamp((1 - F.blink) * (1 - F.squint * 0.5)), h = 12 * o * (1 + F.surprise * 0.6) + 1.5;
+  const w = 27.5, o = clamp((1 - F.blink) * (1 - F.squint * 0.5)), h = 12 * o * (1 + F.surprise * 0.6) + 1.5;
   g.save(); g.translate(sx * 52, -24 + F.surprise * -3); g.scale(sx, 1);
   const shape = () => { g.beginPath(); g.moveTo(-w, 3); g.bezierCurveTo(-w * 0.5, -h * 1.75, w * 0.55, -h * 1.75, w, 0); g.bezierCurveTo(w * 0.5, h * 0.95, -w * 0.5, h * 1.05, -w, 3); g.closePath(); };
   g.fillStyle = 'rgba(120,60,20,0.28)'; g.beginPath(); g.ellipse(0, -2, w + 7, 17 * (0.4 + o * 0.6), 0, 0, 7); g.fill();
@@ -60,7 +60,7 @@ function eye(g, sx, F) {
     g.fillStyle = 'rgba(0,0,0,0.30)'; g.fillRect(-w, -h * 2, w * 2, h * 0.85);
     g.restore();
   }
-  g.strokeStyle = '#120A08'; g.lineCap = 'round'; g.lineWidth = 5.2; g.beginPath(); g.moveTo(-w - 1, 3); g.bezierCurveTo(-w * 0.5, -h * 1.75, w * 0.55, -h * 1.75, w + 3, -1); g.stroke();
+  g.strokeStyle = '#0C0605'; g.lineCap = 'round'; g.lineWidth = 6.4; g.beginPath(); g.moveTo(-w - 1, 3); g.bezierCurveTo(-w * 0.5, -h * 1.75, w * 0.55, -h * 1.75, w + 3, -1); g.stroke();
   g.lineWidth = 3.4; g.beginPath(); g.moveTo(w, -1); g.lineTo(w + 7, -5); g.stroke();
   g.strokeStyle = 'rgba(110,60,25,0.55)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-w + 4, -2 - h * 1.35 - 5); g.bezierCurveTo(-w * 0.4, -h * 2.5 - 6, w * 0.5, -h * 2.5 - 6, w - 2, -h * 0.9 - 4); g.stroke();
   g.strokeStyle = 'rgba(90,45,20,0.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-w + 6, 5 + h * 0.2); g.quadraticCurveTo(0, 9 + h * 0.7, w - 4, 3 + h * 0.2); g.stroke();
@@ -84,28 +84,35 @@ function nose(g) {
 }
 
 function mustacheAndMouth(g, F) {
-  const o = clamp(F.mo), sm = F.smile * 7 - F.frown * 5, hw = 36 + F.mw * 6 + F.smile * 6, jaw = o * 11, top = 101;
-  // stubble on the jaw, then the soul patch rides the jaw
+  const o = clamp(F.mo), sm = F.smile * 7 - F.frown * 5, hw = 34 + F.mw * 6 + F.smile * 7, jaw = o * 11, my = 112;
+  const BEARD = '#140B08';
+  // beard body: a crisp line-up from the sideburn to the corner of the mouth, dense on the jaw, fading to stubble toward the cheek
   g.save(); facePath(g); g.clip();
-  g.fillStyle = 'rgba(26,14,9,0.62)'; g.beginPath(); g.moveTo(-124, -8); g.bezierCurveTo(-112, 52, -86, 90, -66, 96); g.lineTo(66, 96); g.bezierCurveTo(86, 90, 112, 52, 124, -8); g.lineTo(130, 220); g.lineTo(-130, 220); g.closePath(); g.fill();
-  g.fillStyle = 'rgba(140,82,40,0.55)'; g.beginPath(); g.ellipse(0, 150 + jaw, 58, 36, 0, 0, 7); g.fill();
+  const bg = g.createLinearGradient(0, 8, 0, 150); bg.addColorStop(0, 'rgba(20,11,8,0.0)'); bg.addColorStop(0.18, 'rgba(20,11,8,0.7)'); bg.addColorStop(0.5, 'rgba(20,11,8,0.88)'); bg.addColorStop(1, 'rgba(18,10,7,0.97)');
+  const B = new Path2D(); B.moveTo(-124, -34); B.bezierCurveTo(-118, 22, -100, 56, -74, 70); B.bezierCurveTo(-60, 78, -52, 90, -50, 100); B.lineTo(50, 100); B.bezierCurveTo(52, 90, 60, 78, 74, 70); B.bezierCurveTo(100, 56, 118, 22, 124, -34); B.lineTo(130, 230); B.lineTo(-130, 230); B.closePath();
+  g.fillStyle = bg; g.fill(B);
+  g.strokeStyle = 'rgba(14,8,5,0.9)'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-122, -30); g.bezierCurveTo(-116, 22, -100, 54, -74, 68); g.bezierCurveTo(-60, 76, -52, 88, -50, 98); g.moveTo(122, -30); g.bezierCurveTo(116, 22, 100, 54, 74, 68); g.bezierCurveTo(60, 76, 52, 88, 50, 98); g.stroke();
   g.restore();
-  g.save(); g.translate(0, jaw * 0.55); g.fillStyle = '#0D0806'; g.beginPath(); g.moveTo(-34, 138); g.bezierCurveTo(-38, 168, -18, 186, 0, 186); g.bezierCurveTo(18, 186, 38, 168, 34, 138); g.bezierCurveTo(18, 146, -18, 146, -34, 138); g.fill(); g.restore();
-  // mouth
-  const my = top + 12, cx = 0;
+  // chin volume below the jaw so the beard has weight
+  g.save(); g.translate(0, jaw * 0.6); const cg = g.createLinearGradient(0, 150, 0, 214); cg.addColorStop(0, 'rgba(18,10,7,0.97)'); cg.addColorStop(1, 'rgba(18,10,7,0.9)'); g.fillStyle = cg;
+  g.beginPath(); g.moveTo(-76, 150); g.bezierCurveTo(-70, 196, -36, 216, 0, 216); g.bezierCurveTo(36, 216, 70, 196, 76, 150); g.bezierCurveTo(40, 188, -40, 188, -76, 150); g.fill(); g.restore();
+  // skin patch around the mouth (the beard parts around the lips), lips, then the mouth itself
+  g.fillStyle = '#9E5A3A'; g.beginPath(); g.ellipse(0, my + 8, hw + 7, 18 + o * 4, 0, 0, 7); g.fill();
+  g.fillStyle = 'rgba(210,130,95,0.85)'; g.beginPath(); g.ellipse(0, my + 14 + jaw * 0.5, hw * 0.62, 7.5 + o * 1.5, 0, 0, 7); g.fill();
   if (o < 0.07) {
-    if (F.mt > 0.5) { g.fillStyle = '#F4EDE4'; g.strokeStyle = '#3A1A10'; g.lineWidth = 3; g.beginPath(); g.roundRect(-hw * 0.7, my - 4, hw * 1.4, 10, 4); g.fill(); g.stroke(); }
-    else { g.strokeStyle = '#3A1A10'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-hw, my - 2 - sm * 0.6); g.quadraticCurveTo(cx, my + 7 + sm, hw, my - 2 - sm * 0.6); g.stroke(); }
+    if (F.mt > 0.5) { g.fillStyle = '#F4EDE4'; g.strokeStyle = '#3A1A10'; g.lineWidth = 3; g.beginPath(); g.roundRect(-hw * 0.7, my - 2, hw * 1.4, 10, 4); g.fill(); g.stroke(); }
+    else { g.strokeStyle = '#2E140C'; g.lineWidth = 4.6; g.lineCap = 'round'; g.beginPath(); g.moveTo(-hw, my + 1 - sm * 0.6); g.quadraticCurveTo(0, my + 8 + sm, hw, my + 1 - sm * 0.6); g.stroke(); }
   } else {
-    const h = 6 + o * 34, rw = F.mw < -0.3 ? hw * 0.62 : hw;
-    const M = new Path2D(); M.moveTo(-rw, my - 3 - sm * 0.5); M.quadraticCurveTo(0, my - 8, rw, my - 3 - sm * 0.5); M.bezierCurveTo(rw * 0.9, my + h * 0.9, rw * 0.35, my + h + 6, 0, my + h + 6); M.bezierCurveTo(-rw * 0.35, my + h + 6, -rw * 0.9, my + h * 0.9, -rw, my - 3 - sm * 0.5); M.closePath();
+    const h = 5 + o * 34, rw = F.mw < -0.3 ? hw * 0.62 : hw;
+    const M = new Path2D(); M.moveTo(-rw, my - sm * 0.5); M.quadraticCurveTo(0, my - 6, rw, my - sm * 0.5); M.bezierCurveTo(rw * 0.9, my + h * 0.9, rw * 0.35, my + h + 6, 0, my + h + 6); M.bezierCurveTo(-rw * 0.35, my + h + 6, -rw * 0.9, my + h * 0.9, -rw, my - sm * 0.5); M.closePath();
     g.fillStyle = '#2B0F0D'; g.fill(M); g.save(); g.clip(M);
-    g.fillStyle = '#F6EFE6'; g.fillRect(-rw, my - 9, rw * 2, 9 + o * 7 + F.mt * 5);
+    g.fillStyle = '#F6EFE6'; g.fillRect(-rw, my - 8, rw * 2, 8 + o * 7 + F.mt * 5);
     g.fillStyle = '#C8604F'; g.beginPath(); g.ellipse(0, my + h + 4, rw * 0.5, 7 + o * 8, 0, 0, 7); g.fill(); g.restore();
     g.strokeStyle = '#3A1A10'; g.lineWidth = 3; g.stroke(M);
   }
-  // mustache sits on the top lip, drawn last so it overlaps the mouth
-  g.fillStyle = '#0D0806'; g.beginPath(); g.moveTo(-70, 100); g.bezierCurveTo(-62, 70, -20, 68, 0, 84); g.bezierCurveTo(20, 68, 62, 70, 70, 100); g.bezierCurveTo(52, 94, 22, 100, 0, 97); g.bezierCurveTo(-22, 100, -52, 94, -70, 100); g.fill();
+  // moustache: full, shaped, ends turned down at the corners; drawn last so it overlaps the lip
+  g.fillStyle = BEARD; g.beginPath(); g.moveTo(-74, 100); g.bezierCurveTo(-70, 64, -24, 58, 0, 78); g.bezierCurveTo(24, 58, 70, 64, 74, 100); g.bezierCurveTo(60, 108, 26, 104, 0, 97); g.bezierCurveTo(-26, 104, -60, 108, -74, 100); g.fill();
+  g.strokeStyle = 'rgba(70,45,35,0.55)'; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-50, 78); g.quadraticCurveTo(-26, 70, -6, 82); g.moveTo(50, 78); g.quadraticCurveTo(26, 70, 6, 82); g.stroke();
 }
 
 function drawHead(g, F) {
@@ -117,6 +124,11 @@ function drawHead(g, F) {
   const fh = g.createLinearGradient(0, -120, 0, -60); fh.addColorStop(0, 'rgba(60,25,8,0.5)'); fh.addColorStop(1, 'rgba(60,25,8,0)'); g.fillStyle = fh; g.fillRect(-130, -125, 260, 70);
   g.fillStyle = `rgba(210,90,60,${0.12 + F.smile * 0.1})`; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 76, 44, 30, 20, 0, 0, 7); g.fill(); }
   g.restore();
+  g.save(); facePath(g); g.clip();
+  for (const sx of [-1, 1]) { const tg = g.createRadialGradient(sx * 112, -44, 4, sx * 112, -44, 58); tg.addColorStop(0, 'rgba(12,7,5,0.32)'); tg.addColorStop(1, 'rgba(12,7,5,0)'); g.fillStyle = tg; g.fillRect(sx * 112 - 60, -120, 120, 110);
+    g.fillStyle = 'rgba(255,225,170,0.12)'; g.beginPath(); g.ellipse(sx * 68, 18, 30, 12, sx * -0.45, 0, 7); g.fill();
+    g.strokeStyle = `rgba(110,55,22,${0.18 + F.smile * 0.35})`; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx * 40, 62); g.quadraticCurveTo(sx * 58, 82, sx * 62, 104); g.stroke(); }
+  g.restore();
   nose(g); eye(g, -1, F); eye(g, 1, F); brows(g, F); mustacheAndMouth(g, F);
   put(g, HAIR_FRONT);
 }
@@ -124,11 +136,11 @@ function drawHead(g, F) {
 // ---- hands: a separate layer; fingers are capsules, curled fingers are knuckles ------------------------------------------------
 // ext = [thumb, index, middle, ring, pinky] 0..1, spread = fan of the fingers, a = tilt of the whole hand (rad, negative = toward screen-left)
 const HANDS = {
-  point: { ext: [0.25, 1, 0, 0, 0], spread: 0, a: -0.95, W: [-215, 392] },
-  up: { ext: [0.15, 1, 0, 0, 0], spread: 0, a: -0.12, W: [-200, 410] },
-  open: { ext: [0.85, 1, 1, 1, 1], spread: 0.1, a: -0.45, W: [-222, 410] },
-  stop: { ext: [0.7, 1, 1, 1, 1], spread: 0.02, a: -0.08, W: [-205, 400] },
-  thumbs: { ext: [1, 0, 0, 0, 0], spread: 0, a: -0.1, W: [-200, 415] },
+  point: { ext: [0.25, 1, 0, 0, 0], spread: 0, a: -0.95, W: [-232, 352] },
+  up: { ext: [0.15, 1, 0, 0, 0], spread: 0, a: -0.12, W: [-214, 372] },
+  open: { ext: [0.85, 1, 1, 1, 1], spread: 0.1, a: -0.45, W: [-238, 372] },
+  stop: { ext: [0.7, 1, 1, 1, 1], spread: 0.02, a: -0.08, W: [-224, 366] },
+  thumbs: { ext: [1, 0, 0, 0, 0], spread: 0, a: -0.1, W: [-216, 378] },
 };
 function capsule(g, x0, y0, x1, y1, w, col, edge) { g.lineCap = 'round'; g.strokeStyle = edge; g.lineWidth = w + 6; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(255,225,170,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0 - w * 0.2, y0 - 2); g.lineTo(x1 - w * 0.2, y1 + 1); g.stroke(); }
 function hand(g, H) {
@@ -138,7 +150,7 @@ function hand(g, H) {
   const pg = g.createLinearGradient(-37, 0, 37, 0); pg.addColorStop(0, 'rgba(255,225,170,0.25)'); pg.addColorStop(1, 'rgba(110,55,20,0.3)'); g.fillStyle = pg; g.beginPath(); g.roundRect(-37, -88, 74, 96, 26); g.fill();
   for (let i = 0; i < 4; i++) { if (H.ext[i + 1] >= 0.1) continue; const x = -27 + i * 18; g.fillStyle = SK.base; g.strokeStyle = SK.deep; g.lineWidth = 3; g.beginPath(); g.roundRect(x - fw[i] / 2 - 1, -92, fw[i] + 2, 40, 10); g.fill(); g.stroke(); g.strokeStyle = 'rgba(100,50,20,0.5)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x - 6, -66); g.quadraticCurveTo(x, -62, x + 6, -66); g.stroke(); }
   const te = H.ext[0]; const tx0 = 34, ty0 = -26, up = te > 0.7 && H.ext[1] < 0.1; const tx1 = up ? tx0 + 6 : tx0 + 22 * te + 6, ty1 = up ? ty0 - 82 : ty0 - 40 * te - 8;
-  capsule(g, tx0, ty0, tx1, ty1, 21, SK.base, SK.deep);
+  capsule(g, tx0 - 2, ty0, tx1 - 2, ty1, up ? 27 : 21, SK.base, SK.deep);
 }
 function arm(g, th, key, k, wob) {
   const H = HANDS[key]; if (!H || k < 0.01) return;

@@ -30,3 +30,7 @@ Continuous IK arms and fingers, same face logic. Kept for films that need counti
 - **Looks**: `kai` (curly hair, beard, hoodie) and `mira` (bun, glasses, coral top). New look = one entry in `LOOKS`. On black boards the outfit is lightened automatically.
 
 Check the rig without rendering a film: `node tools/host_preview.mjs kai out.png` (every gesture on one sheet; `NAMES=point,wow,count3` for a subset). Rig metrics for a real film: `node tools/lint.mjs projects/<name>`. Always look at it after changing a pose: IK elbows flip when a wrist target is too close to its shoulder (keep wrist-shoulder distance above about 120 px and x beyond the shoulder x).
+
+## Ravi face update (unslop reel)
+Narrower jaw, taller curls, a beard with a hard cheek line-up, softer cheek highlight, hands pulled beside the face instead of the chest. Captions: spoken words in `Body`, keywords in `Display` at 1.1x with an accent colour, a halftone-dot shadow (`dotShadow` in `engine/core.mjs`) and a dotted underline. On the cream theme cards get a halftone shadow (`shadowBox` in `engine/devices.mjs`, cached per card size: uncached it made frames 7x slower).
+`slider` block: before/after wipe on a `reveal` event, `ring` events (x, y, rx, ry as fractions of the image).

@@ -1,5 +1,5 @@
 // Draws one frame: background, stage blocks (swap in/out), captions, furniture, host, transitions, camera.
-import { clamp, lerp, ease, P, rr, rng } from './core.mjs';
+import { clamp, lerp, ease, P, rr, rng, dotShadow } from './core.mjs';
 import { createCanvas } from '@napi-rs/canvas';
 import { theme } from './theme.mjs';
 import { blocks as DEV } from './devices.mjs';
@@ -26,7 +26,9 @@ function captions(ctx, s, t, th, L, style) {
   const ch = s.chunks.find((c) => t >= c.t0 && t < c.t1) || (t >= s.t0 ? null : null); if (!ch) return;
   const host = style === 'host'; const size = host ? 76 : 84; const maxW = L.caption.w;
   ctx.textBaseline = 'alphabetic';
-    const meas = (w) => { ctx.font = w.key && !host ? `italic ${size * 1.16}px Serif` : F(800, size); return ctx.measureText(w.w).width + (w.key && host ? 44 : 0); };
+  // spoken words: Bricolage bold. keywords: Archivo Black, a little larger, accent colour, halftone-dot shadow and a dotted underline
+  const fontOf = (w) => (w.key ? `400 ${Math.round(size * 1.1)}px Display` : `700 ${size}px Body`);
+  const meas = (w) => { ctx.font = fontOf(w); return ctx.measureText(w.w).width + (w.key ? 14 : 0); };
   const sp = size * 0.3; const lines = [[]]; let lw = 0;
   ch.words.forEach((w) => { const m = meas(w); if (lw + m > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ w, m }); lw += m + sp; });
   const lh = size * 1.32; const y0 = L.caption.y + (host ? 80 : 120) + (lines.length > 1 ? 14 : 0);
@@ -34,9 +36,12 @@ function captions(ctx, s, t, th, L, style) {
     const tw = ln.reduce((a, o) => a + o.m + sp, -sp); let x = L.caption.x + (L.caption.w - tw) / 2; const y = y0 + li * lh;
     ln.forEach(({ w, m }) => {
       const k = clamp((t - (w.t0 - 0.07)) / 0.08); if (k > 0) {
-        ctx.save(); ctx.translate(x + m / 2, y - size * 0.3); ctx.globalAlpha = k;
-        if (w.key && host) { ctx.fillStyle = th.accent; rr(ctx, -m / 2, -size * 0.74, m, size * 1.18, 22); ctx.fill(); ctx.fillStyle = th.onAccent; ctx.font = F(800, size); ctx.fillText(w.w, -m / 2 + 22, size * 0.3); }
-        else { ctx.fillStyle = w.key ? th.accent : th.ink; ctx.font = w.key && !host ? `italic ${size * 1.16}px Serif` : F(800, size); ctx.fillText(w.w, -m / 2, size * 0.3); }
+        ctx.save(); ctx.translate(x + m / 2, y - size * 0.3 + (1 - k) * 10); ctx.globalAlpha = k; ctx.font = fontOf(w);
+        if (w.key) {
+          dotShadow(ctx, w.w, fontOf(w), -m / 2 + 7, size * 0.3, th.name === 'black' ? 'rgba(244,242,236,0.45)' : 'rgba(20,20,19,0.62)', 5, 6);
+          ctx.fillStyle = th.accent; ctx.fillText(w.w, -m / 2 + 7, size * 0.3);
+          ctx.fillStyle = th.accent; for (let dx = -m / 2 + 8; dx < m / 2 - 6; dx += 9) { ctx.beginPath(); ctx.arc(dx, size * 0.3 + 15, 2.8, 0, 7); ctx.fill(); }
+        } else { ctx.fillStyle = th.ink; ctx.fillText(w.w, -m / 2, size * 0.3); }
         ctx.restore();
       }
       x += m + sp;

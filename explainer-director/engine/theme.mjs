@@ -10,6 +10,8 @@ export function registerFonts() {
   GlobalFonts.registerFromPath(path.join(dir, 'Serif-italic.woff2'), 'Serif');
   for (const w of [500, 700]) GlobalFonts.registerFromPath(path.join(dir, `Mono-${w}.woff2`), 'Mono');
   GlobalFonts.registerFromPath(path.join(dir, 'Hand-700.woff2'), 'Hand');
+  GlobalFonts.registerFromPath(path.join(dir, 'ArchivoBlack.ttf'), 'Display'); // headlines, numbers, highlighted words
+  GlobalFonts.registerFromPath(path.join(dir, 'Bricolage.ttf'), 'Body'); // the spoken line
 }
 
 // One accent per film. Two boards. Everything else is derived so a new accent never breaks contrast.

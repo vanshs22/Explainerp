@@ -24,7 +24,7 @@ def run(proj, render=True):
         boxes = []
         for b, txt, conf in res:
             xs = [p[0] for p in b]; ys = [p[1] for p in b]; x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); boxes.append({"t": txt, "c": float(conf), "x0": x0, "x1": x1, "y0": y0, "y1": y1, "h": y1 - y0})
-        shots_ = [bk for bk in M['blocks'] if bk['type'] in ('shot', 'clip', 'code') and bk['t0'] <= t < bk['t1']]
+        shots_ = [bk for bk in M['blocks'] if bk['type'] in ('shot', 'clip', 'code', 'slider') and bk['t0'] <= t < bk['t1']]
         inshot = lambda b: any(bk['rect']['x'] - 10 <= (b['x0'] + b['x1']) / 2 <= bk['rect']['x'] + bk['rect']['w'] + 10 and bk['rect']['y'] - 10 <= (b['y0'] + b['y1']) / 2 <= bk['rect']['y'] + bk['rect']['h'] + 10 for bk in shots_)  # text inside a real screenshot is the screenshot's, not ours
         body = [b for b in boxes if not inshot(b) and not (cap_y[0] <= b["y0"] <= cap_y[1]) and b["y0"] > 130 and len(b["t"]) >= 2 and re.search(r"[A-Za-z0-9]{2}", b["t"])]
         small = [b for b in body if b["h"] < 30]; clip = [b for b in boxes if b["x0"] < 10 or b["x1"] > W - 10 or (b["y0"] < 4) or b["y1"] > H - 4]

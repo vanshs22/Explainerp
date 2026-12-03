@@ -1,17 +1,39 @@
 // Infographic blocks. draw(ctx, S): S = { lt (local seconds), R {x,y,w,h}, th, p (props), ev (local events [{t,op,...}]), A (loaded images) }
 // A block that is on screen changes state on spoken words (ev) instead of cutting away: that is the whole style.
-import { clamp, lerp, ease, P, rr, drawCover, wrap, pen, ellipsePts, fmt, compact, rng } from './core.mjs';
+import { createCanvas } from '@napi-rs/canvas';
+import { clamp, lerp, ease, P, rr, drawCover, wrap, pen, ellipsePts, fmt, compact, rng, dotShadow } from './core.mjs';
 import { icon, logo, brandHex, lum } from './icons.mjs';
 
 const F = (w, s) => `${w} ${s}px Inter`;
 const SERIF = (s) => `italic ${s}px Serif`;
+const DISP = (s) => `400 ${s}px Display`;
 const MONO = (s) => `500 ${s}px Mono`;
 const evs = (S, op) => S.ev.filter((e) => e.op === op);
 const when = (S, op, i = 0) => { const e = evs(S, op)[i]; return e ? e.t : Infinity; };
 const lastIdx = (S, op) => { let k = -1; for (const e of evs(S, op)) if (e.t <= S.lt) k = e.i ?? k + 1; return k; };
 
+// the lift under a card. Cream paper gets the printed halftone-dot shadow of the reference reels; other themes keep the soft blur.
+const HALF = new Map();
+export function shadowBox(ctx, th, x, y, w, h, r, fill) {
+  if (th.name === 'cream') {
+    const dx = 12, dy = 14, reach = 30, step = 7, W = Math.round(w), H = Math.round(h), key = W + 'x' + H; let c = HALF.get(key);
+    if (!c) {
+      if (HALF.size > 80) HALF.clear();
+      // dots are drawn once per card size into a small canvas; thousands of arcs per frame were 7x slower than everything else together
+      c = createCanvas(W + 2 * reach + dx + 2, H + 2 * reach + dy + 2); const g = c.getContext('2d'); g.translate(reach, reach); g.fillStyle = 'rgba(20,20,19,0.58)'; g.beginPath();
+      for (let py = -reach; py < H + dy + reach; py += step) for (let px = -reach; px < W + dx + reach; px += step) {
+        if (px > 6 && px < W - 6 && py > 6 && py < H - 6) continue;
+        const ex = Math.max(dx - px, 0, px - (dx + W)), ey = Math.max(dy - py, 0, py - (dy + H)), d = Math.hypot(ex, ey); if (d >= reach) continue;
+        const rad = 2.7 * (1 - d / reach) ** 0.9; if (rad < 0.5) continue; g.moveTo(px + rad, py); g.arc(px, py, rad, 0, 7);
+      }
+      g.fill(); HALF.set(key, c);
+    }
+    ctx.drawImage(c, x - reach, y - reach);
+  } else { ctx.save(); ctx.shadowColor = th.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = fill || th.card; rr(ctx, x, y, w, h, r); ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.fillStyle = fill || th.card; rr(ctx, x, y, w, h, r); ctx.fill(); ctx.restore();
+}
 export function card(ctx, x, y, w, h, th, r = 40, fill) {
-  ctx.save(); ctx.shadowColor = th.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = fill || th.card; rr(ctx, x, y, w, h, r); ctx.fill(); ctx.restore();
+  shadowBox(ctx, th, x, y, w, h, r, fill);
   ctx.save(); ctx.strokeStyle = th.border; ctx.lineWidth = 2; rr(ctx, x, y, w, h, r); ctx.stroke(); ctx.restore();
 }
 function pill(ctx, text, x, y, th, { bg, fg, size = 34, padX = 26, h = 66, font } = {}) {
@@ -20,15 +42,15 @@ function pill(ctx, text, x, y, th, { bg, fg, size = 34, padX = 26, h = 66, font 
   ctx.fillStyle = fg || th.onAccent; ctx.textBaseline = 'middle'; ctx.fillText(text, x + padX, y + h / 2 + 2);
   return w;
 }
-// text with *accent* words drawn in serif italic
-function rich(ctx, str, cx, y, size, th, a = 1, align = 'center') {
+// headline text in Archivo Black; *accent* words in the accent colour with a halftone-dot shadow. Shrinks to fit maxW.
+function rich(ctx, str, cx, y, size, th, a = 1, align = 'center', maxW = 0) {
   const toks = str.split(/(\*[^*]+\*)/).filter(Boolean).map((s) => (s[0] === '*' ? { t: s.slice(1, -1), acc: true } : { t: s }));
-  const wd = (k) => { ctx.font = k.acc ? SERIF(size * 1.14) : F(800, size); return ctx.measureText(k.t).width; };
-  const total = toks.reduce((s, k) => s + wd(k), 0);
+  const wd = (k, sz) => { ctx.font = DISP(sz); return ctx.measureText(k.t).width; };
+  let total = toks.reduce((s, k) => s + wd(k, size), 0); if (maxW && total > maxW) { size *= maxW / total; total = maxW; }
   let x = align === 'center' ? cx - total / 2 : cx;
   ctx.globalAlpha *= a; ctx.textBaseline = 'alphabetic';
   const acc = [];
-  for (const k of toks) { ctx.font = k.acc ? SERIF(size * 1.14) : F(800, size); ctx.fillStyle = k.acc ? th.accent : th.ink; ctx.fillText(k.t, x, y); if (k.acc) acc.push([x, wd(k)]); x += wd(k); }
+  for (const k of toks) { const w = wd(k, size); ctx.font = DISP(size); if (k.acc) dotShadow(ctx, k.t, DISP(size), x, y, th.name === 'black' ? 'rgba(244,242,236,0.4)' : 'rgba(20,20,19,0.55)', size * 0.05, size * 0.06, Math.max(4, size / 20)); ctx.fillStyle = k.acc ? th.accent : th.ink; ctx.fillText(k.t, x, y); if (k.acc) acc.push([x, w]); x += w; }
   ctx.globalAlpha /= a || 1;
   return acc;
 }
@@ -43,8 +65,11 @@ export const blocks = {
   hero(ctx, S) {
     const { R, th, p, lt } = S; const lines = p.lines; const size = p.size || 108; const lh = size * 1.22;
     const y0 = R.y + R.h / 2 - ((lines.length - 1) * lh) / 2 + size * 0.3;
-    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.34, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 22); const acc = rich(ctx, ln, R.x + R.w / 2, y0 + i * lh, size, th, clamp(k * 1.4)); ctx.restore();
+    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.34, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 22); const acc = rich(ctx, ln, R.x + R.w / 2, y0 + i * lh, size, th, clamp(k * 1.4), 'center', R.w - (p.badge ? 150 : 40)); ctx.restore();
       const t0 = (le ? le.t : 0.05 + i * 0.16) + 0.45; acc.forEach(([ax, aw], j) => pen(ctx, [[ax, y0 + i * lh + size * 0.2], [ax + aw * 0.5, y0 + i * lh + size * 0.26], [ax + aw, y0 + i * lh + size * 0.18]], P(lt, t0, 0.45, ease.inOut), { w: 9, color: th.accent, seed: 11 + i + j, wob: 2 })); });
+    if (p.badge) { // tilted sticker with the step number, like the reference
+      const bk = pop(lt, 0.45, 0.32), bs = 112, bx = R.x + R.w - bs / 2 - 6, by = y0 - size * 0.62; ctx.save(); ctx.translate(bx, by); ctx.rotate(0.12); ctx.scale(bk, bk); ctx.fillStyle = th.accent; ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 6; rr(ctx, -bs / 2, -bs / 2, bs, bs, 26); ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.fillStyle = th.onAccent; ctx.font = DISP(70); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.badge), 0, 6); ctx.restore(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
     if (p.sub) { ctx.font = MONO(34); ctx.fillStyle = th.muted; ctx.textAlign = 'center'; ctx.globalAlpha = P(lt, 0.6, 0.3); ctx.fillText(p.sub, R.x + R.w / 2, y0 + lines.length * lh + 20); ctx.globalAlpha = 1; ctx.textAlign = 'left'; }
   },
 
@@ -80,11 +105,12 @@ export const blocks = {
     const { R, th, p, lt } = S; const t0 = isFinite(when(S, 'count')) ? when(S, 'count') : 0.15; const v = lerp(p.from || 0, p.value, ease.out(clamp(((S.ltf ?? lt) - t0) / (p.dur || 1.0))));
     const cy = R.y + R.h / 2; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     ctx.font = MONO(38); ctx.fillStyle = th.muted; ctx.fillText(p.label || '', R.x + R.w / 2, cy - 170);
-    const txt = (p.prefix || '') + (p.dec ? v.toFixed(p.dec) : p.compact ? compact(v) : fmt(v)) + (p.suffix || ''); let size = 260; ctx.font = F(900, size); while (ctx.measureText(txt).width > R.w - 40) { size -= 8; ctx.font = F(900, size); }
+    const txt = (p.prefix || '') + (p.dec ? v.toFixed(p.dec) : p.compact ? compact(v) : fmt(v)) + (p.suffix || ''); let size = 250; ctx.font = DISP(size); while (ctx.measureText(txt).width > R.w - 60) { size -= 8; ctx.font = DISP(size); }
+    dotShadow(ctx, txt, DISP(size), R.x + R.w / 2 - ctx.measureText(txt).width / 2, cy + 90, th.name === 'black' ? 'rgba(244,242,236,0.35)' : 'rgba(20,20,19,0.5)', 9, 10, 8);
     ctx.fillStyle = th.ink; ctx.fillText(txt, R.x + R.w / 2, cy + 90);
     ctx.fillStyle = th.accent; ctx.fillRect(R.x + R.w / 2 - 90, cy + 130, 180 * P(lt, t0, 0.5), 10);
     if (p.sub) { ctx.font = F(600, 44); ctx.fillStyle = th.muted; ctx.globalAlpha = P(lt, t0 + 0.5, 0.3); ctx.fillText(p.sub, R.x + R.w / 2, cy + 230); ctx.globalAlpha = 1; }
-    const rg = when(S, 'ring'); if (isFinite(rg)) { ctx.font = F(900, size); const w = ctx.measureText(txt).width; ring(ctx, R.x + R.w / 2, cy + 90 - size * 0.34, w / 2 + 50, size * 0.62, P(lt, rg, 0.45, ease.inOut), th); }
+    const rg = when(S, 'ring'); if (isFinite(rg)) { ctx.font = DISP(size); const w = ctx.measureText(txt).width; ring(ctx, R.x + R.w / 2, cy + 90 - size * 0.34, w / 2 + 50, size * 0.62, P(lt, rg, 0.45, ease.inOut), th); }
     ctx.textAlign = 'left';
   },
 
@@ -130,10 +156,26 @@ export const blocks = {
     if (p.tag) { const k = P(lt, 0.3, 0.3); ctx.globalAlpha = k; ctx.font = MONO(30); ctx.fillStyle = th.muted; ctx.fillText(p.tag, x + 6, y + ch + 46); ctx.globalAlpha = 1; }
   },
 
+  // ---- before / after: a wipe line sweeps across on the 'reveal' word and the second picture takes over ----------
+  slider(ctx, S) {
+    const { R, th, p, lt, A } = S; const a = A[p.before], b = A[p.after]; if (!a || !b) return;
+    const ch = R.h - 56, x = R.x, y = R.y; card(ctx, x, y, R.w, ch, th, 34, th.card);
+    const ix = x + 14, iy = y + 14, iw = R.w - 28, ih = ch - 28; const t0 = when(S, 'reveal'); const k = isFinite(t0) ? ease.inOut(clamp((lt - t0) / 1.3)) : 0; const wx = ix + iw * k;
+    const gm = (im) => { const sc = Math.max(iw / im.width, ih / im.height), dw = im.width * sc, dh = im.height * sc; return { dw, dh, ox: ix - (dw - iw) * (p.fx ?? 0.5), oy: iy - (dh - ih) * (p.fy ?? 0.3) }; };
+    const cover = (im) => { const g = gm(im); ctx.drawImage(im, g.ox, g.oy, g.dw, g.dh); };
+    ctx.save(); rr(ctx, ix, iy, iw, ih, 22); ctx.clip(); cover(a);
+    if (k > 0) { ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, wx - ix, ih); ctx.clip(); cover(b); ctx.restore(); }
+    if (k < 0.6) { const g = gm(a); evs(S, 'ring').forEach((e, j) => ring(ctx, g.ox + e.x * g.dw, g.oy + e.y * g.dh, e.rx * g.dw, e.ry * g.dh, P(lt, e.t, 0.5, ease.inOut), th, 7 + j)); }
+    if (k > 0 && k < 1) { ctx.fillStyle = '#fff'; ctx.fillRect(wx - 3, iy, 6, ih); ctx.beginPath(); ctx.arc(wx, iy + ih / 2, 26, 0, 7); ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(wx - 9, iy + ih / 2 - 8); ctx.lineTo(wx - 15, iy + ih / 2); ctx.lineTo(wx - 9, iy + ih / 2 + 8); ctx.moveTo(wx + 9, iy + ih / 2 - 8); ctx.lineTo(wx + 15, iy + ih / 2); ctx.lineTo(wx + 9, iy + ih / 2 + 8); ctx.stroke(); }
+    ctx.restore();
+    ctx.textBaseline = 'middle'; if (k < 0.98) pill(ctx, p.labelA || 'before', ix + iw - 190, iy + 22, th, { bg: th.bad, fg: '#fff', size: 30, h: 54, padX: 22 }); if (k > 0.12) pill(ctx, p.labelB || 'after', ix + 22, iy + 22, th, { bg: th.good, fg: '#fff', size: 30, h: 54, padX: 22 });
+    if (p.tag) { ctx.globalAlpha = P(lt, 0.3, 0.3); ctx.font = MONO(30); ctx.fillStyle = th.muted; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.tag, x + 6, y + ch + 46); ctx.globalAlpha = 1; }
+  },
+
   // ---- terminal ---------------------------------------------------------------------------
   terminal(ctx, S) {
     const { R, th, p, lt } = S; const h = Math.min(R.h, 120 + p.lines.length * 78); const y = R.y + (R.h - h) / 2; const x = R.x;
-    ctx.save(); ctx.shadowColor = th.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = th.code; rr(ctx, x, y, R.w, h, 34); ctx.fill(); ctx.restore();
+    shadowBox(ctx, th, x, y, R.w, h, 34, th.code);
     ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 40 + i * 36, y + 38, 11, 0, 7); ctx.fill(); });
     ctx.font = MONO(40); ctx.textBaseline = 'alphabetic';
     p.lines.forEach((ln, i) => {
@@ -209,14 +251,14 @@ export const blocks = {
   clip(ctx, S) {
     const { R, th, p, lt, A } = S; const c = A[p.src]; if (!c || !c.frames) return; const fr = c.frames; const f0 = fr[0]; const cr = p.crop || [0, 0, f0.width, f0.height]; const sc = p.scale || Math.min(1, (R.w - 28) / cr[2]); const w = cr[2] * sc, h = cr[3] * sc;
     const x = R.x + (R.w - w) / 2, y = R.y + (R.h - h - (p.tag ? 50 : 0)) / 2; const i = Math.max(0, Math.floor(lt * c.fps + (p.offset || 0) * c.fps)) % fr.length; // negative offset: hold the first frame, start later
-    ctx.save(); ctx.shadowColor = th.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = '#0d0b14'; rr(ctx, x - 14, y - 14, w + 28, h + 28, 34); ctx.fill(); ctx.restore();
+    shadowBox(ctx, th, x - 14, y - 14, w + 28, h + 28, 34, '#0d0b14');
     ctx.save(); rr(ctx, x, y, w, h, 22); ctx.clip(); ctx.imageSmoothingEnabled = false; ctx.drawImage(fr[i], cr[0], cr[1], cr[2], cr[3], x, y, w, h); ctx.restore();
     if (p.tag) { ctx.font = MONO(30); ctx.fillStyle = th.muted; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; let tg = p.tag; while (ctx.measureText(tg).width > R.w - 10 && tg.length > 8) tg = tg.slice(0, -2); ctx.fillText(tg, R.x + R.w / 2, y + h + 58); ctx.textAlign = 'left'; }
   },
 
   // ---- code window: lines type in on words, one line can be lit -----------------------------------------------------------------------
   code(ctx, S) {
-    const { R, th, p, lt } = S; const size = p.size || 38, lh = size * 1.55, n = p.lines.length, h = 110 + n * lh + 30, y = R.y + (R.h - h) / 2; ctx.save(); ctx.shadowColor = th.shadow; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = '#12131A'; rr(ctx, R.x, y, R.w, h, 34); ctx.fill(); ctx.restore();
+    const { R, th, p, lt } = S; const size = p.size || 38, lh = size * 1.55, n = p.lines.length, h = 110 + n * lh + 30, y = R.y + (R.h - h) / 2; shadowBox(ctx, th, R.x, y, R.w, h, 34, '#12131A');
     ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(R.x + 40 + i * 36, y + 40, 11, 0, 7); ctx.fill(); });
     ctx.font = MONO(28); ctx.fillStyle = '#7B7F8C'; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.title || '', R.x + 170, y + 50);
     const KW = /^(import|from|export|const|let|var|function|return|new|await|async|if|else|for|of|in)$/, TOK = /(\/\/.*$|"[^"]*"|'[^']*'|`[^`]*`|\b\d+(?:\.\d+)?\b|[A-Za-z_$][\w$]*|\s+|.)/g;

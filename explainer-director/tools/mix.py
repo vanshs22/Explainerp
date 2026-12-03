@@ -61,7 +61,7 @@ def music(dur, voice_env):
         root = [45, 41, 36, 43][bar % 4]
         for k in range(8):
             ts = int((bar * beat * 4 + k * beat * 0.5) * SR)
-            if ts + int(0.3 * SR) >= n: break
+            if ts + int(0.4 * SR) >= n: break
             if k in (0, 4): tt = np.arange(int(0.18 * SR)) / SR; x[ts:ts + len(tt)] += np.sin(2 * np.pi * (48 + 60 * np.exp(-tt * 40)) * tt) * np.exp(-tt * 18) * 0.9
             if k % 2 == 1: h = bp(rs.randn(int(0.03 * SR)), 6000, 12000) * np.exp(-np.arange(int(0.03 * SR)) / (0.008 * SR)) * 0.18; x[ts:ts + len(h)] += h
             if k in (0, 3, 6): tt = np.arange(int(0.35 * SR)) / SR; x[ts:ts + len(tt)] += np.sin(2 * np.pi * 440 * 2 ** ((root - 69) / 12) * tt) * np.exp(-tt * 5) * 0.45

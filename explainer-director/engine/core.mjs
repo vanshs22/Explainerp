@@ -1,3 +1,4 @@
+import { createCanvas } from '@napi-rs/canvas';
 // Shared math + drawing helpers. All coordinates are in a 1080x1920 design space; the renderer scales.
 import { loadImage } from '@napi-rs/canvas';
 
@@ -62,3 +63,17 @@ export const ellipsePts = (cx, cy, rx, ry, a0 = -2.2, turns = 1.08, n = 40) =>
   Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (i / n) * turns * Math.PI * 2; return [cx + Math.cos(a) * rx * (1 + 0.04 * Math.sin(a * 2)), cy + Math.sin(a) * ry]; });
 export const fmt = (n) => Math.round(n).toLocaleString('en-US');
 export const compact = (n) => (n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(Math.round(n)));
+
+// halftone-dot shadow of a text run (the printed look of the reference reels). The dot positions are sampled once per (font, text) and cached.
+const HT = new Map();
+export function dotShadow(ctx, text, font, x, y, color, dx = 5, dy = 6, step = 5) {
+  const key = font + '|' + text; let pts = HT.get(key);
+  if (!pts) {
+    const size = parseFloat(font.match(/([\d.]+)px/)[1]); const m = createCanvas(8, 8).getContext('2d'); m.font = font;
+    const w = Math.ceil(m.measureText(text).width) + 16, h = Math.ceil(size * 1.5), base = h * 0.78; const cv = createCanvas(w, h), g = cv.getContext('2d');
+    g.font = font; g.fillStyle = '#000'; g.fillText(text, 8, base); const d = g.getImageData(0, 0, w, h).data; pts = [];
+    for (let yy = step / 2; yy < h; yy += step) for (let xx = step / 2; xx < w; xx += step) if (d[((yy | 0) * w + (xx | 0)) * 4 + 3] > 100) pts.push([xx - 8, yy - base]);
+    HT.set(key, pts);
+  }
+  ctx.save(); ctx.fillStyle = color; ctx.beginPath(); for (const [px, py] of pts) { ctx.moveTo(x + px + dx + 1.8, y + py + dy); ctx.arc(x + px + dx, y + py + dy, 1.8, 0, 7); } ctx.fill(); ctx.restore();
+}
