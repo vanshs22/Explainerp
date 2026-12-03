@@ -26,7 +26,9 @@ export function theme(name = 'white', accent = '#E8481C', accent2) {
     name, accent, accent2, bg: '#0B0B0F', dot: '#1A1B22', ink: '#F4F2EC', muted: '#8E9099', card: '#15161D', border: '#262833',
     shadow: 'rgba(0,0,0,0.55)', good: '#4ADE80', bad: '#FF5A4E', soft: accent + '26', onAccent: '#0B0B0F', glow: accent + '30', code: '#0E0F14', codeInk: '#E9E7E1',
   };
-  return name === 'black' ? black : white;
+  // warm paper, like the reference reels: greige base, near-black ink, the accent used sparingly
+  const cream = { ...white, bg: '#E8E4D9', dot: '#D9D4C6', muted: '#77726A', card: '#FBFAF5', border: '#D5CFC0', shadow: 'rgba(40,30,15,0.20)' };
+  return name === 'black' ? black : name === 'cream' ? cream : white;
 }
 
 // Layout slots (1080x1920). Host style leaves the lower 30% to the host; board style gives the stage the room.

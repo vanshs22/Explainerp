@@ -36,3 +36,10 @@ Real UI screenshots (Claude app, GitHub repo page, terminal), real avatars and l
 3. Every beat is anchored to a spoken word by timestamp (word timings measured on the real voice), so visuals land on the word, not near it.
 4. Text never smaller than 30 px (1080 wide); captions kept clear of the host; QA tool fails the build otherwise.
 5. Sound: voice + soft music bed (-24 dB, ducked under speech) + one SFX per visual event, all generated locally and anchored to the same timestamps.
+
+## Ravi reference (reel "03 step 1 desktop app", 65.6 s, 720x1280)
+Measured from frame strips at 30 fps and 0.2 s steps.
+- **Page:** greige paper with fine grain, mono eyebrow top-left (`// 03 - step 1 - desktop app`), `STEP 1/6` top-right with the number in orange, a huge heavy title with one orange highlighted word, cards with a halftone shadow, a small "time card" widget bottom-left, the avatar bottom-right.
+- **Avatar:** stylised, shaded, front-facing; curly hair, trimmed beard, black hoodie with an orange pixel mark; chest-cropped behind a laptop edge.
+- **Motion:** the body stays; a hand layer pops in from the side (point toward the card, finger up, open palm, thumbs up with a wink, magnifier, chin-hand) and drops away between beats; the face keeps eye contact, head sways slightly, mouth follows the voice.
+- **Built:** cream theme, STEP counter, Ravi (hand pop-in with overshoot, planned gestures). **Not built yet:** halftone card shadows, the time-card widget, magnifier/chin-hand poses, wink.

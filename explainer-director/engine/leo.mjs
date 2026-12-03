@@ -123,4 +123,4 @@ export function buildLeo(sb, tl, timing, FPS) {
   const at = { x: 730, y: 1985, scale: 0.55, mirror: true, ...(sb.hostAt || {}) };
   return { plan, frames, draw: (ctx, f, th) => drawLeo(ctx, th, frames[Math.min(f, frames.length - 1)], at) };
 }
-export { drawLeo, face, mouth };
+export { drawLeo, face, mouth, visAt, Spring };

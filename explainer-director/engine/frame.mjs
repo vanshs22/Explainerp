@@ -14,12 +14,12 @@ function grain(ctx, W, H, strength) { // static film grain: the same pattern eve
 function bg(ctx, th, t, W, H) {
   ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
   // five layers: base, drifting colour mesh, dot grid, (content), grade + grain + vignette on top (see the end of draw())
-  const dark = th.name === 'black'; const blobs = [[0.18, 0.22, th.accent, dark ? '33' : '26', 0.9], [0.88, 0.5, th.accent2, dark ? '2B' : '20', 1.1], [0.35, 0.92, th.accent, dark ? '22' : '18', 0.8]];
+  const dark = th.name === 'black', paper = th.name === 'cream'; const blobs = [[0.18, 0.22, th.accent, dark ? '33' : paper ? '08' : '26', 0.9], [0.88, 0.5, th.accent2, dark ? '2B' : paper ? '06' : '20', 1.1], [0.35, 0.92, th.accent, dark ? '22' : paper ? '05' : '18', 0.8]];
   blobs.forEach(([x, y, c, a, sp], i) => { const cx = W * (x + 0.05 * Math.sin(t * 0.25 * sp + i * 2)), cy = H * (y + 0.035 * Math.cos(t * 0.21 * sp + i)); const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, H * 0.5); g.addColorStop(0, c + a); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); });
   ctx.fillStyle = th.dot; const off = (t * 6) % 54; for (let y = -54 + off; y < H; y += 54) for (let x = 27; x < W; x += 54) ctx.fillRect(x, y, 4, 4);
 }
 function finish(ctx, th, W, H) {
-  const dark = th.name === 'black'; const g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.5)' : 'rgba(60,40,20,0.14)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); grain(ctx, W, H, dark ? 0.07 : 0.05);
+  const dark = th.name === 'black'; const g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.5)' : 'rgba(60,40,20,0.14)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); grain(ctx, W, H, dark ? 0.07 : th.name === 'cream' ? 0.075 : 0.05);
 }
 
 function captions(ctx, s, t, th, L, style) {
@@ -46,7 +46,9 @@ function captions(ctx, s, t, th, L, style) {
 
 function furniture(ctx, s, t, th, sb, W) {
   ctx.textBaseline = 'alphabetic'; ctx.font = `700 34px Mono`; ctx.fillStyle = th.muted; ctx.fillText(s.label || '', 60, 104);
-  const secs = sb.sections || []; if (!secs.length) return; const cur = secs.indexOf(s.sec); const n = secs.length; const gap = 10; const w = Math.min(70, (360 - gap * (n - 1)) / n);
+  const secs = sb.sections || []; if (!secs.length) return; const cur = secs.indexOf(s.sec); const n = secs.length;
+  if (th.name === 'cream') { ctx.textAlign = 'right'; ctx.font = '700 34px Mono'; ctx.fillStyle = th.muted; const lab = 'STEP '; const num = `${cur + 1}/${n}`; const nw = ctx.measureText(num).width; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.accent; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.muted; ctx.fillText(lab, W - 60 - nw, 104); ctx.textAlign = 'left'; return; }
+  const gap = 10; const w = Math.min(70, (360 - gap * (n - 1)) / n);
   secs.forEach((_, i) => { ctx.fillStyle = i < cur ? th.ink : i === cur ? th.accent : th.border; rr(ctx, W - 60 - (n - i) * (w + gap) + gap, 90, w, 10, 5); ctx.fill(); });
 }
 
@@ -60,7 +62,7 @@ function halftone(ctx, T, t, W, H, dur = 0.7) {
 
 export function makeFrame(tl, sb, A, hostDraw) {
   const { L, scenes, blocks } = tl; const W = L.W, H = L.H;
-  const ths = { white: theme('white', sb.accent, sb.accent2), black: theme('black', sb.accent, sb.accent2) }; const pushT = scenes.filter((s) => s.in === 'push').map((s) => s.t0);
+  const ths = { white: theme('white', sb.accent, sb.accent2), black: theme('black', sb.accent, sb.accent2), cream: theme('cream', sb.accent, sb.accent2) }; const pushT = scenes.filter((s) => s.in === 'push').map((s) => s.t0);
   return function draw(ctx, t, fi) {
     let si = scenes.findIndex((s) => t >= s.t0 && t < s.t1); if (si < 0) si = t >= scenes[scenes.length - 1].t0 ? scenes.length - 1 : 0; const s = scenes[si];
     const th = ths[s.tone || sb.theme];

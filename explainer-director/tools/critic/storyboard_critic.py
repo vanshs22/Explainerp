@@ -57,7 +57,7 @@ def run(proj):
     ev_sc = sum(1 for s in sc if any(b["real"] and b["t0"] <= s["t0"] + 0.01 < b["t1"] for b in B)); frac = ev_sc / len(sc)
     dims.append(Dim("real evidence", atleast(frac, 0.45, 0.15), 10, f"{ev_sc}/{len(sc)} scenes show real pictures, clips or data", "screenshots, clips, avatars, real numbers beat drawings", "add a README screenshot, GIF clip or API chart to the plainest scenes."))
     # 6 layout and contrast
-    col = {"white": ("#FAF7F2", "#141413"), "black": ("#0B0B0F", "#F4F2EC")}[M["theme"]]; acc = M["accent"]; acc_eff = acc if M["theme"] == "white" else mix(acc, 0.28)
+    col = {"white": ("#FAF7F2", "#141413"), "cream": ("#E8E4D9", "#141413"), "black": ("#0B0B0F", "#F4F2EC")}[M["theme"]]; acc = M["accent"]; acc_eff = mix(acc, 0.28) if M["theme"] == "black" else acc
     c_ink = contrast(*col); c_acc = contrast(acc_eff, col[0]); ov = []
     for i, a in enumerate(B):
         for b in B[i + 1:]:

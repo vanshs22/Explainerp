@@ -1,5 +1,14 @@
 # The host
 
+## Ravi (`"hostLook": "ravi"`, best match for the cream-paper reels)
+Built from the reference reel "03 step 1 desktop app" (see REFERENCE-ANALYSIS.md, section "Ravi reference"). Everything is drawn in `engine/ravi.mjs`, no picture files.
+- **Look:** shaded semi-realistic cartoon. Dense curly hair (cached curl layers), almond eyes with iris and catch-light, trimmed beard with moustache and chin tuft, black hoodie with hood, drawstrings and a small pixel mark in the film's accent colour. Bottom-right, cropped at the chest, a laptop edge in front.
+- **Movement rules taken from the reference:** the body never swaps drawings; the hand is a separate layer that slides in from the lower left with a small overshoot, holds for the sentence, then leaves without bouncing; the face stays on the camera (eyes go to the card only on `point`/`think`); head sways and nods on keywords; blinks, tiny saccades, phoneme mouth shapes with teeth and tongue.
+- **Hands:** point (toward the card), finger up (counting, "first"), open palm (explain, present, shrug, wow), stop palm, thumbs up. Gestures come from the same planner as the other hosts, so lint and the critics work unchanged.
+- **Themes:** `white`, `cream` (greige paper, near-black ink, "STEP n/N" counter top-right) and `black` (soft light behind him, lighter hoodie so it does not vanish).
+- Preview: `node tools/ravi_sheet.mjs <dir>` writes `ravi_poses.png` and `ravi_faces.png`.
+
+
 ## Leo (default for new films: `"hostLook": "leo"`), chosen by the user
 - **Body:** Open Peeps drawings by Pablo Stanley (CC0), vector data from `@opeepsfun/open-peeps` (MIT) in `assets/peeps.json`. Arms and hands are an artist's drawings, so they are correct by construction.
 - **Head: ours, front view** (`head()` in `leo.mjs`): symmetric skull, two ears, afro curls, bangs and a front goatee, so he looks at the viewer. The Open Peeps head is a side view and cannot face the camera. Each body is shifted so its neck sits under the head (`NECK` table), and the V-neck of `Whatever` is overpainted with the `Tee` round collar, so the shirt neckline is the same in every pose.

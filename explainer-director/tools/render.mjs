@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { spawn, spawnSync } from 'node:child_process';
 import { createCanvas } from '@napi-rs/canvas';
 import { registerFonts, PALETTES } from '../engine/theme.mjs'; import { img } from '../engine/core.mjs'; import { compile } from '../engine/compile.mjs'; import { makeFrame } from '../engine/frame.mjs';
-import { buildHost } from '../engine/host.mjs'; import { buildLeo } from '../engine/leo.mjs';
+import { hostFor } from '../engine/hosts.mjs'; import { buildHost } from '../engine/host.mjs'; import { buildLeo } from '../engine/leo.mjs';
 
 const args = process.argv.slice(2); const proj = path.resolve(args[0]); const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const scale = +opt('--scale', 1); const FPS = 30;
@@ -23,7 +23,7 @@ for (const [k, p] of Object.entries(sb.assets || {})) {
   A[k] = await img(path.resolve(proj, p)); if (!A[k]) console.warn('missing asset', k, p);
 }
 if (sb.palette) { const pal = PALETTES[sb.palette]; if (pal) { sb.accent = sb.accent || pal[0]; sb.accent2 = sb.accent2 || pal[1]; } }
-const host = sb.style === 'host' ? (sb.hostLook === 'leo' ? buildLeo : buildHost)(sb, tl, timing, FPS) : null;
+const host = sb.style === 'host' ? hostFor(sb)(sb, tl, timing, FPS) : null;
 const draw = makeFrame(tl, sb, A, host && host.draw);
 const W = Math.round(1080 * scale), H = Math.round(1920 * scale); const canvas = createCanvas(W, H); const ctx = canvas.getContext('2d');
 const BLUR = +opt('--blur', scale >= 1 ? 3 : 1); const acc = createCanvas(W, H), actx = acc.getContext('2d'); // temporal supersampling: N sub-frames over a half-frame shutter, averaged

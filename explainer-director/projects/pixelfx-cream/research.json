@@ -1,0 +1,106 @@
+{
+ "repo": "patch-gg/pixelfx",
+ "url": "https://github.com/patch-gg/pixelfx",
+ "source": "api.github.com",
+ "fetched": "2026-12-02",
+ "description": "244 pixel art effects, every one a small piece of code. Plus a Claude Code skill to make your own.",
+ "owner": "patch-gg",
+ "owner_type": "Organization",
+ "stars": 10472,
+ "forks": 1314,
+ "open_issues": 22,
+ "watchers": 29,
+ "created": "2026-10-30",
+ "age_days": 33,
+ "stars_per_day": 317,
+ "pushed": "2026-11-13",
+ "license": "MIT",
+ "language": "JavaScript",
+ "languages": {
+  "JavaScript": 99.5,
+  "CSS": 0.3,
+  "HTML": 0.1
+ },
+ "topics": [
+  "agent-skills",
+  "animation",
+  "canvas",
+  "claude-code-plugin",
+  "gamedev",
+  "pixel-art",
+  "sprite-sheet",
+  "vfx"
+ ],
+ "homepage": "https://patch-gg.github.io/pixelfx/",
+ "commits_weekly": [
+  {
+   "week": "2026-10-25",
+   "n": 8
+  },
+  {
+   "week": "2026-11-01",
+   "n": 0
+  },
+  {
+   "week": "2026-11-08",
+   "n": 2
+  },
+  {
+   "week": "2026-11-15",
+   "n": 0
+  },
+  {
+   "week": "2026-11-22",
+   "n": 0
+  },
+  {
+   "week": "2026-11-29",
+   "n": 0
+  }
+ ],
+ "star_history": [],
+ "files": {
+  "avatar": "assets/avatar.png",
+  "card": "assets/card.png"
+ },
+ "readme_images": [
+  {
+   "file": "assets/readme0.gif",
+   "url": "https://raw.githubusercontent.com/patch-gg/pixelfx/main/docs/readme/montage.gif"
+  },
+  {
+   "file": "assets/readme1.gif",
+   "url": "https://raw.githubusercontent.com/patch-gg/pixelfx/main/docs/readme/acts.gif"
+  }
+ ],
+ "contributors": [
+  {
+   "login": "rehan-remade",
+   "file": "assets/contrib_rehan-remade.png",
+   "commits": 9
+  },
+  {
+   "login": "christos-antono",
+   "file": "assets/contrib_christos-antono.png",
+   "commits": 1
+  }
+ ],
+ "readme_headings": [
+  "pixelfx.",
+  "what's in it.",
+  "use one.",
+  "acting.",
+  "the skill.",
+  "make your own.",
+  "publish it on patch.",
+  "how it works.",
+  "license."
+ ],
+ "readme_code": [
+  "\nInstall from GitHub with `npm i github:patch-gg/pixelfx`, or copy `src/core` and the effects you want.\n\n**In any engine** (Godot, Unity, GameMaker, Defold, L\u00d6VE, Bevy), use sprite sheets:\n\n",
+  "\nThat writes a transparent PNG of every frame in a grid and an Aseprite-style JSON (frame rects, durations, and\n`meta.pixelfx` with fps, loop, columns and the pivot). Phaser's atlas loader and the Aseprite importers for Godot\nand Unity read it. `node tools/sheets.mjs` exports the whole library to `sheets/`.\n\nAny effect takes a `palette` (a dark-to-bright ramp of hex colors), so a fire can burn blue and a heal can glow\npink without touching its code:\n\n",
+  "\n## acting.\n\n<p align=\"center\">\n  <img src=\"docs/readme/acts.gif\" width=\"800\" alt=\"A grey dummy fighting a straw target: a three-stroke sword combo, a hammer smash, a ground pound, a holy smite, a frost nova and a run with after-images, each with a wind-up, a freeze on contact and a recovery.\">\n</p>\n\nAn effect on its own looks like a sticker. What sells a hit is the body around it: the wind-up that says something is\ncoming, the freeze on contact, the target rocking back, the recovery. So the 61 effects with a character, and the 12\nmoves, say what the body does and when:\n\n",
+  "\n**Play the whole thing**, character and target included, by swapping `createFx` for `createAct`:\n\n"
+ ],
+ "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/readme/montage.gif\" width=\"800\" alt=\"A grid of pixel art effects playing at once: a campfire, a burning skull, a waterfall, a plasma ball, a portal, a tornado and more.\">\n</p>\n\n# pixelfx.\n\n**<!-- count -->244<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,\nexplosions, magic, weather, UI, pickups, critters and more. Play them live, recolor and mirror them, drop them into\na browser game, or export sprite sheets for any engine. Plus a Claude Code skill that makes new ones the way a\npicky pixel artist would: draft, render, look, refine.\n\nEvery effect that involves a character is **acted out**: he winds up, lets go, freezes on contact and recovers, and a\ntarget takes the hit. Twelve whole moves chain the effects into attacks from wind-up to recovery.\n\nIt's also a block on Patch: [play pixelfx on Patch](https://patch.gg/patch/pixel-effects), pick an effect and a\npalette, and start a browser game from it.\n\n**[open the gallery](https://patch-gg.github.io/pixelfx/)** \u00b7 [catalog](docs/CATALOG.md) \u00b7 [acting](#acting) \u00b7\n[the skill](#the-skill) \u00b7 [make your own](#make-your-own) \u00b7 [publish it on patch](#publish-it-on-patch) \u00b7\n[how it works](#how-it-works)\n\nThe method is [Hugo Duprez](https://x.com/HugoDuprez)'s, from [How to make (good) pixel art effects with\nClaude](https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude): code is clay, trust your\neyes, feed your references. His [open-source effects](https://www.spritefusion.com/pixel-art-vfx) at Sprite Fusion\nset the bar, and `src/core/sim.js` and the effects that say so at the top adapt his code. This repo is our take on\nthe idea at library scale, with a skill to keep going.\n\n## what's in it.\n\n<!-- catalog -->\n| category | effects | some of them |\n|---|---|---|\n| **moves** | 12 | arrow shot, dash strike, earth stomp, fireball throw, ground pound, holy smite\u2026 |\n| **fire** | 12 | brazier, campfire, candle, fire breath, fire ring, fire tornado\u2026 |\n| **explosions** | 12 | barrel explosion, big explosion, cartoon pow, dirt explosion, firework burst, firework rocket\u2026 |\n| **water** | 12 | bubbles, drip, fountain, geyser, rain splash, ripples\u2026 |\n| **ice** | 10 | blizzard vortex, freeze, frost breath, frost nova, ice crystal, ice lance\u2026 |\n| **lightning** | 11 | ball lightning, chain lightning, charge up, electrified, lightning strike, plasma ball\u2026 |\n| **sci-fi** | 12 | emp blast, energy core, force field, glitch, hologram, jetpack\u2026 |\n| **melee** | 12 | claw swipe, dagger flurry, double slash, hammer smash, heavy cleave, scythe reap\u2026 |\n| **impacts** | 11 | blunt hit, bullet impact, critical hit, ground slam, heavy landing, hit flash\u2026 |\n| **projectiles** | 13 | arrow, bullet tracer, cannon shot, energy disc, signal flare, homing missile\u2026 |\n| **spawn & death** | 10 | coin drop, disintegrate, dissolve burn, egg hatch, poof, respawn beam\u2026 |\n| **arcane** | 12 | arcane beam, arcane missiles, arcane orb, blink in, blink out, magic circle cast\u2026 |\n| **holy** | 10 | blessing, divine shield, feather burst, halo, heal, healing ring\u2026 |\n| **shadow** | 12 | black hole, curse, dark explosion, eclipse, grasping hands, hex sigil\u2026 |\n| **status** | 13 | bleeding, burning, charmed, confused, cursed, frozen\u2026 |\n| **nature** | 13 | acid splash, boulder, earth spike, healing bloom, leaf storm, poison cloud\u2026 |\n| **weather** | 12 | aurora, blizzard, cherry blossoms, clouds, falling leaves, fireflies\u2026 |\n| **ui** | 12 | achievement, coin collect, combo counter, confetti, countdown, crit number\u2026 |\n| **pickups** | 11 | chest open, coin spin, collect burst, crystal shard, gem spin, heart pickup\u2026 |\n| **transitions** | 10 | blinds, burn away, crt off, diamond wipe, glitch wipe, iris\u2026 |\n| **critters** | 12 | bat, bird, butterfly, eyeball, fish school, flying skull\u2026 |\n<!-- /catalog -->\n\nEvery effect is a file in `src/fx/<category>/<name>.js`. The [catalog](docs/CATALOG.md) lists them all.\n\n## use one.\n\n**In a browser game** (canvas,"
+}
