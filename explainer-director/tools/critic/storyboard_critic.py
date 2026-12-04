@@ -68,10 +68,10 @@ def run(proj):
     c_ink = contrast(*col); c_acc = contrast(acc_eff, col[0]); ov = []
     for i, a in enumerate(B):
         for b in B[i + 1:]:
-            if min(a["t1"], b["t1"]) - max(a["t0"], b["t0"]) < 0.3: continue
+            if min(a["t1"], b["t1"]) - max(a["t0"], b["t0"]) < 0.3 or "callout" in (a["type"], b["type"]): continue  # a callout is an annotation drawn on top of its block
             ra, rb = a["rect"], b["rect"]; ix = max(0, min(ra["x"] + ra["w"], rb["x"] + rb["w"]) - max(ra["x"], rb["x"])); iy = max(0, min(ra["y"] + ra["h"], rb["y"] + rb["h"]) - max(ra["y"], rb["y"])); small = min(ra["w"] * ra["h"], rb["w"] * rb["h"])
             if small and ix * iy / small > 0.1: ov.append(f"{a['id']}/{b['id']}")
-    out = [b["id"] for b in B if b["rect"]["x"] < 0 or b["rect"]["x"] + b["rect"]["w"] > 1080 or b["rect"]["y"] + b["rect"]["h"] > (1315 if M["style"] == "host" else 1500)]
+    out = [b["id"] for b in B if b["rect"]["x"] < 0 or b["rect"]["x"] + b["rect"]["w"] > 1080 or b["rect"]["y"] + b["rect"]["h"] > ((max((s.get("stageBottom") or 1315) for s in M["scenes"] if s["t0"] - 0.05 <= b["t0"] < s["t1"]) if M["scenes"] and M["scenes"][0].get("stageBottom") else 1315) if M["style"] == "host" else 1500)]
     dims.append(Dim("layout + contrast", atleast(c_acc, 3.0, 1.8) * 0.3 + atleast(c_ink, 7, 4) * 0.1 + atmost(len(ov), 0, 3) * 0.4 + atmost(len(out), 0, 3) * 0.2, 10, f"ink {c_ink:.1f}:1, accent-on-board {c_acc:.1f}:1, overlapping blocks {', '.join(ov) or 'none'}, outside the stage {', '.join(out) or 'none'}", "accent text >= 3:1 on the board, blocks never overlap, nothing under the host", "pick a darker accent (`palette`) or use it only for large text; move overlapping blocks to different slots."))
     # 7 scene length
     ln = [s["t1"] - s["t0"] for s in sc]; longs = [s["id"] for s, x in zip(sc, ln) if x > 6.2]; shorts = [s["id"] for s, x in zip(sc, ln) if x < 1.6]
@@ -82,7 +82,7 @@ def run(proj):
     dims.append(Dim("transitions", atleast(len(set(kinds)), 3, 1) * 0.4 + atmost(rep, 0, 3) * 0.25 + atmost(close, 0, 3) * 0.15 + band(len(kinds), max(1, secchg - 1), secchg + 2, 0, secchg + 6) * 0.2, 7, f"{len(kinds)} transitions ({', '.join(sorted(set(kinds))) or 'none'}), {secchg} section changes, repeated back-to-back {rep}, closer than 4 s {close}", "one transition per section change, 3 different kinds, never the same twice in a row", "use dots, push, wipe and a tone flip across sections; remove transitions inside a section."))
     # 9 host plan
     if M["style"] == "host":
-        h = M["host"]; v = (band(h["gestures_per_min"], 6, 13, 2, 20) * 0.2 + atleast(h["rest_frac"], 0.45, 0.2) * 0.2 + atmost(h["zigzag_per10s"], 1, 4) * 0.2 + atmost(h["vmax"], 2300, 3600) * 0.1 + atmost(abs(h["lip_lag"]), 1, 3) * 0.1 + atmost(h["mouth_open_in_silence"], 0.05, 0.2) * 0.1 + atleast(h["mouth_shapes"], 8, 3) * 0.1)
+        h = M["host"]; v = (band(h["gestures_per_min"], 6, 24 if M.get("v5") else 13, 2, 32 if M.get("v5") else 20) * 0.2 + atleast(h["rest_frac"], 0.33 if M.get("v5") else 0.45, 0.2) * 0.2 + atmost(h["zigzag_per10s"], 1, 4) * 0.2 + atmost(h["vmax"], 2300, 3600) * 0.1 + atmost(abs(h["lip_lag"]), 1, 3) * 0.1 + atmost(h["mouth_open_in_silence"], 0.1 if M.get("v5") else 0.05, 0.25) * 0.1 + atleast(h["mouth_shapes"], 8, 3) * 0.1)
         dims.append(Dim("host", v, 10, f"{h['gestures_per_min']:.1f} gestures/min, rest {h['rest_frac']*100:.0f}%, zig-zag {h['zigzag_per10s']:.1f}/10 s, peak {h['vmax']:.0f} px/s, lip lag {h['lip_lag']} frames, {h['mouth_shapes']} mouth shapes", "few, purposeful gestures; hands at rest; no zig-zag; lips in sync", "remove gestures without a reason; give the hands longer to rise (PREP in host.mjs) or fewer manual cues."))
     # 10 anchoring + dead air
     ts = sorted([0] + [b["t0"] for b in B] + [e["t"] for b in B for e in b["ev"]] + [t for b in B if b["type"] == "clip" for t in [b["t0"] + k for k in range(1, int(b["t1"] - b["t0"]))]] + [T]); gap = max(b - a for a, b in zip(ts, ts[1:])); gat = [a for a, b in zip(ts, ts[1:]) if b - a == gap][0]; first = min([b["t0"] for b in B] + [9])

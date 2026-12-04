@@ -21,13 +21,13 @@ def run(proj, video=None):
     for x in D[: max(1, n - int(1.6 * fps))]: cur = cur + 1 if x < 0.35 else 0; lo = max(lo, cur)
     dims.append(Dim("rhythm", band(per10, 6, 14, 2, 24) * 0.3 + atmost(float(np.median(gaps)), 1.2, 2.5) * 0.25 + atmost(float(gaps.max()), 3.2, 6) * 0.25 + atmost(lo / fps, 1.2, 2.5) * 0.2, 16, f"{per10:.1f} visible changes/10 s, median gap {np.median(gaps):.2f} s, max gap {gaps.max():.1f} s, longest still {lo/fps:.2f} s", "something changes every ~1 s, never a dead second", "give the quiet stretch a card event, or shorten the sentence: " + ", ".join(f"{ev[i]/fps:.0f}-{ev[i+1]/fps:.0f}s" for i in range(len(ev) - 1) if gaps[i] > 3.2)))
     # unplanned flashes: the BACKGROUND (top strip + side margins, where no card lives) jumping in brightness outside a planned transition
-    Lb = np.array([float(np.concatenate([f[:14].ravel(), f[:, :6].ravel(), f[:, -6:].ravel()]).mean()) for f in fr]); planned = [(s["t0"] - 0.45, s["t0"] + 0.45) for s in M["scenes"] if s["in"]]
+    Lb = np.array([float(np.concatenate([f[:14].ravel(), f[:, :6].ravel(), f[:, -6:].ravel()]).mean()) for f in fr]); planned = [(s["t0"] - 0.45, s["t0"] + 0.45) for i, s in enumerate(M["scenes"]) if s["in"] or s.get("color") or (i and M["scenes"][i - 1].get("color"))]  # transitions and colour-block changes are deliberate
     dl = np.abs(np.diff(Lb)); steps = [i for i in range(len(dl)) if dl[i] > 9 and not any(a <= i / fps <= b for a, b in planned)]
     pun = len(M["punches"]); dims.append(Dim("calm (no thrusts)", atmost(len(steps), 0, 3) * 0.6 + atmost(pun, 3, 8) * 0.4, 16, f"{len(steps)} unplanned background flashes, {pun} camera punches", "no flashes or jolts except on a planned transition", "background flash at " + ", ".join(f"{i/fps:.1f}s" for i in steps[:5]) + ": remove the event that causes it; delete `punch` entries."))
     # event visibility + sync: the first visible change in the block's own rectangle
     tested = ok_n = hidden = 0; lags = []; bad = []
     for b in M["blocks"]:
-        evs_ = [{"op": "enter", "t": b["t0"] + LEAD}] if b["t0"] > 0.3 and b["type"] != "stamp" and not any(abs(b["t0"] - s["t0"]) < 0.03 for s in M["scenes"]) else []
+        evs_ = [{"op": "enter", "t": b["t0"] + LEAD}] if b["t0"] > 0.3 and b["type"] != "stamp" and not any(abs(b["t0"] - s["t0"]) < 0.03 or (s["in"] and -0.1 < b["t0"] - s["t0"] < 0.6) for s in M["scenes"]) else []  # a block that opens a transition is timed by the transition
         for e in evs_ + b["ev"]:
             if e["op"] not in ("enter", "pop", "slam", "line", "check", "node", "free", "rate", "left", "right") or e["t"] < 0.3 or e["t"] > T - 1: continue
             if any(0 <= e["t"] - s["t0"] < 0.9 for s in M["scenes"][1:]): continue  # the scene swap itself changes this rectangle

@@ -2,9 +2,10 @@
 // Everything is drawn here, nothing is a picture. The head is built from layers (cached hair, face, features) and the hand is a separate
 // layer that slides in from the side with a small overshoot, the way the reference reels do it. The body never swaps drawings.
 import { createCanvas, Path2D } from '@napi-rs/canvas';
-import { clamp, rng } from './core.mjs';
+import { clamp, lerp, ease, rng } from './core.mjs';
 import { planGestures } from './host.mjs';
 import { visAt, Spring } from './leo.mjs';
+import { ik2, G, EXPR, EXPR_KEYS, HANDS, REST } from './rig.mjs';
 
 const SK = { base: '#D9944F', light: '#EDB070', shade: '#B8713B', deep: '#8A5128' };
 const HAIR = '#050506';
@@ -46,7 +47,7 @@ function buildHair() {
 function facePath(g) { g.beginPath(); g.moveTo(0, -175); g.bezierCurveTo(104, -175, 126, -70, 121, 4); g.bezierCurveTo(118, 66, 108, 122, 74, 160); g.bezierCurveTo(50, 186, 22, 194, 0, 194); g.bezierCurveTo(-22, 194, -50, 186, -74, 160); g.bezierCurveTo(-108, 122, -118, 66, -121, 4); g.bezierCurveTo(-126, -70, -104, -175, 0, -175); g.closePath(); }
 
 function eye(g, sx, F) {
-  const w = 27.5, o = clamp((1 - F.blink) * (1 - F.squint * 0.5)), h = 12 * o * (1 + F.surprise * 0.6) + 1.5;
+  const w = 27.5, o = clamp((1 - F.blink) * (1 - F.squint * 0.5) * (1 - (F.droop || 0) * 0.35)), h = 12 * o * (1 + F.surprise * 0.6) + 1.5;
   g.save(); g.translate(sx * 52, -24 + F.surprise * -3); g.scale(sx, 1);
   const shape = () => { g.beginPath(); g.moveTo(-w, 3); g.bezierCurveTo(-w * 0.5, -h * 1.75, w * 0.55, -h * 1.75, w, 0); g.bezierCurveTo(w * 0.5, h * 0.95, -w * 0.5, h * 1.05, -w, 3); g.closePath(); };
   g.fillStyle = 'rgba(120,60,20,0.28)'; g.beginPath(); g.ellipse(0, -2, w + 7, 17 * (0.4 + o * 0.6), 0, 0, 7); g.fill();
@@ -70,7 +71,7 @@ function eye(g, sx, F) {
 function brows(g, F) {
   const up = F.brow * 11 + F.surprise * 16, wo = F.worry * 8, fr = F.frown * 9, th = F.think * 12;
   for (const sx of [-1, 1]) {
-    const lift = up + (sx > 0 ? th : 0), ix = sx * 17, iy = -64 - lift + fr - wo, px = sx * 54, py = -80 - lift - fr * 0.3 - wo * 0.3, ox = sx * 90, oy = -64 - lift * 0.8 + fr * 0.6;
+    const lift = sx > 0 ? (F.br ?? up + th) : (F.bl ?? up), ix = sx * 17, iy = -64 - lift + fr - wo, px = sx * 54, py = -80 - lift - fr * 0.3 - wo * 0.3, ox = sx * 90, oy = -64 - lift * 0.8 + fr * 0.6;
     g.lineCap = 'round'; g.strokeStyle = '#140D09'; g.lineWidth = 11; g.beginPath(); g.moveTo(ix, iy); g.quadraticCurveTo(px, py, sx * 76, oy - 4); g.stroke();
     g.lineWidth = 6; g.beginPath(); g.moveTo(sx * 70, oy - 4); g.lineTo(ox, oy); g.stroke();
   }
@@ -84,7 +85,7 @@ function nose(g) {
 }
 
 function mustacheAndMouth(g, F) {
-  const o = clamp(F.mo), sm = F.smile * 7 - F.frown * 5, hw = 34 + F.mw * 6 + F.smile * 7, jaw = o * 11, my = 112;
+  const o = clamp(F.mo), sm = F.smile * 7 - F.frown * 5, hw = Math.max(26, 34 + F.mw * 6 + F.smile * 7), jaw = o * 11, my = 112;
   const BEARD = '#140B08';
   // beard body: a crisp line-up from the sideburn to the corner of the mouth, dense on the jaw, fading to stubble toward the cheek
   g.save(); facePath(g); g.clip();
@@ -122,26 +123,18 @@ function drawHead(g, F) {
   g.save(); facePath(g); g.clip();
   const rs = g.createLinearGradient(40, 0, 130, 0); rs.addColorStop(0, 'rgba(110,55,20,0)'); rs.addColorStop(1, 'rgba(110,55,20,0.38)'); g.fillStyle = rs; g.fillRect(40, -180, 100, 380);
   const fh = g.createLinearGradient(0, -120, 0, -60); fh.addColorStop(0, 'rgba(60,25,8,0.5)'); fh.addColorStop(1, 'rgba(60,25,8,0)'); g.fillStyle = fh; g.fillRect(-130, -125, 260, 70);
-  g.fillStyle = `rgba(210,90,60,${0.12 + F.smile * 0.1})`; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 76, 44, 30, 20, 0, 0, 7); g.fill(); }
+  g.fillStyle = `rgba(210,90,60,${0.12 + Math.max(0, F.smile) * 0.1})`; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 76, 44, 30, 20, 0, 0, 7); g.fill(); }
   g.restore();
   g.save(); facePath(g); g.clip();
   for (const sx of [-1, 1]) { const tg = g.createRadialGradient(sx * 112, -44, 4, sx * 112, -44, 58); tg.addColorStop(0, 'rgba(12,7,5,0.32)'); tg.addColorStop(1, 'rgba(12,7,5,0)'); g.fillStyle = tg; g.fillRect(sx * 112 - 60, -120, 120, 110);
     g.fillStyle = 'rgba(255,225,170,0.12)'; g.beginPath(); g.ellipse(sx * 68, 18, 30, 12, sx * -0.45, 0, 7); g.fill();
-    g.strokeStyle = `rgba(110,55,22,${0.18 + F.smile * 0.35})`; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx * 40, 62); g.quadraticCurveTo(sx * 58, 82, sx * 62, 104); g.stroke(); }
+    g.strokeStyle = `rgba(110,55,22,${0.18 + Math.max(0, F.smile) * 0.35})`; g.lineWidth = 3.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(sx * 40, 62); g.quadraticCurveTo(sx * 58, 82, sx * 62, 104); g.stroke(); }
   g.restore();
   nose(g); eye(g, -1, F); eye(g, 1, F); brows(g, F); mustacheAndMouth(g, F);
   put(g, HAIR_FRONT);
 }
 
-// ---- hands: a separate layer; fingers are capsules, curled fingers are knuckles ------------------------------------------------
-// ext = [thumb, index, middle, ring, pinky] 0..1, spread = fan of the fingers, a = tilt of the whole hand (rad, negative = toward screen-left)
-const HANDS = {
-  point: { ext: [0.25, 1, 0, 0, 0], spread: 0, a: -0.95, W: [-232, 352] },
-  up: { ext: [0.15, 1, 0, 0, 0], spread: 0, a: -0.12, W: [-214, 372] },
-  open: { ext: [0.85, 1, 1, 1, 1], spread: 0.1, a: -0.45, W: [-238, 372] },
-  stop: { ext: [0.7, 1, 1, 1, 1], spread: 0.02, a: -0.08, W: [-224, 366] },
-  thumbs: { ext: [1, 0, 0, 0, 0], spread: 0, a: -0.1, W: [-216, 378] },
-};
+// ---- hands ----------------------------------------------------------------------------------------------------------------------------
 function capsule(g, x0, y0, x1, y1, w, col, edge) { g.lineCap = 'round'; g.strokeStyle = edge; g.lineWidth = w + 6; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(255,225,170,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0 - w * 0.2, y0 - 2); g.lineTo(x1 - w * 0.2, y1 + 1); g.stroke(); }
 function hand(g, H) {
   const fw = [20, 21, 19, 16], fl = [64, 72, 66, 50], base = -78;
@@ -152,24 +145,35 @@ function hand(g, H) {
   const te = H.ext[0]; const tx0 = 34, ty0 = -26, up = te > 0.7 && H.ext[1] < 0.1; const tx1 = up ? tx0 + 6 : tx0 + 22 * te + 6, ty1 = up ? ty0 - 82 : ty0 - 40 * te - 8;
   capsule(g, tx0 - 2, ty0, tx1 - 2, ty1, up ? 27 : 21, SK.base, SK.deep);
 }
-function arm(g, th, key, k, wob) {
-  const H = HANDS[key]; if (!H || k < 0.01) return;
-  const dark = th.name === 'black', cloth = dark ? '#23232A' : '#101012', rim = dark ? '#5A5A66' : '#34343C';
-  const out = 1 - k, Wx = H.W[0] - out * 90, Wy = H.W[1] + out * 260 + wob, Ex = -400, Ey = 760;
-  const dx = Wx - Ex, dy = Wy - Ey, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
-  g.lineCap = 'butt'; g.strokeStyle = rim; g.lineWidth = 148; g.beginPath(); g.moveTo(Ex, Ey); g.lineTo(Wx - ux * 18, Wy - uy * 18); g.stroke();
-  g.strokeStyle = cloth; g.lineWidth = 140; g.beginPath(); g.moveTo(Ex, Ey); g.lineTo(Wx - ux * 18, Wy - uy * 18); g.stroke();
-  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 6; g.beginPath(); g.moveTo(Ex + 30, Ey); g.lineTo(Wx + 24, Wy); g.stroke();
-  g.save(); g.translate(Wx, Wy); g.rotate(H.a * k + (1 - k) * -0.3);
+
+// ---- arm: a two-bone sleeve (shoulder, elbow, wrist), a cuff that follows the forearm, a wrist that rotates, then the hand and its prop ---------
+function prop(g, th, name, k) {
+  if (!name || k < 0.02) return; g.save(); g.globalAlpha *= clamp(k * 1.5);
+  if (name === 'magnifier') { g.strokeStyle = '#3B2A1E'; g.lineCap = 'round'; g.lineWidth = 15; g.beginPath(); g.moveTo(0, -52); g.lineTo(0, -108); g.stroke(); g.fillStyle = 'rgba(235,245,255,0.34)'; g.beginPath(); g.arc(0, -168, 60, 0, 7); g.fill(); g.strokeStyle = '#1C1C22'; g.lineWidth = 12; g.stroke(); g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 5; g.beginPath(); g.arc(0, -168, 44, 3.6, 4.5); g.stroke(); }
+  if (name === 'card') { g.rotate(-0.1); g.fillStyle = th.card; g.strokeStyle = th.ink; g.lineWidth = 5; g.beginPath(); g.roundRect(-58, -190, 116, 82, 12); g.fill(); g.stroke(); g.fillStyle = th.accent; g.fillRect(-42, -170, 52, 12); g.fillStyle = th.border; g.fillRect(-42, -146, 84, 9); g.fillRect(-42, -128, 62, 9); }
+  g.restore();
+}
+function arm(g, th, side, A) {
+  if (A.y > 870 && Math.abs(A.x) > 300) return; // resting below the frame
+  const dark = th.name === 'black', cloth = dark ? '#23232A' : '#101012', rim = dark ? '#5A5A66' : '#34343C', m = side === 'R' ? -1 : 1;
+  const wx = A.x * m, ang = A.a * m, { E, W } = ik2(wx, A.y);
+  g.save(); if (m < 0) g.scale(-1, 1);
+  const fa = Math.atan2(W[0] - E[0], -(W[1] - E[1])), ux = Math.sin(fa), uy = -Math.cos(fa), Wc = [W[0] - ux * 20, W[1] - uy * 20];
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const [col, extra] of [[rim, 8], [cloth, 0]]) { g.strokeStyle = col; g.lineWidth = 150 + extra; g.beginPath(); g.moveTo(SHL[0], SHL[1]); g.lineTo(E[0], E[1]); g.stroke(); g.lineWidth = 134 + extra; g.beginPath(); g.moveTo(E[0], E[1]); g.lineTo(Wc[0], Wc[1]); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 6; g.beginPath(); g.moveTo(E[0] + 24, E[1]); g.lineTo(Wc[0] + 24, Wc[1]); g.stroke();
+  g.save(); g.translate(W[0], W[1]); g.rotate(fa + (ang - fa) * 0.6);
   g.fillStyle = dark ? '#1A1A20' : '#0A0A0C'; g.strokeStyle = rim; g.lineWidth = 3; g.beginPath(); g.roundRect(-62, -8, 124, 40, 10); g.fill(); g.stroke();
   g.strokeStyle = 'rgba(255,255,255,0.10)'; g.lineWidth = 2.4; for (let x = -48; x <= 48; x += 16) { g.beginPath(); g.moveTo(x, -2); g.lineTo(x, 28); g.stroke(); }
-  g.translate(0, -4); g.scale(1.65, 1.65); hand(g, H); g.restore();
+  g.restore();
+  g.save(); g.translate(W[0], W[1]); g.rotate(ang); g.translate(0, -4); g.scale(1.65, 1.65); hand(g, A); prop(g, th, A.prop, A.pk); g.restore();
+  g.restore();
 }
-
+const SHL = [-330, 360];
 // ---- body: hoodie, hood, strings, logo, laptop ----------------------------------------------------------------------------------
 function body(g, th, F) {
   const dark = th.name === 'black', cloth = dark ? '#1F1F25' : '#0F0F11', fold = dark ? '#32323A' : '#202025', rim = dark ? '#5E5E6A' : '#2E2E35';
-  g.save(); g.translate(0, F.breathe * 7);
+  g.save(); g.translate(0, F.breathe * 7 - (F.shrug || 0) * 24);
   // hood behind the neck
   g.fillStyle = cloth; g.strokeStyle = rim; g.lineWidth = 3; g.beginPath(); g.moveTo(-170, 330); g.bezierCurveTo(-190, 215, -120, 168, 0, 170); g.bezierCurveTo(120, 168, 190, 215, 170, 330); g.closePath(); g.fill(); g.stroke();
   // neck
@@ -191,64 +195,98 @@ function laptop(g) {
   g.fillStyle = lg; g.strokeStyle = '#3A3B41'; g.lineWidth = 3; g.beginPath(); g.moveTo(-290, 640); g.lineTo(-262, 482); g.quadraticCurveTo(0, 462, 262, 482); g.lineTo(290, 640); g.closePath(); g.fill(); g.stroke();
 }
 
-// ---- gestures to hand + face ----------------------------------------------------------------------------------------------------
-const MAP = {
-  explain: ['open', { smile: 0.3, brow: 0.2 }], explainL: ['open', { smile: 0.3, brow: 0.2 }], explainR: ['open', { smile: 0.3, brow: 0.2 }],
-  count1: ['up', { brow: 0.3, smile: 0.3 }], count2: ['up', { brow: 0.3, smile: 0.3 }], count3: ['up', { brow: 0.3, smile: 0.3 }], count4: ['up', { brow: 0.3, smile: 0.3 }], count5: ['up', { brow: 0.3, smile: 0.3 }],
-  point: ['point', { brow: 0.25, smile: 0.3, look: 1 }], pointL: ['point', { brow: 0.25, smile: 0.3, look: 1 }],
-  thumbs: ['thumbs', { smile: 0.95, squint: 0.55, brow: 0.4 }], present: ['open', { smile: 0.6, brow: 0.3 }], wow: ['open', { surprise: 1, brow: 0.7, smile: 0.3 }],
-  shrug: ['open', { worry: 0.6, brow: 0.5 }], stop: ['stop', { frown: 0.4, brow: -0.1 }], think: [null, { brow: 0.5, think: 0.7, smile: 0.2, look: 1 }],
-};
-const HOLD = { count1: 1.4, count2: 1.4, count3: 1.4, count4: 1.4, count5: 1.4, think: 1.6, point: 1.5, thumbs: 1.2, stop: 1.4, wow: 1.0, explain: 1.3, present: 1.4, shrug: 1.0 };
 
-// Ravi is painted into a layer first so the film's light can be added only where he is: a warm key from the upper left, and a thin rim of the accent
+// ---- Ravi is painted into a layer first so the film's light is added only where he is: a warm key from the upper left, and a thin rim of the accent
 // colour on the side facing the card (the silhouette shifted and subtracted, so it hugs hair, face and hoodie alike).
-const LW = 1100, LH = 1060, LOX = 560, LOY = 640; let LAYER = null, RIM = null;
+const LW = 1500, LH = 1320, LOX = 750, LOY = 780; let LAYER = null, RIM = null;
 function paintRavi(ctx, th, F, at) {
-  if (!HAIR_BACK) buildHair();
-  ctx.save(); ctx.translate(at.x + F.sway, at.y); ctx.scale(at.scale, at.scale);
-  // a soft light behind a dark hoodie on a black board
+  if (!HAIR_BACK) buildHair(); const fx = at.flip ? -1 : 1;
+  ctx.save(); ctx.translate(at.x + F.sway * fx, at.y); ctx.scale(fx * at.scale, at.scale);
   if (th.name === 'black') { const g = ctx.createRadialGradient(0, 120, 40, 0, 120, 520); g.addColorStop(0, 'rgba(244,236,224,0.55)'); g.addColorStop(0.5, 'rgba(244,236,224,0.22)'); g.addColorStop(1, 'rgba(244,236,224,0)'); ctx.fillStyle = g; ctx.fillRect(-640, -420, 1280, 1100); }
+  ctx.save(); ctx.translate(0, 700); ctx.rotate(F.lean); ctx.translate(0, -700); // the whole bust leans from the hips
   body(ctx, th, F);
-  arm(ctx, th, F.hand, F.handK, F.handWob);
-  ctx.save(); ctx.translate(0, F.nod * 14 + F.breathe * 5); ctx.translate(0, 215); ctx.rotate(F.tilt); ctx.translate(0, -215); drawHead(ctx, F); ctx.restore();
+  const arms = () => { for (const s of ['L', 'R']) arm(ctx, th, s, F.arms[s]); };
+  if (!F.front) arms();
+  ctx.save(); ctx.translate(0, F.nod * 14 + F.breathe * 5 - F.shrug * 8); ctx.translate(0, 215); ctx.rotate(F.tilt); ctx.translate(0, -215); ctx.transform(1 - Math.abs(F.turn) * 0.05, 0, F.turn * 0.05, 1, F.turn * 20, 0); drawHead(ctx, F); ctx.restore();
+  if (F.front) arms();
+  ctx.restore();
   laptop(ctx);
   ctx.restore();
 }
 function drawRavi(ctx, th, F, at) {
   if (!LAYER) { LAYER = createCanvas(LW, LH); RIM = createCanvas(LW, LH); }
-  const g = LAYER.getContext('2d'), r = RIM.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LW, LH); g.save(); g.translate(LOX - at.x, LOY - at.y); paintRavi(g, th, F, at); g.restore();
-  // warm key light, upper left, only on his pixels
+  const g = LAYER.getContext('2d'), r = RIM.getContext('2d'), fx = at.flip ? -1 : 1; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LW, LH); g.save(); g.translate(LOX - at.x, LOY - at.y); paintRavi(g, th, F, at); g.restore();
   g.save(); g.globalCompositeOperation = 'source-atop'; const kl = g.createLinearGradient(LOX - 300, LOY - 330, LOX + 200, LOY + 200); kl.addColorStop(0, th.name === 'black' ? 'rgba(255,238,214,0.10)' : 'rgba(255,232,196,0.16)'); kl.addColorStop(1, 'rgba(255,232,196,0)'); g.fillStyle = kl; g.fillRect(0, 0, LW, LH);
   const sh = g.createLinearGradient(0, LOY + 120, 0, LH); sh.addColorStop(0, 'rgba(10,8,6,0)'); sh.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = sh; g.fillRect(0, LOY + 120, LW, LH); g.restore();
   r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.clearRect(0, 0, LW, LH); r.drawImage(LAYER, 0, 0); r.globalCompositeOperation = 'source-in'; r.fillStyle = th.accent2 || th.accent; r.fillRect(0, 0, LW, LH);
-  r.globalCompositeOperation = 'destination-out'; r.drawImage(LAYER, -8 * at.scale / 0.8, -5 * at.scale / 0.8); r.globalCompositeOperation = 'source-over';
+  r.globalCompositeOperation = 'destination-out'; r.drawImage(LAYER, -8 * fx * at.scale / 0.8, -5 * at.scale / 0.8); r.globalCompositeOperation = 'source-over';
   ctx.drawImage(LAYER, at.x - LOX, at.y - LOY); ctx.save(); ctx.globalAlpha = th.name === 'black' ? 0.4 : 0.3; ctx.drawImage(RIM, at.x - LOX, at.y - LOY); ctx.restore();
 }
 
+// ---- the animator: cues (what, when, aimed where) -> one rig state per frame ---------------------------------------------------------------
+const minjerk = (x) => { x = clamp(x); return x * x * x * (10 - 15 * x + 6 * x * x); };
+const holdOf = (g) => (g.hold ?? g.d.hold ?? 1.2) * 0.8; // the library's holds are upper bounds: a presenter who keeps a hand up looks stiff
+const wOf = (t, g) => { const h = holdOf(g), P = g.d.prep ?? 0.45; return t < g.t - P ? 0 : t < g.t ? minjerk((t - (g.t - P)) / P) : t < g.t + h ? 1 : minjerk(1 - (t - g.t - h) / 0.6); };
+const LEGACY = { count1: 'count1', explain: 'explain', point: 'point', thumbs: 'thumbs', present: 'present', wow: 'wow', shrug: 'shrug', stop: 'stop', think: 'think' };
+
 export function buildRavi(sb, tl, timing, FPS) {
-  const total = Math.ceil(tl.duration * FPS) + 14, dt = 1 / FPS, R = rng(7), env = timing.env;
-  const plan = (sb.hostCues || planGestures(tl.scenes, tl.blocks)).map((g) => ({ ...g, m: MAP[g.g] || ['open', {}] }));
+  const total = Math.ceil(tl.duration * FPS) + 14, dt = 1 / FPS, R = rng(7), env = timing.env, dir = tl.direction;
+  const plan = (sb.hostCues || (dir ? dir.cues : planGestures(tl.scenes, tl.blocks))).map((g) => ({ ...g, d: G[LEGACY[g.g] || g.g] || G.explain }));
+  const exprCues = dir ? dir.expr : [], gazeCues = dir ? dir.gaze : [];
   const ph = timing.scenes.flatMap((s) => s.ph || []).sort((a, b) => a.t0 - b.t0);
   const keys = new Set(tl.scenes.flatMap((s) => s.chunks.flatMap((c) => c.words.filter((w) => w.key).map((w) => Math.round(w.t0 * FPS)))));
-  const sp = {}; for (const [n, k] of [['brow', 90], ['smile', 70], ['worry', 80], ['frown', 80], ['surprise', 140], ['squint', 90], ['think', 60], ['tilt', 50], ['gx', 160], ['gy', 160], ['nod', 170]]) sp[n] = new Spring(0, k, n === 'nod' ? 0.45 : 0.9);
-  const hk = new Spring(0, 150, 0.5); const m = { o: 0, w: 0, t: 0 }; let blinkAt = 50, blink = -1, sacAt = 40, sx = 0, sy = 0, hand = 'open'; const frames = [];
+  const E0 = EXPR.neutral, sp = {}; for (const n of EXPR_KEYS) sp[n] = new Spring(E0[n], n === 'surprise' ? 140 : 80, 0.85);
+  const ctl = { lean: new Spring(0, 40, 0.8), shrug: new Spring(0, 70, 0.7), turn: new Spring(0, 50, 0.8), gx: new Spring(0, 160, 0.9), gy: new Spring(0, 160, 0.9), nod: new Spring(0, 170, 0.45), wx: new Spring(0, 14, 0.9) };
+  const arms = { L: { x: new Spring(REST.L.x, 120, 0.7), y: new Spring(REST.L.y, 120, 0.7), a: new Spring(REST.L.a, 130, 0.75), ext: [0.85, 1, 1, 1, 1], spread: 0.1 }, R: { x: new Spring(REST.R.x, 120, 0.7), y: new Spring(REST.R.y, 120, 0.7), a: new Spring(REST.R.a, 130, 0.75), ext: [0.85, 1, 1, 1, 1], spread: 0.1 } };
+  const place = tl.scenes.map((s) => ({ t: s.t0, ...(s.hostAt || { x: 835, y: 1566, scale: 0.72 }), ...(s.i === 0 ? sb.hostAt || {} : {}) }));
+  const placeAt = (t) => { // slide between placements; a flip means he drops out of frame, turns around and rises on the other side
+    let i = 0; while (i + 1 < place.length && t >= place[i + 1].t) i++; const c = place[i], p = place[Math.max(0, i - 1)]; const u = i ? clamp((t - c.t) / (p.flip !== c.flip ? 0.9 : 0.7)) : 1;
+    if (u >= 1) return { x: c.x, y: c.y, scale: c.scale, flip: !!c.flip }; const k = ease.snap(u), dip = p.flip !== c.flip ? Math.sin(Math.PI * k) * 620 : 0;
+    return { x: lerp(p.x, c.x, k), y: lerp(p.y, c.y, k) + dip, scale: lerp(p.scale, c.scale, k), flip: !!(k < 0.5 && p.flip !== c.flip ? p.flip : c.flip) };
+  };
+  const m = { o: 0, w: 0, t: 0 }; let blinkAt = 50, blink = -1, sacAt = 40, sx = 0, sy = 0, shiftAt = 150, shiftTo = 0, prevExp = null; const frames = [];
   for (let f = 0; f < total; f++) {
-    const t = f * dt; let act = null; for (const g of plan) if (t >= g.t - 0.1 && t < g.t + (HOLD[g.g] || 1.2)) act = g;
-    const want = act && act.m[0]; if (want) hand = want; const ex = act ? act.m[1] : {};
-    // the hand arrives with a little overshoot and leaves without bouncing
-    hk.c = 2 * Math.sqrt(hk.k) * (want ? 0.5 : 1); hk.step(want ? 1 : 0, dt);
-    sp.brow.step(ex.brow ?? 0.1, dt); sp.smile.step(ex.smile ?? 0.3, dt); sp.worry.step(ex.worry ?? 0, dt); sp.frown.step(ex.frown ?? 0, dt); sp.surprise.step(ex.surprise ?? 0, dt); sp.squint.step(ex.squint ?? 0, dt); sp.think.step(ex.think ?? 0, dt);
+    const t = f * dt, at = placeAt(t), fl = at.flip ? -1 : 1;
+    const ws = plan.map((g) => wOf(t, g)), sum = ws.reduce((a, b) => a + b, 0), tot = Math.max(1, sum), restW = Math.max(0, 1 - sum);
+    const loc = (a) => ({ x: ((a.x - at.x) / at.scale) * fl, y: (a.y - (at.y - 24 * at.scale)) / at.scale }); // screen point -> Ravi space
+    // arms
+    const A = {}; let front = false, domI = -1; ws.forEach((w, i) => { if (w > 0.3 && (domI < 0 || w > ws[domI])) domI = i; }); const dom = domI >= 0 ? plan[domI] : null; if (dom && dom.d.front) front = true;
+    for (const side of ['L', 'R']) {
+      let x = REST[side].x * restW, y = REST[side].y * restW, a = REST[side].a * restW, vis = 0; const ext = [0, 0, 0, 0, 0]; let spread = 0, pr = null, pk = 0, ew = restW;
+      HANDS.open.ext.forEach((v, k) => (ext[k] += v * restW)); spread += HANDS.open.spread * restW;
+      plan.forEach((g, i) => {
+        const w = ws[i]; if (!w) return; const d = g.d[side]; let tg = d || REST[side]; if (d) vis += w; let tx = tg.x, ty = tg.y, ta = tg.a;
+        if (d && d.mv) { const u = clamp((t - g.t) / holdOf(g)), mv = d.mv; if (mv.k === 'lin') { const e = ease.snap(u); tx += mv.dx * e; ty += (mv.dy || 0) * e; ta += (mv.da || 0) * e; } else { const o = Math.sin(2 * Math.PI * mv.f * (t - g.t)); tx += mv.ax * o; ty += mv.ay * o; } }
+        if (d && d.aim && g.anchor) { const q = loc(g.anchor), dx = q.x - tx, dy = q.y - ty; ta = clamp(Math.atan2(dx, -dy), -1.7, 1.7); if (d.prop) { /* the lens sits between the hand and the target */ } }
+        x += tx * w; y += ty * w; a += ta * w; const H = HANDS[tg.hand] || HANDS.open; H.ext.forEach((v, k) => (ext[k] += v * w)); spread += H.spread * w; if (d && d.prop && w > pk) { pr = d.prop; pk = w; }
+      });
+      const S = arms[side]; S.x.step(x / tot, dt); S.y.step(y / tot, dt); S.a.step(a / tot, dt);
+      const kf = 1 - Math.exp(-dt / 0.07); S.ext = S.ext.map((v, k) => v + (ext[k] / tot - v) * kf); S.spread += (spread / tot - S.spread) * kf;
+      A[side] = { x: S.x.x, y: S.y.x, a: S.a.x, ext: S.ext, spread: S.spread, prop: pr, pk };
+    }
+    // face: the director's expression, or (V3/V4 films) the active gesture's own
+    let name = 'neutral'; for (const e of exprCues) if (e.t <= t) name = e.e; if (!exprCues.length && dom) name = dom.d.expr || 'neutral'; const X = EXPR[name] || E0;
+    for (const n of EXPR_KEYS) sp[n].step(X[n], dt);
+    const laugh = sp.laugh.x; if (keys.has(f)) { ctl.nod.v += 0.8; sp.brow.v += 2.2; if (dom) arms.L.y.v -= 60; } ctl.nod.step(laugh * 0.22 * Math.sin(t * 13) * 0.5, dt);
+    // gaze: toward whatever the director says is interesting (a card that just arrived, the thing he points at), else the camera with small saccades
+    let gz = null; for (const g of gazeCues) if (t >= g.t0 && t < g.t1) gz = g; if (!gz && dom && dom.anchor && dom.d.body && dom.d.body.aim) gz = { x: dom.anchor.x, y: dom.anchor.y };
     if (f >= sacAt) { sx = (R() - 0.5) * 0.3; sy = (R() - 0.5) * 0.2; sacAt = f + 40 + Math.floor(R() * 60); }
-    const look = ex.look ? 1 : 0; sp.gx.step(look ? -0.8 : sx, dt); sp.gy.step(look ? -0.6 : sy, dt);
-    sp.tilt.step((look ? -0.03 : 0) + (ex.think ? 0.05 : 0) + Math.sin(t * 0.8) * 0.012 + (act ? 0.01 : 0), dt);
-    if (keys.has(f)) { sp.nod.v += 0.8; sp.brow.v += 2.2; hk.v += want ? 1.6 : 0; } sp.nod.step(0, dt);
+    let gx = sx, gy = sy, turn = 0, tiltG = 0; if (gz) { const q = loc(gz); gx = clamp(q.x / 600, -1, 1) * 1.0; gy = clamp(q.y / 900, -1, 0.6) * 0.8; turn = clamp(q.x / 1800, -0.55, 0.55); tiltG = -turn * 0.06; } else if (dom && dom.d.gaze) { gx = dom.d.gaze[0]; gy = dom.d.gaze[1]; turn = gx * 0.25; }
+    ctl.gx.step(gx, dt); ctl.gy.step(gy, dt); ctl.turn.step(turn, dt);
+    // body: gesture poses + idle (breathing, drifting lean, a slow weight shift every few seconds)
+    let lean = 0, shrug = 0; plan.forEach((g, i) => { const w = ws[i]; if (!w || !g.d.body) return; let l = g.d.body.lean || 0; if (g.d.body.aim && g.anchor) l = Math.sign(loc(g.anchor).x || -1) * Math.abs(l); lean += l * w; shrug += (g.d.body.shrug || 0) * w; });
+    ctl.lean.step(lean + 0.011 * Math.sin(t * 0.37) + 0.007 * Math.sin(t * 0.91 + 1.3) + (gz ? -turn * 0.03 : 0), dt); ctl.shrug.step(shrug + laugh * 0.12 * (0.5 + 0.5 * Math.sin(t * 13)), dt);
+    if (f >= shiftAt) { shiftTo = (R() - 0.5) * 26; shiftAt = f + 150 + Math.floor(R() * 170); } ctl.wx.step(shiftTo, dt);
+    const tilt = X.tilt + tiltG + Math.sin(t * 0.8) * 0.012 + (dom ? 0.01 : 0);
+    // mouth: phoneme viseme, loudness scales the opening; a held-open mouth (surprise, laugh) is added on top
     const v = visAt(ph, t + 0.035) || [0, 0.1, 0]; const gain = 0.35 + 0.65 * clamp((env.open[Math.min(f + 1, env.open.length - 1)] ?? 0) * 1.3); const k = 1 - Math.exp(-dt / 0.03);
-    m.o += (v[0] * (v[0] > 0.2 ? gain : 1) - m.o) * k; m.w += (v[1] - m.w) * k; m.t += (v[2] - m.t) * k;
+    m.o += (v[0] * (v[0] > 0.2 ? gain : 1) - m.o) * k; m.w += (v[1] - m.w) * k; m.t += (v[2] - m.t) * k; const mo0 = sp.mo0.x + laugh * 0.28 * (0.5 + 0.5 * Math.sin(t * 13));
     if (f === blinkAt) { blink = 0; blinkAt = f + (R() < 0.15 ? 9 : 75 + Math.floor(R() * 90)); } let bl = 0; if (blink >= 0) { bl = Math.sin((blink / 5) * Math.PI); blink++; if (blink > 5) blink = -1; }
-    frames.push({ hand, handK: hk.x, handWob: Math.sin(t * 2.1) * 3 * clamp(hk.x), brow: sp.brow.x, smile: sp.smile.x, worry: sp.worry.x, frown: sp.frown.x, surprise: clamp(sp.surprise.x), squint: clamp(sp.squint.x), think: sp.think.x, gx: sp.gx.x, gy: sp.gy.x, tilt: sp.tilt.x, nod: sp.nod.x, mo: m.o, mw: m.w, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5 + 0.5 - 0.5, sway: Math.sin(t * 0.7) * 3, wmax: want ? 1 : 0 });
+    const up = sp.brow.x * 11 + clamp(sp.surprise.x) * 16;
+    frames.push({ arms: A, front, expr: name, at, wmax: Math.max(0, ...ws), lean: ctl.lean.x, shrug: ctl.shrug.x, turn: ctl.turn.x, bl: up, br: up + sp.asym.x * 14,
+      brow: sp.brow.x, smile: sp.smile.x, worry: sp.worry.x, frown: sp.frown.x, surprise: clamp(sp.surprise.x), squint: clamp(sp.squint.x), droop: clamp(sp.droop.x), think: 0, gx: ctl.gx.x, gy: ctl.gy.x, tilt, nod: ctl.nod.x,
+      mo: clamp(m.o + mo0), mw: m.w - mo0 * 0.9, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5, sway: Math.sin(t * 0.7) * 3 + ctl.wx.x, wrist: [A.L.x, A.L.y, A.R.x, A.R.y] });
   }
-  const at = { x: 835, y: 1566, scale: 0.72, ...(sb.hostAt || {}) };
-  return { plan, frames, draw: (ctx, f, th) => drawRavi(ctx, th, frames[Math.min(f, frames.length - 1)], at) };
+  return { plan, frames, draw: (ctx, f, th) => { const F = frames[Math.min(f, frames.length - 1)]; drawRavi(ctx, th, F, F.at); } };
 }
 export { drawRavi };

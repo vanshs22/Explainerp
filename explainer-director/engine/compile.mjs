@@ -1,5 +1,7 @@
 // storyboard.json + timing.json -> an absolute-time timeline: scenes, caption chunks, blocks with resolved events, sfx cues.
-import { layout } from './theme.mjs';
+import { layout, COMPS } from './theme.mjs';
+import { planScenes, direct } from './direct.mjs';
+import { exitDur } from './motion.mjs';
 
 export const LEAD = 0.08; // seconds. ITU-R BT.1359: viewers notice video LATE by > 45 ms but video early by up to 125 ms, so visuals lead the word
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -21,6 +23,8 @@ export function compile(sb, timing) {
     throw new Error(`word "${ref}" not found in scene ${sc[si].id}: "${sc[si].words.map((x) => x.w).join(' ')}"`);
   };
   const scenes = sb.scenes.map((s, i) => ({ ...s, i, t0: sc[i].t0, t1: sc[i].t1, words: sc[i].words }));
+  for (const s of scenes) { s.compD = COMPS[s.comp || 'stack'] || COMPS.stack; s.hostAt = { ...s.compD.host, ...((s.comp || 'stack') === 'stack' ? sb.hostAt || {} : {}), ...(s.hostPos || {}) }; }
+  if (sb.direct) planScenes(sb, scenes); // V5: transitions, camera and entrance styles the author did not set
   // captions: chunk on punctuation or 4 words; keywords = scene.key + words that trigger a visual
   for (const s of scenes) {
     const keys = new Set((s.key || []).map(norm));
@@ -30,8 +34,8 @@ export function compile(sb, timing) {
     for (let k = chunks.length - 1; k > 0; k--) if (chunks[k].length === 1 && chunks[k - 1].length <= 4) { chunks[k - 1].push(...chunks[k]); chunks.splice(k, 1); } // never a one-word caption
     s.chunks = chunks.map((c, k) => ({ words: c, t0: c[0].t0, t1: k + 1 < chunks.length ? chunks[k + 1][0].t0 : s.t1 }));
   }
-  const slotRect = (slot) => {
-    const S = L.stage; if (Array.isArray(slot)) return { x: S.x + slot[0], y: S.y + slot[1] + (S.h > 1000 ? (S.h - 880) / 2 : 0), w: slot[2], h: slot[3] }; // board style: centre the 880 px composition
+  const slotRect = (slot, stage) => {
+    const S = stage || L.stage; if (Array.isArray(slot)) return { x: S.x + slot[0], y: S.y + slot[1] + (S.h > 1000 && !stage ? (S.h - 880) / 2 : 0), w: slot[2], h: slot[3] }; // board style: centre the 880 px composition
     const g = 24; const half = (S.h - g) / 2;
     return { main: { ...S }, top: { x: S.x, y: S.y, w: S.w, h: half }, bottom: { x: S.x, y: S.y + half + g, w: S.w, h: half }, upper: { x: S.x, y: S.y, w: S.w, h: S.h * 0.62 }, lower: { x: S.x, y: S.y + S.h * 0.66, w: S.w, h: S.h * 0.34 } }[slot || 'main'];
   };
@@ -40,12 +44,23 @@ export function compile(sb, timing) {
     const t0 = b.at !== undefined ? at(b.at, si) : s.t0; const last = scenes[Math.min(scenes.length - 1, si + (b.span || 1) - 1)];
     const t1 = b.until !== undefined ? at(b.until, si) : last.t1;
     const ev = (b.ev || []).map((e, k) => ({ ...e, t: at(e.at, si), i: e.i })).sort((a, b) => a.t - b.t);
-    blocks.push({ id: b.id || `${s.id}_${bi}`, type: b.type, rect: slotRect(b.slot), props: b.props || {}, t0, t1, ev, z: b.z ?? bi });
+    const stage = sb.style === 'host' ? s.compD.stage : undefined; const moves = (b.move || []).map((m) => ({ t: at(m.at, si), rect: m.rect ? { ...m.rect } : slotRect(m.slot, stage), rot: (m.rot ?? b.rot ?? 0) * Math.PI / 180, dur: m.dur || 0.55 })).sort((x, y) => x.t - y.t);
+    blocks.push({ id: b.id || `${s.id}_${bi}`, type: b.type, rect: slotRect(b.slot, stage), props: b.props || {}, t0, t1, ev, z: b.z ?? bi, rot: (b.rot || 0) * Math.PI / 180, over: !!b.over, moves, enter: b.enter, exit: b.exit, si, float: b.float });
     if (t0 > s.t0 + 0.05 || bi === 0) sfx.push({ t: t0, kind: 'pop', gain: 0.5 });
     ev.forEach((e) => SFX[e.op] && sfx.push({ t: e.t, kind: SFX[e.op], gain: 0.45 }));
   }));
-  scenes.forEach((s) => { if (s.in === 'dots') sfx.push({ t: s.t0 - 0.3, kind: 'whoosh', gain: 0.5 }); if (s.in === 'flash') sfx.push({ t: s.t0, kind: 'thud', gain: 0.4 }); });
+  scenes.forEach((s) => { if (/^(dots|iris|whip|zoom)$/.test(s.in)) sfx.push({ t: s.t0 - 0.3, kind: 'whoosh', gain: 0.5 }); if (s.in === 'flash') sfx.push({ t: s.t0, kind: 'thud', gain: 0.4 }); });
+  // a transition is a pair: the outgoing blocks leave one way and the incoming blocks arrive the same way (zoom through, whip pan)
+  const pairs = { zoom: ['zoomOut', 'zoomIn'], whip: ['whipOut', 'whipIn'] };
+  for (const b of blocks) {
+    const s = scenes[b.si], nx = scenes[Math.min(scenes.length - 1, b.si + 1)]; const last = scenes.find((q) => q.t1 >= b.t1 - 0.01 && q.t0 < b.t1) || s;
+    if (!b.enter && pairs[s.in] && Math.abs(b.t0 - s.t0) < 0.01 && s.i > 0) b.enter = pairs[s.in][1];
+    const nn = scenes[last.i + 1]; if (!b.exit && nn && pairs[nn.in] && Math.abs(b.t1 - nn.t0) < 0.02) b.exit = pairs[nn.in][0];
+    b.exitD = exitDur(b.exit);
+  }
   const punches = scenes.flatMap((s, si) => (s.punch || []).map((r) => at(r, si)));
   // no auto-punches: a camera thrust on every quiet second is exactly what distracts. tools/lint.mjs reports quiet stretches instead.
-  return { L, scenes, blocks, sfx: sfx.sort((a, b) => a.t - b.t), punches, duration: timing.duration };
+  const tl = { L, scenes, blocks, sfx: sfx.sort((a, b) => a.t - b.t), punches, duration: timing.duration };
+  if (sb.direct) tl.direction = direct(sb, tl, timing);
+  return tl;
 }

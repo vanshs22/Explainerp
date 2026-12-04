@@ -49,6 +49,17 @@ export function theme(name = 'white', accent = '#E8481C', accent2) {
   return T;
 }
 
+// Scene compositions (host style). Each one is a stage rect for the blocks plus a host placement; slot arrays [x,y,w,h] are relative to the stage.
+// flip mirrors the host so he sits on the left. furn=false hides the persistent widgets for that scene.
+export const COMPS = {
+  stack:     { stage: { x: 60, y: 430, w: 960, h: 880 }, host: { x: 770, y: 1566, scale: 0.72 }, furn: true },
+  hero:      { stage: { x: 60, y: 430, w: 960, h: 1060 }, host: { x: 810, y: 1690, scale: 0.6 }, furn: true },
+  left:      { stage: { x: 60, y: 430, w: 960, h: 880 }, host: { x: 300, y: 1566, scale: 0.72, flip: true }, furn: false },
+  close:     { stage: { x: 60, y: 430, w: 960, h: 700 }, host: { x: 540, y: 1520, scale: 1.04 }, furn: false },
+  full:      { stage: { x: 60, y: 430, w: 960, h: 1240 }, host: { x: 890, y: 1925, scale: 0.55 }, furn: false },
+  statement: { stage: { x: 60, y: 430, w: 960, h: 1000 }, host: { x: 880, y: 1750, scale: 0.62 }, furn: false, color: true },
+};
+
 // Layout slots (1080x1920). Host style leaves the lower 30% to the host; board style gives the stage the room.
 export function layout(style) {
   const host = style === 'host';

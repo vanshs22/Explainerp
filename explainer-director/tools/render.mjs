@@ -10,7 +10,7 @@ const args = process.argv.slice(2); const proj = path.resolve(args[0]); const op
 const scale = +opt('--scale', 1); const FPS = 30;
 registerFonts();
 const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))); const timing = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json')));
-import { blocks as DEV } from '../engine/devices.mjs';
+import { allBlocks as DEV } from '../engine/blocks.mjs';
 const tl = compile(sb, timing); for (const b of tl.blocks) if (!DEV[b.type]) throw new Error(`unknown block type "${b.type}" (have: ${Object.keys(DEV).join(', ')})`); fs.writeFileSync(path.join(proj, 'sfx.json'), JSON.stringify(tl.sfx));
 const FFM = process.env.FFMPEG || (() => { try { return spawnSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '.venv', 'bin', 'python'), ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'], { encoding: 'utf8' }).stdout.trim() || 'ffmpeg'; } catch { return 'ffmpeg'; } })(); const A = {};
 for (const [k, p] of Object.entries(sb.assets || {})) {

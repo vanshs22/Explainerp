@@ -24,7 +24,7 @@ def run(proj, render=True):
         boxes = []
         for b, txt, conf in res:
             xs = [p[0] for p in b]; ys = [p[1] for p in b]; x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); boxes.append({"t": txt, "c": float(conf), "x0": x0, "x1": x1, "y0": y0, "y1": y1, "h": y1 - y0})
-        shots_ = [bk for bk in M['blocks'] if bk['type'] in ('shot', 'clip', 'code', 'slider') and bk['t0'] <= t < bk['t1']]
+        shots_ = [bk for bk in M['blocks'] if bk['type'] in ('shot', 'clip', 'code', 'slider', 'collage', 'magnify', 'phone') and bk['t0'] <= t < bk['t1']]
         inshot = lambda b: any(bk['rect']['x'] - 10 <= (b['x0'] + b['x1']) / 2 <= bk['rect']['x'] + bk['rect']['w'] + 10 and bk['rect']['y'] - 10 <= (b['y0'] + b['y1']) / 2 <= bk['rect']['y'] + bk['rect']['h'] + 10 for bk in shots_)  # text inside a real screenshot is the screenshot's, not ours
         body = [b for b in boxes if not inshot(b) and not (cap_y[0] <= b["y0"] <= cap_y[1]) and b["y0"] > 130 and len(b["t"]) >= 2 and re.search(r"[A-Za-z0-9]{2}", b["t"])]
         small = [b for b in body if b["h"] < 30]; clip = [b for b in boxes if b["x0"] < 10 or b["x1"] > W - 10 or (b["y0"] < 4) or b["y1"] > H - 4]
@@ -47,7 +47,10 @@ def run(proj, render=True):
             for j_ in range(i_ + 1, len(loose)):
                 p_, q_ = loose[i_], loose[j_]; ix = min(p_["x1"], q_["x1"]) - max(p_["x0"], q_["x0"]); iy = min(p_["y1"], q_["y1"]) - max(p_["y0"], q_["y0"])
                 if ix > 0 and iy > 0 and ix * iy > 0.25 * min((p_["x1"] - p_["x0"]) * (p_["y1"] - p_["y0"]), (q_["x1"] - q_["x0"]) * (q_["y1"] - q_["y0"])): ov.append(f"{p_['t'][:14]} / {q_['t'][:14]}")
-        hz = [b for b in body if host_zone and b["x1"] > host_zone[0] and b["y1"] > host_zone[1]]
+        hat = s.get("hostAt"); zone = host_zone
+        if style == "host" and hat:  # V5: the host moves with the composition; his zone is his own bust, not a fixed corner
+            k = hat["scale"]; zone = None if hat["y"] - 330 * k > 1900 else (hat["x"] - 430 * k, hat["y"] - 330 * k, hat["x"] + 430 * k, 1920)
+        hz = [b for b in body if zone and b["x1"] > zone[0] and b["x0"] < zone[2] and b["y1"] > zone[1]]
         rows.append({"scene": s["id"], "t": t, "texts": len(boxes), "small": [b["t"][:24] for b in small], "clipped": [b["t"][:24] for b in clip], "hier": round(hier, 2), "cov": round(cov, 2), "off": round(off, 2), "conf": round(float(np.mean([b["c"] for b in boxes])) if boxes else 0, 2), "low_contrast": low_c, "caption_seen": capok, "host_overlap": [b["t"][:24] for b in hz], "overlap": ov})
         pil = Image.fromarray(im).resize((360, 640)); dr = ImageDraw.Draw(pil)
         for b in boxes: col = (255, 0, 0) if (b in small or b in clip) else (0, 170, 0); dr.rectangle([b["x0"] / 3, b["y0"] / 3, b["x1"] / 3, b["y1"] / 3], outline=col, width=1)

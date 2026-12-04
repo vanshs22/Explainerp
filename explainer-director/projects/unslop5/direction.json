@@ -1,0 +1,948 @@
+{
+ "cues": [
+  {
+   "t": 1.49,
+   "g": "point",
+   "why": "bignum",
+   "anchor": {
+    "x": 540,
+    "y": 755
+   },
+   "on": "s1_0"
+  },
+  {
+   "t": 6.7253,
+   "g": "surprised",
+   "why": "bignum"
+  },
+  {
+   "t": 11.2713,
+   "g": "stop",
+   "why": "frustration"
+  },
+  {
+   "t": 11.921299999999999,
+   "g": "count1",
+   "why": "list item 1/5"
+  },
+  {
+   "t": 12.866299999999999,
+   "g": "count2",
+   "why": "list item 2/5"
+  },
+  {
+   "t": 13.341299999999999,
+   "g": "count3",
+   "why": "list item 3/5"
+  },
+  {
+   "t": 14.466299999999999,
+   "g": "count4",
+   "why": "list item 4/5"
+  },
+  {
+   "t": 15.341299999999999,
+   "g": "count5",
+   "why": "list item 5/5"
+  },
+  {
+   "t": 16.6973,
+   "g": "explainR",
+   "why": "explain"
+  },
+  {
+   "t": 19.0353,
+   "g": "together",
+   "why": "explain"
+  },
+  {
+   "t": 20.5103,
+   "g": "explainBoth",
+   "why": "list item (long list)"
+  },
+  {
+   "t": 22.525299999999998,
+   "g": "point",
+   "why": "list item (long list)",
+   "anchor": {
+    "x": 540,
+    "y": 1350
+   },
+   "on": "s4b_1"
+  },
+  {
+   "t": 24.2853,
+   "g": "spread",
+   "why": "list item (long list)"
+  },
+  {
+   "t": 28.2293,
+   "g": "explain",
+   "why": "explain"
+  },
+  {
+   "t": 34.2013,
+   "g": "confident",
+   "why": "instruction"
+  },
+  {
+   "t": 37.523,
+   "g": "explainR",
+   "why": "explain"
+  },
+  {
+   "t": 41.0483,
+   "g": "spread",
+   "why": "positive"
+  },
+  {
+   "t": 44.4982,
+   "g": "thumbs",
+   "why": "positive"
+  },
+  {
+   "t": 47.9292,
+   "g": "together",
+   "why": "negation"
+  },
+  {
+   "t": 51.1459,
+   "g": "confident",
+   "why": "explain"
+  },
+  {
+   "t": 55.4735,
+   "g": "explainBoth",
+   "why": "fun"
+  },
+  {
+   "t": 58.4035,
+   "g": "shrug",
+   "why": "frustration"
+  }
+ ],
+ "expr": [
+  {
+   "t": 0,
+   "e": "surprised"
+  },
+  {
+   "t": 5.9052999999999995,
+   "e": "neutral"
+  },
+  {
+   "t": 9.5013,
+   "e": "curious"
+  },
+  {
+   "t": 11.8513,
+   "e": "neutral"
+  },
+  {
+   "t": 13.2713,
+   "e": "happy"
+  },
+  {
+   "t": 14.3963,
+   "e": "smiling"
+  },
+  {
+   "t": 16.577299999999997,
+   "e": "neutral"
+  },
+  {
+   "t": 18.9153,
+   "e": "happy"
+  },
+  {
+   "t": 21.010299999999997,
+   "e": "smiling"
+  },
+  {
+   "t": 22.045299999999997,
+   "e": "happy"
+  },
+  {
+   "t": 23.8153,
+   "e": "smiling"
+  },
+  {
+   "t": 24.909299999999998,
+   "e": "happy"
+  },
+  {
+   "t": 26.7593,
+   "e": "thinking"
+  },
+  {
+   "t": 28.109299999999998,
+   "e": "smiling"
+  },
+  {
+   "t": 30.2476,
+   "e": "happy"
+  },
+  {
+   "t": 32.7563,
+   "e": "smiling"
+  },
+  {
+   "t": 33.731300000000005,
+   "e": "happy"
+  },
+  {
+   "t": 35.553000000000004,
+   "e": "excited"
+  },
+  {
+   "t": 36.903000000000006,
+   "e": "smiling"
+  },
+  {
+   "t": 40.9283,
+   "e": "excited"
+  },
+  {
+   "t": 44.3782,
+   "e": "happy"
+  },
+  {
+   "t": 45.4743,
+   "e": "serious"
+  },
+  {
+   "t": 47.809200000000004,
+   "e": "skeptical"
+  },
+  {
+   "t": 48.809200000000004,
+   "e": "neutral"
+  },
+  {
+   "t": 51.0259,
+   "e": "happy"
+  },
+  {
+   "t": 52.7759,
+   "e": "smiling"
+  },
+  {
+   "t": 54.8785,
+   "e": "happy"
+  },
+  {
+   "t": 57.7085,
+   "e": "frustrated"
+  }
+ ],
+ "gaze": [
+  {
+   "t0": 5.995299999999999,
+   "t1": 7.045299999999999,
+   "x": 540,
+   "y": 1335,
+   "why": "looks at timeline"
+  },
+  {
+   "t0": 30.337600000000002,
+   "t1": 31.387600000000003,
+   "x": 540,
+   "y": 955,
+   "why": "looks at code"
+  },
+  {
+   "t0": 41.768299999999996,
+   "t1": 42.8183,
+   "x": 765,
+   "y": 790,
+   "why": "looks at notify"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "comp": "stack",
+   "cam": [
+    1,
+    1.05
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": -0.01,
+     "t1": 6.04,
+     "text": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+     "kind": "bignum",
+     "expr": "surprised",
+     "gesture": "point",
+     "on": "s1_0"
+    }
+   ],
+   "focus": {
+    "x": 770,
+    "y": 628
+   }
+  },
+  {
+   "id": "s2",
+   "comp": "hero",
+   "cam": [
+    1.045,
+    1
+   ],
+   "in": "whip",
+   "beats": [
+    {
+     "t0": 6.03,
+     "t1": 6.73,
+     "text": "It's called unslop,",
+     "kind": "explain",
+     "expr": "neutral",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 6.73,
+     "t1": 9.63,
+     "text": "and it got there in just thirty five days.",
+     "kind": "bignum",
+     "expr": "neutral",
+     "gesture": "surprised",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 790
+   }
+  },
+  {
+   "id": "s3",
+   "comp": "stack",
+   "cam": [
+    1,
+    1.03
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": 9.62,
+     "t1": 10.47,
+     "text": "First it audits,",
+     "kind": "look",
+     "expr": "curious",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 10.47,
+     "t1": 11.97,
+     "text": "listing the signs of slop:",
+     "kind": "frustration",
+     "expr": "curious",
+     "gesture": "stop",
+     "on": null
+    },
+    {
+     "t0": 11.97,
+     "t1": 13.39,
+     "text": "purple gradients, glows,",
+     "kind": "explain",
+     "expr": "neutral",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 13.39,
+     "t1": 14.52,
+     "text": "emoji icons,",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 14.52,
+     "t1": 15.27,
+     "text": "shouty copy,",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 15.27,
+     "t1": 16.71,
+     "text": "and uneven spacing.",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 248,
+    "y": 823
+   }
+  },
+  {
+   "id": "s4",
+   "comp": "statement",
+   "cam": [
+    1,
+    1.05
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": 16.7,
+     "t1": 19.05,
+     "text": "Then it picks a direction from your product.",
+     "kind": "explain",
+     "expr": "neutral",
+     "gesture": "explainR",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 1140
+   }
+  },
+  {
+   "id": "s4b",
+   "comp": "hero",
+   "cam": [
+    1.045,
+    1
+   ],
+   "in": "wipe",
+   "beats": [
+    {
+     "t0": 19.04,
+     "t1": 21.13,
+     "text": "Next come nine passes: spacing,",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": "together",
+     "on": null
+    },
+    {
+     "t0": 21.13,
+     "t1": 22.17,
+     "text": "color, icons,",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 22.17,
+     "t1": 22.96,
+     "text": "copy, type,",
+     "kind": "instruction",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 22.96,
+     "t1": 23.94,
+     "text": "layout, details,",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 23.94,
+     "t1": 25.04,
+     "text": "visuals, motion.",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 1350
+   }
+  },
+  {
+   "id": "s5",
+   "comp": "full",
+   "cam": [
+    1,
+    1.03
+   ],
+   "in": "iris",
+   "beats": [
+    {
+     "t0": 25.03,
+     "t1": 25.9,
+     "text": "Same dashboard,",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 25.9,
+     "t1": 26.88,
+     "text": "same data.",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 26.88,
+     "t1": 27.68,
+     "text": "Watch the purple,",
+     "kind": "look",
+     "expr": "thinking",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 27.68,
+     "t1": 28.23,
+     "text": "the glow,",
+     "kind": "explain",
+     "expr": "thinking",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 28.23,
+     "t1": 30.38,
+     "text": "and the exclamation marks disappear.",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": "explain",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 980
+   }
+  },
+  {
+   "id": "s6",
+   "comp": "stack",
+   "cam": [
+    1,
+    1.05
+   ],
+   "in": "zoom",
+   "beats": [
+    {
+     "t0": 30.37,
+     "t1": 32.89,
+     "text": "Install it with one line in Claude Code,",
+     "kind": "instruction",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 955
+   }
+  },
+  {
+   "id": "s6b",
+   "comp": "left",
+   "cam": [
+    1.045,
+    1
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": 32.88,
+     "t1": 33.85,
+     "text": "then type slash unslop",
+     "kind": "instruction",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 33.85,
+     "t1": 35.68,
+     "text": "and point it at your screen.",
+     "kind": "instruction",
+     "expr": "happy",
+     "gesture": "confident",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 780
+   }
+  },
+  {
+   "id": "s7",
+   "comp": "hero",
+   "cam": [
+    1,
+    1.03
+   ],
+   "in": "whip",
+   "beats": [
+    {
+     "t0": 35.67,
+     "t1": 37.02,
+     "text": "It also works in Codex",
+     "kind": "positive",
+     "expr": "excited",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 37.02,
+     "t1": 37.52,
+     "text": "and Antigravity,",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 37.52,
+     "t1": 41.06,
+     "text": "and even on a live site when all you have is a link.",
+     "kind": "explain",
+     "expr": "smiling",
+     "gesture": "explainR",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 780,
+    "y": 1280
+   }
+  },
+  {
+   "id": "s8",
+   "comp": "stack",
+   "cam": [
+    1,
+    1.05
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": 41.05,
+     "t1": 44.5,
+     "text": "It can even make a short story video of your screen cleaning itself up,",
+     "kind": "positive",
+     "expr": "excited",
+     "gesture": "spread",
+     "on": null
+    },
+    {
+     "t0": 44.5,
+     "t1": 45.6,
+     "text": "ready to post.",
+     "kind": "positive",
+     "expr": "happy",
+     "gesture": "thumbs",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 290,
+    "y": 870
+   }
+  },
+  {
+   "id": "s9",
+   "comp": "hero",
+   "cam": [
+    1.045,
+    1
+   ],
+   "in": "iris",
+   "beats": [
+    {
+     "t0": 45.59,
+     "t1": 46.32,
+     "text": "The catch:",
+     "kind": "negation",
+     "expr": "serious",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 46.32,
+     "t1": 47.93,
+     "text": "it fixes how your product looks,",
+     "kind": "positive",
+     "expr": "serious",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 47.93,
+     "t1": 48.93,
+     "text": "not what it does,",
+     "kind": "negation",
+     "expr": "skeptical",
+     "gesture": "together",
+     "on": null
+    },
+    {
+     "t0": 48.93,
+     "t1": 51.16,
+     "text": "and it asks before it edits anything.",
+     "kind": "explain",
+     "expr": "neutral",
+     "gesture": null,
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 930
+   }
+  },
+  {
+   "id": "s10",
+   "comp": "stack",
+   "cam": [
+    1,
+    1.03
+   ],
+   "in": "zoom",
+   "beats": [
+    {
+     "t0": 51.15,
+     "t1": 52.9,
+     "text": "And the license is CC BY,",
+     "kind": "explain",
+     "expr": "happy",
+     "gesture": "confident",
+     "on": null
+    },
+    {
+     "t0": 52.9,
+     "t1": 55.01,
+     "text": "so credit Damir if you remix it.",
+     "kind": "cta",
+     "expr": "smiling",
+     "gesture": null,
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 1030
+   }
+  },
+  {
+   "id": "s11",
+   "comp": "close",
+   "cam": [
+    1,
+    1.05
+   ],
+   "in": null,
+   "beats": [
+    {
+     "t0": 55,
+     "t1": 55.47,
+     "text": "Star it,",
+     "kind": "cta",
+     "expr": "happy",
+     "gesture": null,
+     "on": null
+    },
+    {
+     "t0": 55.47,
+     "t1": 57.83,
+     "text": "run it on your ugliest purple dashboard,",
+     "kind": "fun",
+     "expr": "happy",
+     "gesture": "explainBoth",
+     "on": null
+    },
+    {
+     "t0": 57.83,
+     "t1": 61.11,
+     "text": "and tell me which slop sign you hate most.",
+     "kind": "frustration",
+     "expr": "frustrated",
+     "gesture": "shrug",
+     "on": null
+    }
+   ],
+   "focus": {
+    "x": 540,
+    "y": 775
+   }
+  }
+ ],
+ "comps": [
+  "stack",
+  "hero",
+  "stack",
+  "statement",
+  "hero",
+  "full",
+  "stack",
+  "left",
+  "hero",
+  "stack",
+  "hero",
+  "stack",
+  "close"
+ ],
+ "transitions": [
+  null,
+  "whip",
+  null,
+  null,
+  "wipe",
+  "iris",
+  "zoom",
+  null,
+  "whip",
+  null,
+  "iris",
+  "zoom",
+  null
+ ],
+ "enters": [
+  {
+   "id": "s1_0",
+   "type": "collage",
+   "enter": "swing"
+  },
+  {
+   "id": "s1_1",
+   "type": "kinetic",
+   "enter": "rise"
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "enter": "whipIn"
+  },
+  {
+   "id": "s2_1",
+   "type": "timeline",
+   "enter": "wipe"
+  },
+  {
+   "id": "s3_0",
+   "type": "magnify",
+   "enter": "float"
+  },
+  {
+   "id": "s3_1",
+   "type": "kinetic",
+   "enter": "rise"
+  },
+  {
+   "id": "s4_0",
+   "type": "kinetic",
+   "enter": "zoom"
+  },
+  {
+   "id": "s4_1",
+   "type": "collage",
+   "enter": "swing"
+  },
+  {
+   "id": "s4b_0",
+   "type": "tiles",
+   "enter": "pop"
+  },
+  {
+   "id": "s4b_1",
+   "type": "progress",
+   "enter": "float"
+  },
+  {
+   "id": "s5_0",
+   "type": "slider",
+   "enter": "swing"
+  },
+  {
+   "id": "s5_1",
+   "type": "callout",
+   "enter": "pop"
+  },
+  {
+   "id": "s6_0",
+   "type": "kinetic",
+   "enter": "zoomIn"
+  },
+  {
+   "id": "s6_1",
+   "type": "code",
+   "enter": "wipe"
+  },
+  {
+   "id": "s6b_0",
+   "type": "chat",
+   "enter": "float"
+  },
+  {
+   "id": "s7_0",
+   "type": "kinetic",
+   "enter": "whipIn"
+  },
+  {
+   "id": "s7_1",
+   "type": "tiles",
+   "enter": "pop"
+  },
+  {
+   "id": "s8_0",
+   "type": "phone",
+   "enter": "drop"
+  },
+  {
+   "id": "s8_1",
+   "type": "notify",
+   "enter": "float"
+  },
+  {
+   "id": "s9_0",
+   "type": "kinetic",
+   "enter": "rise"
+  },
+  {
+   "id": "s9_1",
+   "type": "table",
+   "enter": "wipe"
+  },
+  {
+   "id": "s9_2",
+   "type": "notify",
+   "enter": "pop"
+  },
+  {
+   "id": "s10_0",
+   "type": "kinetic",
+   "enter": "zoomIn"
+  },
+  {
+   "id": "s10_1",
+   "type": "profile",
+   "enter": "float"
+  },
+  {
+   "id": "s11_0",
+   "type": "kinetic",
+   "enter": "rise"
+  }
+ ]
+}

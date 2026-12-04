@@ -1,0 +1,1221 @@
+{
+ "style": "host",
+ "theme": "cream",
+ "palette": "ember",
+ "hostLook": "ravi",
+ "direct": true,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "music": {
+  "mixkit": 732,
+  "start": 0
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "pronounce": {
+  "unslop": "un slop",
+  "vibecoded": "vibe coded",
+  "CC": "C C",
+  "Antigravity": "anti gravity",
+  "Sokolovsky": "Sokolovski"
+ },
+ "assets": {
+  "avatar": "assets/avatar.png",
+  "before": "assets/before.png",
+  "after": "assets/after.png",
+  "frames": "assets/frames.png"
+ },
+ "claims": [
+  25587,
+  35,
+  9,
+  25000
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "label": "// 00 \u00b7 the tell",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+   "comp": "stack",
+   "blocks": [
+    {
+     "type": "collage",
+     "slot": [
+      0,
+      0,
+      960,
+      650
+     ],
+     "props": {
+      "items": [
+       {
+        "src": "before",
+        "x": 0.0,
+        "y": 0.03,
+        "w": 0.78,
+        "h": 0.94,
+        "rot": -3,
+        "z": 1,
+        "label": "vibecoded",
+        "bg": "#D8432F",
+        "enter": "swing",
+        "delay": 0.05,
+        "focus": [
+         0.2,
+         0.3
+        ]
+       },
+       {
+        "src": "after",
+        "x": 0.22,
+        "y": 0.0,
+        "w": 0.78,
+        "h": 0.94,
+        "rot": 4,
+        "z": 0,
+        "label": "unslopped",
+        "bg": "#2F9E5B",
+        "enter": "drop",
+        "focus": [
+         0.2,
+         0.3
+        ]
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "fixes",
+       "op": "item",
+       "i": 1
+      },
+      {
+       "at": "purple",
+       "op": "ring",
+       "item": 0,
+       "x": 0.74,
+       "y": 0.22,
+       "rx": 0.27,
+       "ry": 0.06
+      },
+      {
+       "at": "exposes",
+       "op": "ring",
+       "item": 0,
+       "x": 0.27,
+       "y": 0.38,
+       "rx": 0.2,
+       "ry": 0.055
+      }
+     ]
+    },
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      665,
+      960,
+      150
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "25000",
+        "role": "number",
+        "size": 130,
+        "dur": 1.5
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "twenty",
+       "op": "part",
+       "i": 0
+      }
+     ]
+    }
+   ],
+   "key": [
+    "stars",
+    "purple"
+   ]
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "label": "// 01 \u00b7 the repo",
+   "say": "It's called unslop, and it got there in just thirty five days.",
+   "comp": "hero",
+   "blocks": [
+    {
+     "type": "repo",
+     "slot": [
+      0,
+      0,
+      960,
+      720
+     ],
+     "props": {
+      "avatar": "avatar",
+      "owner": "heydamir",
+      "name": "unslop",
+      "desc": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface.",
+      "stars": 25587,
+      "forks": 1648,
+      "lang": "JavaScript",
+      "license": "CC BY",
+      "age": "35 days old",
+      "rate": 731
+     },
+     "ev": [
+      {
+       "at": "called",
+       "op": "stars",
+       "dur": 3.0
+      },
+      {
+       "at": "there",
+       "op": "ring"
+      },
+      {
+       "at": "thirty",
+       "op": "rate"
+      }
+     ]
+    },
+    {
+     "type": "timeline",
+     "at": "It's",
+     "slot": [
+      0,
+      760,
+      960,
+      290
+     ],
+     "props": {
+      "dur": 2.2,
+      "nodes": [
+       {
+        "k": 0.06,
+        "t": "day 0",
+        "sub": "repo created"
+       },
+       {
+        "k": 0.94,
+        "t": "day 35",
+        "sub": "today"
+       }
+      ],
+      "counter": {
+       "from": 0,
+       "to": 35,
+       "suffix": " days"
+      }
+     },
+     "ev": [
+      {
+       "at": "there",
+       "op": "run"
+      },
+      {
+       "at": "It's",
+       "op": "node",
+       "i": 0
+      },
+      {
+       "at": "days.",
+       "op": "node",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "unslop"
+   ]
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "label": "// 02 \u00b7 the audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing.",
+   "comp": "stack",
+   "blocks": [
+    {
+     "type": "magnify",
+     "slot": [
+      0,
+      0,
+      960,
+      690
+     ],
+     "props": {
+      "src": "before",
+      "r": 150,
+      "zoom": 2.3,
+      "labels": [
+       "purple gradients",
+       "glows",
+       "emoji icons",
+       "shouty copy",
+       "uneven spacing"
+      ]
+     },
+     "ev": [
+      {
+       "at": "purple",
+       "op": "look",
+       "fx": 0.74,
+       "fy": 0.2
+      },
+      {
+       "at": "glows,",
+       "op": "look",
+       "fx": 0.62,
+       "fy": 0.36
+      },
+      {
+       "at": "emoji",
+       "op": "look",
+       "fx": 0.12,
+       "fy": 0.6
+      },
+      {
+       "at": "shouty",
+       "op": "look",
+       "fx": 0.78,
+       "fy": 0.12
+      },
+      {
+       "at": "uneven",
+       "op": "look",
+       "fx": 0.4,
+       "fy": 0.5
+      }
+     ]
+    },
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      720,
+      960,
+      160
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "The audit",
+        "role": "keyword",
+        "size": 100
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "First",
+       "op": "part",
+       "i": 0
+      }
+     ]
+    }
+   ],
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "spacing"
+   ]
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "label": "// 03 \u00b7 direction",
+   "say": "Then it picks a direction from your product.",
+   "comp": "statement",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      430
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "A direction",
+        "role": "headline",
+        "size": 150
+       },
+       {
+        "t": "from your product",
+        "role": "support",
+        "size": 76
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "picks",
+       "op": "part",
+       "i": 0
+      },
+      {
+       "at": "from",
+       "op": "part",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "type": "collage",
+     "slot": [
+      0,
+      450,
+      960,
+      520
+     ],
+     "props": {
+      "items": [
+       {
+        "src": "after",
+        "x": 0.24,
+        "y": 0.04,
+        "w": 0.52,
+        "h": 0.92,
+        "rot": 3,
+        "enter": "float",
+        "focus": [
+         0.2,
+         0.3
+        ],
+        "label": "your product",
+        "bg": "#141413"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "product.",
+       "op": "item",
+       "i": 0
+      }
+     ]
+    }
+   ],
+   "key": [
+    "direction",
+    "product"
+   ]
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "label": "// 04 \u00b7 nine passes",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.",
+   "comp": "hero",
+   "blocks": [
+    {
+     "type": "tiles",
+     "slot": [
+      0,
+      0,
+      960,
+      760
+     ],
+     "props": {
+      "cols": 3,
+      "ghost": true,
+      "items": [
+       {
+        "t": "Spacing",
+        "icon": "ruler"
+       },
+       {
+        "t": "Color",
+        "icon": "palette"
+       },
+       {
+        "t": "Icons",
+        "icon": "shapes"
+       },
+       {
+        "t": "Copy",
+        "icon": "message-square"
+       },
+       {
+        "t": "Type",
+        "icon": "type"
+       },
+       {
+        "t": "Layout",
+        "icon": "layout-dashboard"
+       },
+       {
+        "t": "Details",
+        "icon": "zoom-in"
+       },
+       {
+        "t": "Visuals",
+        "icon": "image"
+       },
+       {
+        "t": "Motion",
+        "icon": "play"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "spacing,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "color,",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "icons,",
+       "op": "pop",
+       "i": 2
+      },
+      {
+       "at": "copy,",
+       "op": "pop",
+       "i": 3
+      },
+      {
+       "at": "type,",
+       "op": "pop",
+       "i": 4
+      },
+      {
+       "at": "layout,",
+       "op": "pop",
+       "i": 5
+      },
+      {
+       "at": "details,",
+       "op": "pop",
+       "i": 6
+      },
+      {
+       "at": "visuals,",
+       "op": "pop",
+       "i": 7
+      },
+      {
+       "at": "motion.",
+       "op": "pop",
+       "i": 8
+      }
+     ]
+    },
+    {
+     "type": "progress",
+     "slot": [
+      0,
+      800,
+      960,
+      240
+     ],
+     "props": {
+      "n": 9,
+      "unit": "passes"
+     },
+     "ev": [
+      {
+       "at": "spacing,",
+       "op": "tick",
+       "i": 0
+      },
+      {
+       "at": "color,",
+       "op": "tick",
+       "i": 1
+      },
+      {
+       "at": "icons,",
+       "op": "tick",
+       "i": 2
+      },
+      {
+       "at": "copy,",
+       "op": "tick",
+       "i": 3
+      },
+      {
+       "at": "type,",
+       "op": "tick",
+       "i": 4
+      },
+      {
+       "at": "layout,",
+       "op": "tick",
+       "i": 5
+      },
+      {
+       "at": "details,",
+       "op": "tick",
+       "i": 6
+      },
+      {
+       "at": "visuals,",
+       "op": "tick",
+       "i": 7
+      },
+      {
+       "at": "motion.",
+       "op": "tick",
+       "i": 8
+      }
+     ]
+    }
+   ],
+   "key": [
+    "nine"
+   ]
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "label": "// 05 \u00b7 before / after",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear.",
+   "comp": "full",
+   "blocks": [
+    {
+     "type": "slider",
+     "slot": [
+      0,
+      0,
+      960,
+      1100
+     ],
+     "props": {
+      "before": "before",
+      "after": "after",
+      "labelA": "vibecoded",
+      "labelB": "unslopped",
+      "fx": 0.2,
+      "fy": 0.3,
+      "tag": "the repo's own example"
+     },
+     "ev": [
+      {
+       "at": "data.",
+       "op": "ring",
+       "x": 0.58,
+       "y": 0.36,
+       "rx": 0.16,
+       "ry": 0.06
+      },
+      {
+       "at": "Watch",
+       "op": "ring",
+       "x": 0.74,
+       "y": 0.2,
+       "rx": 0.27,
+       "ry": 0.055
+      },
+      {
+       "at": "glow,",
+       "op": "reveal"
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "slot": [
+      0,
+      0,
+      960,
+      1100
+     ],
+     "props": {
+      "text": "same data",
+      "from": [
+       0.72,
+       0.9
+      ],
+      "to": [
+       0.55,
+       0.62
+      ],
+      "bend": 70,
+      "rot": 0.05
+     },
+     "ev": [
+      {
+       "at": "same#2",
+       "op": "show"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "label": "// 06 \u00b7 install",
+   "say": "Install it with one line in Claude Code,",
+   "comp": "stack",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      270
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "ONE LINE",
+        "role": "keyword",
+        "size": 130
+       },
+       {
+        "t": "step 3 of 4",
+        "role": "note"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "one",
+       "op": "part",
+       "i": 0
+      },
+      {
+       "at": "Claude",
+       "op": "part",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "at": "Install",
+     "slot": [
+      0,
+      290,
+      960,
+      470
+     ],
+     "props": {
+      "title": "terminal",
+      "size": 38,
+      "lines": [
+       "claude plugin install unslop",
+       "  --marketplace heydamir/unslop"
+      ]
+     },
+     "ev": [
+      {
+       "at": "Install",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "line",
+       "op": "line",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "install",
+    "one"
+   ]
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "label": "// 07 \u00b7 run it",
+   "say": "then type slash unslop and point it at your screen.",
+   "comp": "left",
+   "blocks": [
+    {
+     "type": "chat",
+     "slot": [
+      0,
+      0,
+      960,
+      700
+     ],
+     "props": {
+      "title": "claude code",
+      "h": 580,
+      "messages": [
+       {
+        "from": "user",
+        "text": "/unslop this dashboard"
+       },
+       {
+        "from": "ai",
+        "text": "Audit, then a direction, then nine passes. Ready to edit?"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "slash",
+       "op": "msg",
+       "i": 0
+      },
+      {
+       "at": "point",
+       "op": "msg",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "slash",
+    "screen"
+   ]
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "label": "// 08 \u00b7 where it runs",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link.",
+   "comp": "hero",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      300
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "Works",
+        "role": "support",
+        "size": 70
+       },
+       {
+        "t": "anywhere",
+        "role": "keyword",
+        "size": 112
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "works",
+       "op": "part",
+       "i": 0
+      },
+      {
+       "at": "also",
+       "op": "part",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "type": "tiles",
+     "slot": [
+      0,
+      340,
+      960,
+      680
+     ],
+     "props": {
+      "cols": 2,
+      "ghost": true,
+      "items": [
+       {
+        "t": "Claude Code",
+        "logo": "claude"
+       },
+       {
+        "t": "Codex",
+        "icon": "terminal"
+       },
+       {
+        "t": "Antigravity",
+        "logo": "google"
+       },
+       {
+        "t": "Any live link",
+        "icon": "link"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "works",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "Codex",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "Antigravity,",
+       "op": "pop",
+       "i": 2
+      },
+      {
+       "at": "live",
+       "op": "pop",
+       "i": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "label": "// 09 \u00b7 story video",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post.",
+   "comp": "stack",
+   "blocks": [
+    {
+     "type": "phone",
+     "slot": [
+      20,
+      0,
+      420,
+      880
+     ],
+     "rot": -3,
+     "props": {
+      "src": "frames",
+      "caption": "story video"
+     },
+     "ev": []
+    },
+    {
+     "type": "notify",
+     "at": "short",
+     "slot": [
+      450,
+      150,
+      510,
+      420
+     ],
+     "props": {
+      "items": [
+       {
+        "icon": "clock",
+        "title": "10 seconds",
+        "text": "your screen, cleaning itself up"
+       },
+       {
+        "icon": "send",
+        "title": "Ready to post",
+        "text": "tap to share",
+        "actions": [
+         "Post",
+         "Later"
+        ],
+        "tap": 0
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "ready",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "post.",
+       "op": "tap",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "video"
+   ]
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "label": "// 10 \u00b7 the catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything.",
+   "comp": "hero",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      200
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "The catch",
+        "role": "headline",
+        "size": 120
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "catch:",
+       "op": "part",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "slot": [
+      0,
+      220,
+      960,
+      560
+     ],
+     "props": {
+      "head": [
+       "",
+       "unslop"
+      ],
+      "rows": [
+       {
+        "k": "How it looks",
+        "v": "fixed",
+        "ok": true
+       },
+       {
+        "k": "What it does",
+        "v": "untouched",
+        "ok": false
+       },
+       {
+        "k": "Your files",
+        "v": "asks first",
+        "ok": true
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "fixes",
+       "op": "row",
+       "i": 0
+      },
+      {
+       "at": "not",
+       "op": "row",
+       "i": 1
+      },
+      {
+       "at": "asks",
+       "op": "row",
+       "i": 2
+      }
+     ]
+    },
+    {
+     "type": "notify",
+     "slot": [
+      0,
+      800,
+      960,
+      250
+     ],
+     "props": {
+      "items": [
+       {
+        "icon": "pencil",
+        "title": "Edit 3 files?",
+        "text": "unslop wants to change your UI",
+        "actions": [
+         "Allow",
+         "Not yet"
+        ],
+        "tap": 0
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "before",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "anything.",
+       "op": "tap",
+       "i": 0
+      }
+     ]
+    }
+   ],
+   "key": [
+    "catch",
+    "fixes",
+    "asks"
+   ]
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "label": "// 11 \u00b7 license",
+   "say": "And the license is CC BY, so credit Damir if you remix it.",
+   "comp": "stack",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      400
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "CC BY 4.0",
+        "role": "headline",
+        "size": 150
+       },
+       {
+        "t": "free to remix, with credit",
+        "role": "note"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "license",
+       "op": "part",
+       "i": 0
+      },
+      {
+       "at": "remix",
+       "op": "part",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "type": "profile",
+     "slot": [
+      0,
+      450,
+      960,
+      300
+     ],
+     "props": {
+      "avatar": "avatar",
+      "name": "Damir Sokolovsky",
+      "handle": "@heydamir"
+     },
+     "ev": [
+      {
+       "at": "credit",
+       "op": "credit"
+      }
+     ]
+    }
+   ],
+   "key": [
+    "license",
+    "credit"
+   ]
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "label": "// 12 \u00b7 your turn",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "comp": "close",
+   "blocks": [
+    {
+     "type": "kinetic",
+     "slot": [
+      0,
+      0,
+      960,
+      690
+     ],
+     "props": {
+      "parts": [
+       {
+        "t": "Star it.",
+        "role": "keyword",
+        "size": 104
+       },
+       {
+        "t": "Run it.",
+        "role": "headline",
+        "size": 104
+       },
+       {
+        "t": "Tell me.",
+        "role": "keyword",
+        "size": 104,
+        "style": "box"
+       },
+       {
+        "t": "which slop sign do you hate most?",
+        "role": "note",
+        "size": 34,
+        "accent": true
+       }
+      ],
+      "gap": 18
+     },
+     "ev": [
+      {
+       "at": "Star",
+       "op": "part",
+       "i": 0
+      },
+      {
+       "at": "run",
+       "op": "part",
+       "i": 1
+      },
+      {
+       "at": "tell",
+       "op": "part",
+       "i": 2
+      },
+      {
+       "at": "which",
+       "op": "part",
+       "i": 3
+      }
+     ]
+    }
+   ],
+   "key": [
+    "tell"
+   ],
+   "gap": 1.1
+  }
+ ]
+}

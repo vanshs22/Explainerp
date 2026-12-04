@@ -333,3 +333,4 @@ export const blocks = {
     const sent = lt > ty + p.type.length * 0.07 + 0.4; ctx.fillStyle = sent ? th.good : th.accent; const bw = 190; rr(ctx, bx + R.w - 104 - bw - 12, by + 12, bw, 76, 38); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = F(800, 36); ctx.textAlign = 'center'; ctx.fillText(sent ? 'Posted' : 'Post', bx + R.w - 104 - bw / 2 - 12, by + 52); ctx.textAlign = 'left';
   },
 };
+export { pill, rich, mark, tagPill, pop, evs, when, lastIdx, F, SERIF, DISP, MONO };

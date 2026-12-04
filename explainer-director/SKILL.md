@@ -71,3 +71,6 @@ Icons: all 2,487 lucide icons by name (`flame`, `shield-check`...), brand logos 
 
 Watch a finished film: `tools/watch/` (/watch skill, local engine) then `docs/WATCH-REVIEW-pixelfx.md` shows how to turn it into fixes.
 Files: `docs/PLAN-V3.md` (gap analysis + tools adopted), `docs/CRITICS.md`, `engine/` draw code · `tools/` pipeline · `docs/` references · `projects/craft-anything` (host, white) and `projects/craft-board` (board, black), same script (first generation, no critics); `projects/pixelfx` (host, black board, violet palette) is the reference: it passed the critic gates, see its `review/`.
+
+## V5 direction layer
+`"direct": true` in the storyboard turns on `engine/direct.mjs` (transitions, entrances, camera, acting) and the `comp` presets; see `docs/DIRECTOR.md`. The `direction` critic stage (`tools/critic/direction_critic.py`) gates it.

@@ -35,3 +35,6 @@ Thresholds live next to each dimension (`band(value, ok_lo, ok_hi, hard_lo, hard
 - `frames` > **text overlap** (weight 8): OCR boxes that overlap by more than a sliver count as a failure.
 - `motion` > **export colour tags** (weight 4): `final.mp4` must carry bt709 and tv range.
 - `storyboard` contrast uses `ensure()` colours from `engine/theme.mjs` (WCAG: 4.5:1 small text, 3.6:1 large display text).
+
+## V5: the `direction` stage (weight 18, only when `sb.direct`)
+Reads `review/model.json > v5`, which the exporter builds from the rig frames and the director's plan (no pixels). Dimensions: static character (longest stretch with no gesture, expression change, glance or move; nearly still seconds), gesture variety, gesture purpose (lands on a keyword or card event; pointing gestures have an anchor), expression range, composition variety, entrance variety, transitions (kinds, spacing), clutter (blocks at once), type hierarchy (kinetic roles), style consistency.
