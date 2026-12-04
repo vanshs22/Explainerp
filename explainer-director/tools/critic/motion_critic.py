@@ -42,6 +42,9 @@ def run(proj, video=None):
             else: bad.append(f"{b['id']}:{e['op']} lag {lag*1000:+.0f}ms")
     frac = ok_n / max(1, tested); med_lag = float(np.median(lags)) if lags else 0
     dims.append(Dim("event sync", atleast(frac, 0.85, 0.5) * 0.7 + atmost(hidden, 1, 6) * 0.3, 22, f"{ok_n}/{tested} events land within -140..+80 ms of their word (median {med_lag*1000:+.0f} ms), {hidden} produce no visible change", "every event is visible and lands on its word", "check these events: " + ", ".join(bad[:6]) + "."))
+    # export: the stream must say which colour matrix and range it uses, or players guess and the grade shifts
+    import subprocess; info = subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-hide_banner", "-i", video], capture_output=True, text=True).stderr; tagged = "bt709" in info and "tv" in info
+    dims.append(Dim("export colour tags", 100 if tagged else 0, 4, "bt709 / tv range tagged" if tagged else "no BT.709 tags", "H.264 stream tagged BT.709, limited range", "re-render with tools/render.mjs (it writes the tags and the grade)"))
     return stage("motion", dims)
 
 if __name__ == "__main__":

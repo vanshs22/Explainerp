@@ -34,3 +34,6 @@ Check the rig without rendering a film: `node tools/host_preview.mjs kai out.png
 ## Ravi face update (unslop reel)
 Narrower jaw, taller curls, a beard with a hard cheek line-up, softer cheek highlight, hands pulled beside the face instead of the chest. Captions: spoken words in `Body`, keywords in `Display` at 1.1x with an accent colour, a halftone-dot shadow (`dotShadow` in `engine/core.mjs`) and a dotted underline. On the cream theme cards get a halftone shadow (`shadowBox` in `engine/devices.mjs`, cached per card size: uncached it made frames 7x slower).
 `slider` block: before/after wipe on a `reveal` event, `ring` events (x, y, rx, ry as fractions of the image).
+
+## V4 (Ravi smaller, lit)
+Ravi scale is 0.72 (was 0.8). He is painted into a layer with a warm key light, a floor shade and an accent rim light (alpha 0.3 on cream/white, 0.4 on black), and the brows lift on key words. Captions sit in their own zone (`{x:60,y:150,w:960,h:250}`), at most 2 balanced lines, so they cannot touch the stage (`y:430`).

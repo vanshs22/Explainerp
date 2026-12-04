@@ -124,5 +124,71 @@
    "voice": 99.4,
    "motion": 81.8
   }
+ },
+ {
+  "at": "2026-12-04T18:23:44",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 89.3,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 86.1,
+   "frames": 84.8,
+   "voice": 96.0,
+   "motion": 82.0
+  }
+ },
+ {
+  "at": "2026-12-04T18:24:24",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 92.3,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 86.1
+  }
+ },
+ {
+  "at": "2026-12-04T19:11:01",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 89.1,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 86.1,
+   "frames": 85.0,
+   "voice": 96.5,
+   "motion": 80.4
+  }
+ },
+ {
+  "at": "2026-12-04T19:21:07",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 90.2,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 88.1,
+   "frames": 88.2,
+   "voice": 96.5,
+   "motion": 80.4
+  }
  }
 ]

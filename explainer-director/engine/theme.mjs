@@ -11,7 +11,21 @@ export function registerFonts() {
   for (const w of [500, 700]) GlobalFonts.registerFromPath(path.join(dir, `Mono-${w}.woff2`), 'Mono');
   GlobalFonts.registerFromPath(path.join(dir, 'Hand-700.woff2'), 'Hand');
   GlobalFonts.registerFromPath(path.join(dir, 'ArchivoBlack.ttf'), 'Display'); // headlines, numbers, highlighted words
-  GlobalFonts.registerFromPath(path.join(dir, 'Bricolage.ttf'), 'Body'); // the spoken line
+  GlobalFonts.registerFromPath(path.join(dir, 'BricolageText.ttf'), 'Body'); // the spoken line: static instance wght 620, opsz 40 (the variable file only renders its default, ExtraBold)
+  GlobalFonts.registerFromPath(path.join(dir, 'Bricolage.ttf'), 'BodyHeavy');
+}
+
+// WCAG contrast. Text colours are derived from the fill colours so a new accent can never fail 4.5:1 on its board.
+const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+export const lum = (h) => { const [r, g, b] = rgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const toHex = (c) => '#' + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+// move fg toward black (light board) or white (dark board) in small steps until it reaches `min`; hue is kept
+export function ensure(fg, bg, min = 4.5) {
+  const to = lum(bg) > 0.4 ? [10, 10, 10] : [255, 255, 255]; let c = rgb(fg), k = 0;
+  while (contrast(toHex(c), bg) < min && k < 1) { k += 0.02; c = rgb(fg).map((v, i) => v + (to[i] - v) * k); }
+  return toHex(c);
 }
 
 // One accent per film. Two boards. Everything else is derived so a new accent never breaks contrast.
@@ -30,7 +44,9 @@ export function theme(name = 'white', accent = '#E8481C', accent2) {
   };
   // warm paper, like the reference reels: greige base, near-black ink, the accent used sparingly
   const cream = { ...white, bg: '#E8E4D9', dot: '#D9D4C6', muted: '#77726A', card: '#FBFAF5', border: '#D5CFC0', shadow: 'rgba(40,30,15,0.20)' };
-  return name === 'black' ? black : name === 'cream' ? cream : white;
+  const T = name === 'black' ? black : name === 'cream' ? cream : white;
+  T.accentText = ensure(T.accent, T.bg, 4.5); T.accentDisplay = ensure(T.accent, T.bg, 3.6); /* large display type needs 3:1; 3.6 keeps a margin and the colour */ T.accent2Text = ensure(T.accent2, T.bg, 4.5); T.muted = ensure(T.muted, T.bg, 4.5);
+  return T;
 }
 
 // Layout slots (1080x1920). Host style leaves the lower 30% to the host; board style gives the stage the room.
@@ -38,8 +54,8 @@ export function layout(style) {
   const host = style === 'host';
   return {
     W: 1080, H: 1920,
-    stage: host ? { x: 60, y: 410, w: 960, h: 880 } : { x: 60, y: 330, w: 960, h: 1130 },
-    caption: host ? { x: 60, y: 180, w: 960, h: 210, pos: 'top' } : { x: 60, y: 1500, w: 960, h: 260, pos: 'bottom' },
+    stage: host ? { x: 60, y: 430, w: 960, h: 880 } : { x: 60, y: 330, w: 960, h: 1130 },
+    caption: host ? { x: 60, y: 150, w: 960, h: 250, pos: 'top' } : { x: 60, y: 1500, w: 960, h: 260, pos: 'bottom' },
     host: { x: 690, y: 1985, scale: 0.8 },
   };
 }

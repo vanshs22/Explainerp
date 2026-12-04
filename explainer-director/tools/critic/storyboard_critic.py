@@ -57,14 +57,21 @@ def run(proj):
     ev_sc = sum(1 for s in sc if any(b["real"] and b["t0"] <= s["t0"] + 0.01 < b["t1"] for b in B)); frac = ev_sc / len(sc)
     dims.append(Dim("real evidence", atleast(frac, 0.45, 0.15), 10, f"{ev_sc}/{len(sc)} scenes show real pictures, clips or data", "screenshots, clips, avatars, real numbers beat drawings", "add a README screenshot, GIF clip or API chart to the plainest scenes."))
     # 6 layout and contrast
-    col = {"white": ("#FAF7F2", "#141413"), "cream": ("#E8E4D9", "#141413"), "black": ("#0B0B0F", "#F4F2EC")}[M["theme"]]; acc = M["accent"]; acc_eff = mix(acc, 0.28) if M["theme"] == "black" else acc
+    def ensure(fg, bg, mn):  # same rule as engine/theme.mjs: large display text is drawn in the accent, darkened (or lightened on black) until it reaches mn:1
+        tgt = (10, 10, 10) if lum(bg) > 0.4 else (255, 255, 255); c0 = [int(fg[i:i + 2], 16) for i in (1, 3, 5)]; k = 0.0
+        while k < 1:
+            c = [round(v + (t - v) * k) for v, t in zip(c0, tgt)]; h = "#%02x%02x%02x" % tuple(c)
+            if contrast(h, bg) >= mn: return h
+            k += 0.02
+        return fg
+    col = {"white": ("#FAF7F2", "#141413"), "cream": ("#E8E4D9", "#141413"), "black": ("#0B0B0F", "#F4F2EC")}[M["theme"]]; acc = M["accent"]; acc_eff = ensure(mix(acc, 0.28) if M["theme"] == "black" else acc, col[0], 3.6)
     c_ink = contrast(*col); c_acc = contrast(acc_eff, col[0]); ov = []
     for i, a in enumerate(B):
         for b in B[i + 1:]:
             if min(a["t1"], b["t1"]) - max(a["t0"], b["t0"]) < 0.3: continue
             ra, rb = a["rect"], b["rect"]; ix = max(0, min(ra["x"] + ra["w"], rb["x"] + rb["w"]) - max(ra["x"], rb["x"])); iy = max(0, min(ra["y"] + ra["h"], rb["y"] + rb["h"]) - max(ra["y"], rb["y"])); small = min(ra["w"] * ra["h"], rb["w"] * rb["h"])
             if small and ix * iy / small > 0.1: ov.append(f"{a['id']}/{b['id']}")
-    out = [b["id"] for b in B if b["rect"]["x"] < 0 or b["rect"]["x"] + b["rect"]["w"] > 1080 or b["rect"]["y"] + b["rect"]["h"] > (1300 if M["style"] == "host" else 1500)]
+    out = [b["id"] for b in B if b["rect"]["x"] < 0 or b["rect"]["x"] + b["rect"]["w"] > 1080 or b["rect"]["y"] + b["rect"]["h"] > (1315 if M["style"] == "host" else 1500)]
     dims.append(Dim("layout + contrast", atleast(c_acc, 3.0, 1.8) * 0.3 + atleast(c_ink, 7, 4) * 0.1 + atmost(len(ov), 0, 3) * 0.4 + atmost(len(out), 0, 3) * 0.2, 10, f"ink {c_ink:.1f}:1, accent-on-board {c_acc:.1f}:1, overlapping blocks {', '.join(ov) or 'none'}, outside the stage {', '.join(out) or 'none'}", "accent text >= 3:1 on the board, blocks never overlap, nothing under the host", "pick a darker accent (`palette`) or use it only for large text; move overlapping blocks to different slots."))
     # 7 scene length
     ln = [s["t1"] - s["t0"] for s in sc]; longs = [s["id"] for s, x in zip(sc, ln) if x > 6.2]; shorts = [s["id"] for s, x in zip(sc, ln) if x < 1.6]

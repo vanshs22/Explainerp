@@ -8,3 +8,5 @@ projects/*/video_silent.mp4
 projects/*/*.wav
 .cache/
 projects/*/.cache/
+grades/
+assets/music/

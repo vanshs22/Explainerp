@@ -54,7 +54,7 @@ def main(proj):
     for s in sb["scenes"]:
         text = s["say"].replace("-", " "); spoken = text
         for kw, rep in (sb.get("pronounce") or {}).items(): spoken = re.sub(rf"\b{re.escape(kw)}\b", rep, spoken)  # respell for the voice only; captions keep the written form
-        x, sr, tm = k.create_timed(spoken, voice=s.get("voice", name), speed=s.get("speed", speed), lang="en-us", sentence_pause=0.16, clause_pause=0.05)
+        x, sr, tm = k.create_timed(spoken, voice=s.get("voice", name), speed=s.get("speed", speed), lang="en-us", sentence_pause=0.22, clause_pause=0.09)
         x = x.astype(np.float32); lead = max(0.0, tm[0].start - 0.02); end = min(len(x) / sr, tm[-1].end + 0.06)  # first sound at 0.02 s: the hook starts at once
         x = x[int(lead * sr): int(end * sr)]; dur = len(x) / sr; gap = s.get("gap", 0.14 if not s.get("in") else 0.3)
         toks = text.split(); spans = words_from_timings(toks, tm, k)

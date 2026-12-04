@@ -1,0 +1,963 @@
+{
+ "style": "host",
+ "theme": "white",
+ "accent": "#2F6BFF",
+ "palette": "ocean",
+ "duration": 58.959,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.22
+ },
+ "sections": [
+  "hook",
+  "show",
+  "setup",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "An old Android phone becomes a free desk panel, and nearly twelve thousand people starred it.",
+   "t0": 0,
+   "t1": 5.255,
+   "speech_t1": 5.115,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [
+    "old",
+    "free"
+   ],
+   "host": null,
+   "label": "// 00 · the idea"
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "What is it? PhoneBox, MIT licensed, and only twenty seven days old.",
+   "t0": 5.255,
+   "t1": 9.805,
+   "speech_t1": 9.665,
+   "nwords": 12,
+   "in": null,
+   "tone": null,
+   "key": [
+    "PhoneBox",
+    "MIT"
+   ],
+   "host": null,
+   "label": "// 01 · the repo"
+  },
+  {
+   "id": "s3",
+   "sec": "show",
+   "say": "A small desktop agent feeds it live PC stats, music, weather, and a big clock.",
+   "t0": 9.805,
+   "t1": 15.334,
+   "speech_t1": 15.034,
+   "nwords": 15,
+   "in": "dots",
+   "tone": null,
+   "key": [
+    "stats",
+    "music"
+   ],
+   "host": null,
+   "label": "// 02 · live stats"
+  },
+  {
+   "id": "s4",
+   "sec": "show",
+   "say": "It also tracks your Claude and Codex quotas, with reset times and burn rate forecasts.",
+   "t0": 15.334,
+   "t1": 20.609,
+   "speech_t1": 20.469,
+   "nwords": 15,
+   "in": null,
+   "tone": null,
+   "key": [
+    "Claude",
+    "Codex"
+   ],
+   "host": null,
+   "label": "// 03 · AI quotas"
+  },
+  {
+   "id": "s5",
+   "sec": "show",
+   "say": "Touch controls turn it into a deck: app shortcuts, macros, media keys, and OBS.",
+   "t0": 20.609,
+   "t1": 26.249,
+   "speech_t1": 25.949,
+   "nwords": 14,
+   "in": "push",
+   "tone": null,
+   "key": [
+    "deck",
+    "OBS"
+   ],
+   "host": null,
+   "label": "// 04 · touch deck"
+  },
+  {
+   "id": "s6",
+   "sec": "show",
+   "say": "You build each page in a browser editor, with one hundred fifty widgets and thirty one templates.",
+   "t0": 26.249,
+   "t1": 31.737,
+   "speech_t1": 31.437,
+   "nwords": 17,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "hundred",
+    "thirty"
+   ],
+   "host": null,
+   "label": "// 05 · the editor"
+  },
+  {
+   "id": "s7",
+   "sec": "setup",
+   "say": "Setup is one line. Paste it, plug in the phone, and it can install the app for you.",
+   "t0": 31.737,
+   "t1": 36.74,
+   "speech_t1": 36.44,
+   "nwords": 18,
+   "in": "dots",
+   "tone": null,
+   "key": [
+    "line",
+    "install"
+   ],
+   "host": null,
+   "label": "// 06 · setup"
+  },
+  {
+   "id": "s8",
+   "sec": "setup",
+   "say": "It runs on Windows, Linux and macOS, and the phone only needs Android five or newer.",
+   "t0": 36.74,
+   "t1": 42.444,
+   "speech_t1": 42.304,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [
+    "Windows",
+    "Android"
+   ],
+   "host": null,
+   "label": "// 07 · where it runs"
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "say": "The catch: Windows builds are unsigned, so SmartScreen may warn you.",
+   "t0": 42.444,
+   "t1": 46.702,
+   "speech_t1": 46.402,
+   "nwords": 11,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "unsigned",
+    "SmartScreen"
+   ],
+   "host": null,
+   "label": "// 08 · the catch"
+  },
+  {
+   "id": "s9b",
+   "sec": "catch",
+   "say": "And the iOS app is experimental, with no releases yet.",
+   "t0": 46.702,
+   "t1": 50.562,
+   "speech_t1": 50.422,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [
+    "experimental",
+    "releases"
+   ],
+   "host": null,
+   "label": "// 09 · and ios"
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "No root, no account, no cloud. It's MIT, so you can fork it.",
+   "t0": 50.562,
+   "t1": 54.651,
+   "speech_t1": 54.511,
+   "nwords": 13,
+   "in": null,
+   "tone": null,
+   "key": [
+    "root",
+    "fork"
+   ],
+   "host": null,
+   "label": "// 10 · free for real"
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Dig out that old phone, give it a star, and tell me what you would put on it.",
+   "t0": 54.651,
+   "t1": 60.059,
+   "speech_t1": 58.959,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "old",
+    "star"
+   ],
+   "host": null,
+   "label": "// 11 · your turn"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "shot",
+   "t0": 0,
+   "t1": 5.255,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 660
+   },
+   "text": "hero | example layouts with demo data | Old phone, *new* panel",
+   "numbers": [],
+   "assets": [
+    "hero"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 1.935
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s1_1",
+   "type": "chips",
+   "t0": 0,
+   "t1": 5.255,
+   "rect": {
+    "x": 60,
+    "y": 1130,
+    "w": 960,
+    "h": 180
+   },
+   "text": "free | badge-check | 11.9k stars | star",
+   "numbers": [
+    54
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 1.6849999999999998,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 3.26,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 5.255,
+   "t1": 9.805,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 880
+   },
+   "text": "avatar | ersinkoc | phonebox | Turn an old Android phone into a desk panel for your computer. | JavaScript | MIT | 27 days old",
+   "numbers": [
+    11886,
+    1191,
+    440
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 6.64
+    },
+    {
+     "op": "ring",
+     "t": 7.24
+    },
+    {
+     "op": "rate",
+     "t": 8.25
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_0",
+   "type": "shot",
+   "t0": 9.805,
+   "t1": 15.334,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 660
+   },
+   "text": "home | demo data | *Live* stats",
+   "numbers": [],
+   "assets": [
+    "home"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 12.2146
+    },
+    {
+     "op": "zoom",
+     "t": 12.9046
+    },
+    {
+     "op": "zoom",
+     "t": 14.3346
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_1",
+   "type": "chips",
+   "t0": 9.805,
+   "t1": 15.334,
+   "rect": {
+    "x": 60,
+    "y": 1130,
+    "w": 960,
+    "h": 180
+   },
+   "text": "PC stats | cpu | music | music | weather | cloud-sun",
+   "numbers": [
+    48
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 12.2146,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 12.9046,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 13.4796,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_0",
+   "type": "shot",
+   "t0": 15.334,
+   "t1": 20.609,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 660
+   },
+   "text": "ai | Your *AI* quotas | demo data",
+   "numbers": [],
+   "assets": [
+    "ai"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 16.1936
+    },
+    {
+     "op": "zoom",
+     "t": 16.6936
+    },
+    {
+     "op": "zoom",
+     "t": 18.093600000000002
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s4_1",
+   "type": "chips",
+   "t0": 15.334,
+   "t1": 20.609,
+   "rect": {
+    "x": 60,
+    "y": 1130,
+    "w": 960,
+    "h": 180
+   },
+   "text": "reset times | clock | burn rate forecast | flame",
+   "numbers": [
+    52
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 18.093600000000002,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 19.0686,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s5_0",
+   "type": "shot",
+   "t0": 20.609,
+   "t1": 26.249,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 660
+   },
+   "text": "deck | demo data | A *touch* deck",
+   "numbers": [],
+   "assets": [
+    "deck"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 20.8186
+    },
+    {
+     "op": "zoom",
+     "t": 22.7936
+    },
+    {
+     "op": "zoom",
+     "t": 24.0686
+    },
+    {
+     "op": "zoom",
+     "t": 24.7936
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s5_1",
+   "type": "chips",
+   "t0": 20.609,
+   "t1": 26.249,
+   "rect": {
+    "x": 60,
+    "y": 1130,
+    "w": 960,
+    "h": 180
+   },
+   "text": "shortcuts | keyboard | macros | zap | OBS | video",
+   "numbers": [
+    48
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 24.0686,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 24.393600000000003,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 25.3686,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_0",
+   "type": "shot",
+   "t0": 26.249,
+   "t1": 31.737,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 640
+   },
+   "text": "editor | *150* widgets | the layout editor",
+   "numbers": [],
+   "assets": [
+    "editor"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 28.834200000000003
+    },
+    {
+     "op": "zoom",
+     "t": 30.6842
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s6_1",
+   "type": "chips",
+   "t0": 26.249,
+   "t1": 31.737,
+   "rect": {
+    "x": 60,
+    "y": 1130,
+    "w": 960,
+    "h": 180
+   },
+   "text": "browser editor | layout-dashboard | 31 templates | layout-template",
+   "numbers": [
+    50
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 27.3592,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 30.134200000000003,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_0",
+   "type": "hero",
+   "t0": 31.737,
+   "t1": 36.74,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 200
+   },
+   "text": "*One* line",
+   "numbers": [
+    130,
+    1
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 31.737,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_1",
+   "type": "code",
+   "t0": 31.737,
+   "t1": 36.74,
+   "rect": {
+    "x": 60,
+    "y": 680,
+    "w": 960,
+    "h": 420
+   },
+   "text": "terminal | curl -fsSL .../phonebox/main/setup.sh | bash | # or on Windows: | irm .../phonebox/main/setup.ps1 | iex",
+   "numbers": [
+    30
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 31.646800000000002,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 32.3968,
+     "i": 1
+    },
+    {
+     "op": "line",
+     "t": 34.9668,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_0",
+   "type": "hero",
+   "t0": 36.74,
+   "t1": 42.444,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Runs *everywhere*",
+   "numbers": [
+    104
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 36.74,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_1",
+   "type": "tiles",
+   "t0": 36.74,
+   "t1": 42.444,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 650
+   },
+   "text": "Windows | app-window | Linux | linux | macOS | apple | Android 5+ | android",
+   "numbers": [
+    2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 37.9502,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 38.3502,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 38.7252,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 40.800200000000004,
+     "i": 3
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "hero",
+   "t0": 42.444,
+   "t1": 46.702,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 260
+   },
+   "text": "The *catch*",
+   "numbers": [
+    130
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 42.444,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "chips",
+   "t0": 42.444,
+   "t1": 46.702,
+   "rect": {
+    "x": 60,
+    "y": 730,
+    "w": 960,
+    "h": 330
+   },
+   "text": "Windows builds unsigned | shield | SmartScreen may warn | triangle-alert",
+   "numbers": [
+    52
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 44.5795,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 45.6045,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9b_0",
+   "type": "hero",
+   "t0": 46.702,
+   "t1": 50.562,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 260
+   },
+   "text": "And *iOS*",
+   "numbers": [
+    130
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 46.702,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9b_1",
+   "type": "chips",
+   "t0": 46.702,
+   "t1": 50.562,
+   "rect": {
+    "x": 60,
+    "y": 730,
+    "w": 960,
+    "h": 330
+   },
+   "text": "iOS app: experimental | smartphone | no releases yet | clock",
+   "numbers": [
+    58
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 47.1375,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 49.3375,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_0",
+   "type": "hero",
+   "t0": 50.562,
+   "t1": 54.651,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 300
+   },
+   "text": "*No* root | *No* cloud",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 50.7222,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 51.7522,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_1",
+   "type": "chips",
+   "t0": 50.562,
+   "t1": 54.651,
+   "rect": {
+    "x": 60,
+    "y": 810,
+    "w": 960,
+    "h": 330
+   },
+   "text": "no account needed | user | MIT: fork it | git-branch",
+   "numbers": [
+    58
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 51.172200000000004,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 53.6022,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_0",
+   "type": "chips",
+   "t0": 54.651,
+   "t1": 60.059,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Star it | star",
+   "numbers": [
+    70
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 56.3862,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_1",
+   "type": "cta",
+   "t0": 57.3162,
+   "t1": 60.059,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 650
+   },
+   "text": "// your turn | What would you put on your old phone? | my build status",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "type",
+     "t": 57.516200000000005
+    }
+   ],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 63,
+ "unknownBlocks": [],
+ "host": {
+  "plan": [
+   {
+    "t": 1.765,
+    "g": "thumbs",
+    "why": "free"
+   },
+   {
+    "t": 5.295,
+    "g": "think",
+    "why": "question"
+   },
+   {
+    "t": 24.4736,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 43.2345,
+    "g": "stop",
+    "why": "warning"
+   },
+   {
+    "t": 51.0772,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 57.3962,
+    "g": "present",
+    "why": "to the viewer"
+   }
+  ],
+  "gestures_per_min": 6.105938024729048,
+  "min_gap": 3.5300000000000002,
+  "rest_frac": 0.8816079295154186,
+  "zigzag_per10s": 0,
+  "vmax": 0,
+  "lip_corr": 0.4007867756737243,
+  "lip_lag": 1,
+  "mouth_open_in_silence": 0.009009009009009009,
+  "mouth_shapes": 18,
+  "look": "ravi"
+ }
+}

@@ -4,7 +4,17 @@ import { loadImage } from '@napi-rs/canvas';
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
+// cubic-bezier(x1,y1,x2,y2) as an easing function (Newton on x, bisection fallback)
+export const bez = (x1, y1, x2, y2) => (t) => {
+  if (t <= 0) return 0; if (t >= 1) return 1; const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = (u) => ((ax * u + bx) * u + cx) * u, dX = (u) => (3 * ax * u + 2 * bx) * u + cx; let u = t;
+  for (let i = 0; i < 6; i++) { const e = X(u) - t; if (Math.abs(e) < 1e-5) break; const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= e / d; }
+  if (Math.abs(X(u) - t) > 1e-4) { let lo = 0, hi = 1; u = t; for (let i = 0; i < 24; i++) { if (X(u) < t) lo = u; else hi = u; u = (lo + hi) / 2; } }
+  return ((ay * u + by) * u + cy) * u;
+};
 export const ease = {
+  // by role (motioner/motion-craft): expo = arrivals, snap = shared moves, whip = fast pans, soft = slow drifts
+  expo: bez(0.16, 1, 0.3, 1), snap: bez(0.45, 0, 0.15, 1), whip: bez(0.77, 0, 0.175, 1), soft: bez(0.4, 0, 0.2, 1),
   lin: (t) => t,
   out: (t) => 1 - Math.pow(1 - t, 3),
   inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),

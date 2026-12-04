@@ -36,7 +36,11 @@ if (still) { fs.mkdirSync(path.join(proj, 'stills'), { recursive: true }); for (
 
 const out = path.resolve(proj, opt('--out', 'video_silent.mp4')); const ff = FFM;
 const f0 = Math.round(+opt('--from', 0) * FPS), f1 = Math.min(total, Math.round(+opt('--to', total / FPS) * FPS));
-const p = spawn(ff, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', process.env.CRF || '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+// grade: a small per-theme 3D LUT (tools/make_lut.py), then an explicit BT.709 limited-range conversion and tags, so every player shows the same colours
+const lutDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'grades'); const gname = opt('--grade', sb.grade || sb.theme || 'white'); const lut = path.join(lutDir, `${gname}.cube`);
+if (gname !== 'none' && !fs.existsSync(lut)) spawnSync(process.env.PY || 'python3', [path.resolve(path.dirname(new URL(import.meta.url).pathname), 'make_lut.py'), lutDir], { stdio: 'inherit' });
+const vf = [...(gname !== 'none' && fs.existsSync(lut) ? ['format=rgb24', `lut3d=file=${lut}:interp=tetrahedral`] : []), 'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', 'format=yuv420p'].join(',');
+const p = spawn(ff, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', process.env.CRF || '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const t0 = Date.now();
 for (let f = f0; f < f1; f++) { frame(f); if (!p.stdin.write(canvas.data())) await new Promise((r) => p.stdin.once('drain', r)); if (f % 150 === 0) process.stdout.write(`\r${f}/${f1} ${(((Date.now() - t0) / 1000) | 0)}s`); }
 p.stdin.end(); await new Promise((r) => p.on('close', r)); console.log(`\nwrote ${out} (${f1 - f0} frames, ${((Date.now() - t0) / 1000) | 0}s)`);

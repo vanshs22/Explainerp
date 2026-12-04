@@ -46,7 +46,7 @@ scene("s10", "catch", "// 11 · license", "And the license is CC BY, so credit D
 scene("s11", "catch", "// 12 · your turn", "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.", [
   {"type": "chips", "slot": [0, 0, 960, 190], "props": {"size": 70, "items": [{"t": "Star it", "icon": "star"}]}, "ev": [{"at": "Star", "op": "pop", "i": 0}]},
   {"type": "cta", "slot": [0, 230, 960, 650], "at": "tell", "props": {"kicker": "// your turn", "text": "Which slop sign do you hate most?", "type": "purple gradients"}, "ev": [{"at": "me", "op": "type"}]}], gap=1.1)
-sb = {"style": "host", "theme": "cream", "palette": "ember", "hostLook": "ravi", "voice": {"name": "am_michael", "speed": 1.3}, "sections": ["hook", "audit", "fix", "catch"], "pronounce": {"unslop": "un slop", "vibecoded": "vibe coded", "CC": "C C", "Antigravity": "anti gravity", "Sokolovsky": "Sokolovski"},
+sb = {"style": "host", "theme": "cream", "palette": "ember", "hostLook": "ravi", "voice": {"name": "am_michael", "speed": 1.3}, "music": {"mixkit": 732, "start": 0}, "sections": ["hook", "audit", "fix", "catch"], "pronounce": {"unslop": "un slop", "vibecoded": "vibe coded", "CC": "C C", "Antigravity": "anti gravity", "Sokolovsky": "Sokolovski"},
       "assets": {"avatar": "assets/avatar.png", "before": "assets/before.png", "after": "assets/after.png", "frames": "assets/frames.png"},
       "claims": [r["stars"], r["age_days"], 9, 25000], "scenes": S}
 json.dump(sb, open(pathlib.Path(__file__).parent / "storyboard.json", "w"), indent=1)

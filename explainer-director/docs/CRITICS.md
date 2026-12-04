@@ -30,3 +30,8 @@ The TTS model reports its own word and phoneme times (exact, and used for sync a
 
 ## Tuning the critics
 Thresholds live next to each dimension (`band(value, ok_lo, ok_hi, hard_lo, hard_hi)`: 100 inside the ok band, 0 at the hard limit). They came from the 15 reference videos (`REFERENCE-ANALYSIS.md`) and from false alarms found while building (a card swap is not a flash; a screenshot's own text is not ours; whisper jitters 100 ms).
+
+## V4 additions
+- `frames` > **text overlap** (weight 8): OCR boxes that overlap by more than a sliver count as a failure.
+- `motion` > **export colour tags** (weight 4): `final.mp4` must carry bt709 and tv range.
+- `storyboard` contrast uses `ensure()` colours from `engine/theme.mjs` (WCAG: 4.5:1 small text, 3.6:1 large display text).

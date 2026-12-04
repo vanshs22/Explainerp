@@ -43,7 +43,7 @@
     "name": "pacing",
     "score": 100.0,
     "weight": 10,
-    "value": "3.14 words/s, 60 s, scene words 8-20",
+    "value": "3.12 words/s, 60 s, scene words 8-20",
     "note": "3.0-3.5 words/s, 40-62 s, 6-20 words per scene",
     "fix": "trim scenes over 20 words or merge scenes under 5; aim for 45-60 s.",
     "blocker": false
@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-03T15:42:11"
+  "at": "2026-12-04T19:20:28"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -124,7 +124,7 @@
     "name": "overlay budget",
     "score": 100.0,
     "weight": 14,
-    "value": "11.3 weighted appearances/10 s, 0 bursts (none), 0 stamps, 0 camera punches",
+    "value": "11.2 weighted appearances/10 s, 0 bursts (none), 0 stamps, 0 camera punches",
     "note": "calm: 6-12 appearances per 10 s, no bursts, few stamps and thrusts",
     "fix": "remove or delay one overlay inside each burst; turn a stamp into a state change; delete `punch` entries.",
     "blocker": false
@@ -151,14 +151,14 @@
     "name": "layout + contrast",
     "score": 100.0,
     "weight": 10,
-    "value": "ink 14.5:1, accent-on-board 3.1:1, overlapping blocks none, outside the stage none",
+    "value": "ink 14.5:1, accent-on-board 3.6:1, overlapping blocks none, outside the stage none",
     "note": "accent text >= 3:1 on the board, blocks never overlap, nothing under the host",
     "fix": "pick a darker accent (`palette`) or use it only for large text; move overlapping blocks to different slots.",
     "blocker": false
    },
    {
     "name": "scene length",
-    "score": 88.7,
+    "score": 87.9,
     "weight": 8,
     "value": "mean 4.7 s; over 6 s: s3; under 1.6 s: none",
     "note": "2-5 s per scene",
@@ -178,7 +178,7 @@
     "name": "host",
     "score": 100.0,
     "weight": 10,
-    "value": "10.1 gestures/min, rest 76%, zig-zag 0.0/10 s, peak 0 px/s, lip lag 0 frames, 19 mouth shapes",
+    "value": "10.0 gestures/min, rest 76%, zig-zag 0.0/10 s, peak 0 px/s, lip lag 0 frames, 19 mouth shapes",
     "note": "few, purposeful gestures; hands at rest; no zig-zag; lips in sync",
     "fix": "remove gestures without a reason; give the hands longer to rise (PREP in host.mjs) or fewer manual cues.",
     "blocker": false
@@ -210,19 +210,19 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-03T15:42:11"
+  "at": "2026-12-04T19:20:28"
  },
  "frames": {
   "stage": "frames",
-  "score": 85.8,
+  "score": 88.2,
   "dims": [
    {
     "name": "legibility",
-    "score": 91.7,
+    "score": 100.0,
     "weight": 14,
-    "value": "1 text boxes under 30 px, 0 low-contrast boxes, OCR confidence 0.97",
+    "value": "0 text boxes under 30 px, 0 low-contrast boxes, OCR confidence 0.96",
     "note": "every text readable on a phone: >= 30 px, contrast >= 3:1",
-    "fix": "enlarge the small text: s3:the\"repo\"sown\"exampte; fix contrast in: ",
+    "fix": "enlarge the small text: ; fix contrast in: ",
     "blocker": false
    },
    {
@@ -240,14 +240,14 @@
     "weight": 10,
     "value": "largest/median text height 1.37",
     "note": "one clearly dominant element per frame",
-    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s3, s5, s6, s6b, s8",
+    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s3, s4, s5, s6, s6b, s8",
     "blocker": false
    },
    {
     "name": "balance + space",
     "score": 80.0,
     "weight": 10,
-    "value": "coverage 0.72, centre offset 0.02; empty: none; crowded: s1, s2, s3, s4b, s5, s7, s8",
+    "value": "coverage 0.70, centre offset 0.01; empty: none; crowded: s1, s2, s3, s4b, s5, s7, s8",
     "note": "content fills 15-70% of the stage and sits near the centre",
     "fix": "fill or enlarge the content in ; trim s1, s2, s3, s4b, s5, s7, s8.",
     "blocker": false
@@ -259,6 +259,15 @@
     "value": "0 text boxes inside the host zone",
     "note": "nothing but the host in the host zone",
     "fix": "move the block up or shrink it in: ",
+    "blocker": false
+   },
+   {
+    "name": "text overlap",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 pairs of text boxes overlap",
+    "note": "no text over other text",
+    "fix": "separate the colliding text in:  (shorter caption chunk, smaller title, or move the sticker)",
     "blocker": false
    },
    {
@@ -289,7 +298,7 @@
    {
     "dim": "hierarchy",
     "score": 74,
-    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s3, s5, s6, s6b, s8"
+    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s3, s4, s5, s6, s6b, s8"
    },
    {
     "dim": "balance + space",
@@ -298,17 +307,17 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-03T15:42:36"
+  "at": "2026-12-04T19:20:52"
  },
  "voice": {
   "stage": "voice",
-  "score": 99.4,
+  "score": 96.5,
   "dims": [
    {
     "name": "intelligibility (whisper)",
-    "score": 97.7,
+    "score": 100.0,
     "weight": 22,
-    "value": "word error rate 3.2% (4 wrong, 1 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you'",
+    "value": "word error rate 2.7% (4 wrong, 0 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you'",
     "note": "an independent listener should hear exactly the script",
     "fix": "change the voice, the spelling or the sentence for: s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you' (write the word the way it is said, or add a comma for a pause).",
     "blocker": false
@@ -317,16 +326,16 @@
     "name": "word-time agreement",
     "score": 100.0,
     "weight": 10,
-    "value": "whisper vs model: spread p90 178 ms (offset -53 ms, whisper runs early)",
+    "value": "whisper vs model: spread p90 168 ms (offset -53 ms, whisper runs early)",
     "note": "two independent clocks (whisper itself jitters ~100 ms) agree within 220 ms",
     "fix": "re-run tools/voice.py; if only some words disagree, check their spelling in the script.",
     "blocker": false
    },
    {
     "name": "loudness",
-    "score": 100.0,
+    "score": 79.8,
     "weight": 14,
-    "value": "-15.0 LUFS integrated, sample peak -2.0 dBFS",
+    "value": "-17.0 LUFS integrated, sample peak -2.0 dBFS",
     "note": "-16..-13 LUFS, peak below -1 dB",
     "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
     "blocker": false
@@ -335,7 +344,7 @@
     "name": "music under voice",
     "score": 100.0,
     "weight": 8,
-    "value": "gaps are -19.1 dB vs speech",
+    "value": "gaps are -20.9 dB vs speech",
     "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
     "fix": "lower `music()` gain in mix.py or the sfx gain.",
     "blocker": false
@@ -353,7 +362,7 @@
     "name": "pace + pauses",
     "score": 100.0,
     "weight": 10,
-    "value": "rate CV 0.15, too fast none, too slow none, first sound at -0.01 s",
+    "value": "rate CV 0.16, too fast none, too slow none, first sound at -0.01 s",
     "note": "even pace, 0.1-0.4 s between scenes, sound at frame 0",
     "fix": "set `speed` on the fast/slow scenes (scene.speed) or rewrite them: ",
     "blocker": false
@@ -368,21 +377,27 @@
     "blocker": false
    }
   ],
-  "fixes": [],
+  "fixes": [
+   {
+    "dim": "loudness",
+    "score": 80,
+    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."
+   }
+  ],
   "blockers": [],
-  "at": "2026-12-03T15:42:49"
+  "at": "2026-12-04T19:21:04"
  },
  "motion": {
   "stage": "motion",
-  "score": 81.8,
+  "score": 80.4,
   "dims": [
    {
     "name": "rhythm",
-    "score": 47.2,
+    "score": 37.9,
     "weight": 16,
-    "value": "4.4 visible changes/10 s, median gap 2.18 s, max gap 5.7 s, longest still 0.87 s",
+    "value": "4.1 visible changes/10 s, median gap 2.60 s, max gap 5.7 s, longest still 1.10 s",
     "note": "something changes every ~1 s, never a dead second",
-    "fix": "give the quiet stretch a card event, or shorten the sentence: 0-4s, 6-9s, 21-25s, 25-28s, 45-51s",
+    "fix": "give the quiet stretch a card event, or shorten the sentence: 0-4s, 6-9s, 21-25s, 25-28s, 38-41s, 45-51s, 51-55s",
     "blocker": false
    },
    {
@@ -398,20 +413,29 @@
     "name": "event sync",
     "score": 93.6,
     "weight": 22,
-    "value": "9/11 events land within -140..+80 ms of their word (median -56 ms), 0 produce no visible change",
+    "value": "9/11 events land within -140..+80 ms of their word (median -58 ms), 1 produce no visible change",
     "note": "every event is visible and lands on its word",
-    "fix": "check these events: s6_1:line lag -194ms, s6b_1:line lag +239ms.",
+    "fix": "check these events: s6_1:line lag -234ms, s6b_1:line@34.8s.",
+    "blocker": false
+   },
+   {
+    "name": "export colour tags",
+    "score": 100.0,
+    "weight": 4,
+    "value": "bt709 / tv range tagged",
+    "note": "H.264 stream tagged BT.709, limited range",
+    "fix": "re-render with tools/render.mjs (it writes the tags and the grade)",
     "blocker": false
    }
   ],
   "fixes": [
    {
     "dim": "rhythm",
-    "score": 47,
-    "fix": "give the quiet stretch a card event, or shorten the sentence: 0-4s, 6-9s, 21-25s, 25-28s, 45-51s"
+    "score": 38,
+    "fix": "give the quiet stretch a card event, or shorten the sentence: 0-4s, 6-9s, 21-25s, 25-28s, 38-41s, 45-51s, 51-55s"
    }
   ],
   "blockers": [],
-  "at": "2026-12-03T15:42:52"
+  "at": "2026-12-04T19:21:07"
  }
 }

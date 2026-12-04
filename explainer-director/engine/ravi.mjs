@@ -201,7 +201,10 @@ const MAP = {
 };
 const HOLD = { count1: 1.4, count2: 1.4, count3: 1.4, count4: 1.4, count5: 1.4, think: 1.6, point: 1.5, thumbs: 1.2, stop: 1.4, wow: 1.0, explain: 1.3, present: 1.4, shrug: 1.0 };
 
-function drawRavi(ctx, th, F, at) {
+// Ravi is painted into a layer first so the film's light can be added only where he is: a warm key from the upper left, and a thin rim of the accent
+// colour on the side facing the card (the silhouette shifted and subtracted, so it hugs hair, face and hoodie alike).
+const LW = 1100, LH = 1060, LOX = 560, LOY = 640; let LAYER = null, RIM = null;
+function paintRavi(ctx, th, F, at) {
   if (!HAIR_BACK) buildHair();
   ctx.save(); ctx.translate(at.x + F.sway, at.y); ctx.scale(at.scale, at.scale);
   // a soft light behind a dark hoodie on a black board
@@ -211,6 +214,16 @@ function drawRavi(ctx, th, F, at) {
   ctx.save(); ctx.translate(0, F.nod * 14 + F.breathe * 5); ctx.translate(0, 215); ctx.rotate(F.tilt); ctx.translate(0, -215); drawHead(ctx, F); ctx.restore();
   laptop(ctx);
   ctx.restore();
+}
+function drawRavi(ctx, th, F, at) {
+  if (!LAYER) { LAYER = createCanvas(LW, LH); RIM = createCanvas(LW, LH); }
+  const g = LAYER.getContext('2d'), r = RIM.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, LW, LH); g.save(); g.translate(LOX - at.x, LOY - at.y); paintRavi(g, th, F, at); g.restore();
+  // warm key light, upper left, only on his pixels
+  g.save(); g.globalCompositeOperation = 'source-atop'; const kl = g.createLinearGradient(LOX - 300, LOY - 330, LOX + 200, LOY + 200); kl.addColorStop(0, th.name === 'black' ? 'rgba(255,238,214,0.10)' : 'rgba(255,232,196,0.16)'); kl.addColorStop(1, 'rgba(255,232,196,0)'); g.fillStyle = kl; g.fillRect(0, 0, LW, LH);
+  const sh = g.createLinearGradient(0, LOY + 120, 0, LH); sh.addColorStop(0, 'rgba(10,8,6,0)'); sh.addColorStop(1, 'rgba(10,8,6,0.28)'); g.fillStyle = sh; g.fillRect(0, LOY + 120, LW, LH); g.restore();
+  r.setTransform(1, 0, 0, 1, 0, 0); r.globalCompositeOperation = 'source-over'; r.clearRect(0, 0, LW, LH); r.drawImage(LAYER, 0, 0); r.globalCompositeOperation = 'source-in'; r.fillStyle = th.accent2 || th.accent; r.fillRect(0, 0, LW, LH);
+  r.globalCompositeOperation = 'destination-out'; r.drawImage(LAYER, -8 * at.scale / 0.8, -5 * at.scale / 0.8); r.globalCompositeOperation = 'source-over';
+  ctx.drawImage(LAYER, at.x - LOX, at.y - LOY); ctx.save(); ctx.globalAlpha = th.name === 'black' ? 0.4 : 0.3; ctx.drawImage(RIM, at.x - LOX, at.y - LOY); ctx.restore();
 }
 
 export function buildRavi(sb, tl, timing, FPS) {
@@ -229,13 +242,13 @@ export function buildRavi(sb, tl, timing, FPS) {
     if (f >= sacAt) { sx = (R() - 0.5) * 0.3; sy = (R() - 0.5) * 0.2; sacAt = f + 40 + Math.floor(R() * 60); }
     const look = ex.look ? 1 : 0; sp.gx.step(look ? -0.8 : sx, dt); sp.gy.step(look ? -0.6 : sy, dt);
     sp.tilt.step((look ? -0.03 : 0) + (ex.think ? 0.05 : 0) + Math.sin(t * 0.8) * 0.012 + (act ? 0.01 : 0), dt);
-    if (keys.has(f)) { sp.nod.v += 0.8; hk.v += want ? 1.6 : 0; } sp.nod.step(0, dt);
+    if (keys.has(f)) { sp.nod.v += 0.8; sp.brow.v += 2.2; hk.v += want ? 1.6 : 0; } sp.nod.step(0, dt);
     const v = visAt(ph, t + 0.035) || [0, 0.1, 0]; const gain = 0.35 + 0.65 * clamp((env.open[Math.min(f + 1, env.open.length - 1)] ?? 0) * 1.3); const k = 1 - Math.exp(-dt / 0.03);
     m.o += (v[0] * (v[0] > 0.2 ? gain : 1) - m.o) * k; m.w += (v[1] - m.w) * k; m.t += (v[2] - m.t) * k;
     if (f === blinkAt) { blink = 0; blinkAt = f + (R() < 0.15 ? 9 : 75 + Math.floor(R() * 90)); } let bl = 0; if (blink >= 0) { bl = Math.sin((blink / 5) * Math.PI); blink++; if (blink > 5) blink = -1; }
     frames.push({ hand, handK: hk.x, handWob: Math.sin(t * 2.1) * 3 * clamp(hk.x), brow: sp.brow.x, smile: sp.smile.x, worry: sp.worry.x, frown: sp.frown.x, surprise: clamp(sp.surprise.x), squint: clamp(sp.squint.x), think: sp.think.x, gx: sp.gx.x, gy: sp.gy.x, tilt: sp.tilt.x, nod: sp.nod.x, mo: m.o, mw: m.w, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5 + 0.5 - 0.5, sway: Math.sin(t * 0.7) * 3, wmax: want ? 1 : 0 });
   }
-  const at = { x: 835, y: 1566, scale: 0.8, ...(sb.hostAt || {}) };
+  const at = { x: 835, y: 1566, scale: 0.72, ...(sb.hostAt || {}) };
   return { plan, frames, draw: (ctx, f, th) => drawRavi(ctx, th, frames[Math.min(f, frames.length - 1)], at) };
 }
 export { drawRavi };

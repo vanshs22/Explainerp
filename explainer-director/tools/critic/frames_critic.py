@@ -41,8 +41,14 @@ def run(proj, render=True):
             L = luminance(r); lo.append((np.percentile(L, 92) + 0.05) / (np.percentile(L, 8) + 0.05))
         low_c = sum(1 for c in lo if c < 3.0)
         said = set(re.findall(r"[a-z]{4,}", s["say"].lower())); seen = set(re.findall(r"[a-z]{4,}", " ".join(b["t"].lower() for b in boxes))); capok = len(said & seen) >= 1
+        # text boxes that sit on top of each other (a caption growing into a title, a sticker over a word); text inside a screenshot is not ours
+        loose = [b for b in boxes if not inshot(b) and len(b["t"]) >= 2]; ov = []
+        for i_ in range(len(loose)):
+            for j_ in range(i_ + 1, len(loose)):
+                p_, q_ = loose[i_], loose[j_]; ix = min(p_["x1"], q_["x1"]) - max(p_["x0"], q_["x0"]); iy = min(p_["y1"], q_["y1"]) - max(p_["y0"], q_["y0"])
+                if ix > 0 and iy > 0 and ix * iy > 0.25 * min((p_["x1"] - p_["x0"]) * (p_["y1"] - p_["y0"]), (q_["x1"] - q_["x0"]) * (q_["y1"] - q_["y0"])): ov.append(f"{p_['t'][:14]} / {q_['t'][:14]}")
         hz = [b for b in body if host_zone and b["x1"] > host_zone[0] and b["y1"] > host_zone[1]]
-        rows.append({"scene": s["id"], "t": t, "texts": len(boxes), "small": [b["t"][:24] for b in small], "clipped": [b["t"][:24] for b in clip], "hier": round(hier, 2), "cov": round(cov, 2), "off": round(off, 2), "conf": round(float(np.mean([b["c"] for b in boxes])) if boxes else 0, 2), "low_contrast": low_c, "caption_seen": capok, "host_overlap": [b["t"][:24] for b in hz]})
+        rows.append({"scene": s["id"], "t": t, "texts": len(boxes), "small": [b["t"][:24] for b in small], "clipped": [b["t"][:24] for b in clip], "hier": round(hier, 2), "cov": round(cov, 2), "off": round(off, 2), "conf": round(float(np.mean([b["c"] for b in boxes])) if boxes else 0, 2), "low_contrast": low_c, "caption_seen": capok, "host_overlap": [b["t"][:24] for b in hz], "overlap": ov})
         pil = Image.fromarray(im).resize((360, 640)); dr = ImageDraw.Draw(pil)
         for b in boxes: col = (255, 0, 0) if (b in small or b in clip) else (0, 170, 0); dr.rectangle([b["x0"] / 3, b["y0"] / 3, b["x1"] / 3, b["y1"] / 3], outline=col, width=1)
         dr.rectangle([0, 0, 64, 14], fill=(0, 0, 0)); dr.text((3, 2), s["id"], fill=(255, 255, 0)); shots.append(pil)
@@ -58,6 +64,7 @@ def run(proj, render=True):
     cv_ = [r["cov"] for r in rows]; offs = [r["off"] for r in rows]; empt = [r["scene"] for r in rows if r["cov"] < 0.1]; heavy = [r["scene"] for r in rows if r["cov"] > 0.75]
     dims.append(Dim("balance + space", atmost(len(empt), 1, 5) * 0.4 + atmost(len(heavy), 1, 5) * 0.2 + atmost(float(np.mean(offs)), 0.12, 0.3) * 0.4, 10, f"coverage {np.mean(cv_):.2f}, centre offset {np.mean(offs):.2f}; empty: {', '.join(empt) or 'none'}; crowded: {', '.join(heavy) or 'none'}", "content fills 15-70% of the stage and sits near the centre", "fill or enlarge the content in " + ", ".join(empt) + "; trim " + ", ".join(heavy) + "."))
     ho = sum(len(r["host_overlap"]) for r in rows); dims.append(Dim("host vs content", atmost(ho, 0, 3) if style == "host" else 100, 8, f"{ho} text boxes inside the host zone", "nothing but the host in the host zone", "move the block up or shrink it in: " + ", ".join(r["scene"] for r in rows if r["host_overlap"])))
+    ovn = sum(len(r["overlap"]) for r in rows); dims.append(Dim("text overlap", atmost(ovn, 0, 3), 8, f"{ovn} pairs of text boxes overlap" + (": " + "; ".join(f"{r['scene']}: {r['overlap'][0]}" for r in rows if r["overlap"][:1])[:200] if ovn else ""), "no text over other text", "separate the colliding text in: " + ", ".join(r["scene"] for r in rows if r["overlap"]) + " (shorter caption chunk, smaller title, or move the sticker)"))
     capm = sum(1 for r in rows if not r["caption_seen"]); dims.append(Dim("captions visible", atmost(capm, 1, 5), 6, f"{capm} scenes where OCR finds none of the spoken words", "captions on screen in every scene", "check caption position/size in " + ", ".join(r["scene"] for r in rows if not r["caption_seen"])))
     vf = P / "review" / "visual.json"
     if vf.exists():

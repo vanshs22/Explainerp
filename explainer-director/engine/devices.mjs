@@ -45,12 +45,13 @@ function pill(ctx, text, x, y, th, { bg, fg, size = 34, padX = 26, h = 66, font 
 // headline text in Archivo Black; *accent* words in the accent colour with a halftone-dot shadow. Shrinks to fit maxW.
 function rich(ctx, str, cx, y, size, th, a = 1, align = 'center', maxW = 0) {
   const toks = str.split(/(\*[^*]+\*)/).filter(Boolean).map((s) => (s[0] === '*' ? { t: s.slice(1, -1), acc: true } : { t: s }));
-  const wd = (k, sz) => { ctx.font = DISP(sz); return ctx.measureText(k.t).width; };
+  const track = (sz) => `${(-0.015 * sz).toFixed(2)}px`; // tight tracking on display type
+  const wd = (k, sz) => { ctx.font = DISP(sz); ctx.letterSpacing = track(sz); const w = ctx.measureText(k.t).width; ctx.letterSpacing = '0px'; return w; };
   let total = toks.reduce((s, k) => s + wd(k, size), 0); if (maxW && total > maxW) { size *= maxW / total; total = maxW; }
   let x = align === 'center' ? cx - total / 2 : cx;
   ctx.globalAlpha *= a; ctx.textBaseline = 'alphabetic';
-  const acc = [];
-  for (const k of toks) { const w = wd(k, size); ctx.font = DISP(size); if (k.acc) dotShadow(ctx, k.t, DISP(size), x, y, th.name === 'black' ? 'rgba(244,242,236,0.4)' : 'rgba(20,20,19,0.55)', size * 0.05, size * 0.06, Math.max(4, size / 20)); ctx.fillStyle = k.acc ? th.accent : th.ink; ctx.fillText(k.t, x, y); if (k.acc) acc.push([x, w]); x += w; }
+  const acc = []; acc.w = total; acc.size = size;
+  for (const k of toks) { const w = wd(k, size); ctx.font = DISP(size); ctx.letterSpacing = track(size); if (k.acc) dotShadow(ctx, k.t, DISP(size), x, y, th.name === 'black' ? 'rgba(244,242,236,0.4)' : 'rgba(20,20,19,0.55)', size * 0.05, size * 0.06, Math.max(4, size / 20)); ctx.fillStyle = k.acc ? th.accentDisplay : th.ink; ctx.fillText(k.t, x, y); ctx.letterSpacing = '0px'; if (k.acc) acc.push([x, w]); x += w; }
   ctx.globalAlpha /= a || 1;
   return acc;
 }
@@ -58,6 +59,7 @@ export function ring(ctx, cx, cy, rx, ry, p, th, seed = 3) { pen(ctx, ellipsePts
 function star(ctx, cx, cy, r, col) { ctx.fillStyle = col; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rad = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad); } ctx.closePath(); ctx.fill(); }
 // drawn marks (the fonts have no check/cross glyphs): kind 'ok' or 'no', centre x,y, half-size s
 function mark(ctx, x, y, s, kind, col, w = 9) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); if (kind === 'ok') { ctx.moveTo(x - s, y); ctx.lineTo(x - s * 0.3, y + s * 0.7); ctx.lineTo(x + s, y - s * 0.7); } else { ctx.moveTo(x - s * 0.8, y - s * 0.8); ctx.lineTo(x + s * 0.8, y + s * 0.8); ctx.moveTo(x + s * 0.8, y - s * 0.8); ctx.lineTo(x - s * 0.8, y + s * 0.8); } ctx.stroke(); ctx.restore(); }
+const tagPill = (ctx, th, text, x, y, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.font = MONO(30); const w = ctx.measureText(text).width; ctx.fillStyle = th.bg; ctx.fillRect(x - 8, y - 30, w + 16, 42); ctx.fillStyle = th.muted; ctx.textBaseline = 'alphabetic'; ctx.fillText(text, x, y); ctx.restore(); }; // a plain strip under the halftone shadow keeps small text readable
 const pop = (lt, t0, d = 0.28) => ease.back(clamp((lt - t0) / d));
 
 export const blocks = {
@@ -65,11 +67,12 @@ export const blocks = {
   hero(ctx, S) {
     const { R, th, p, lt } = S; const lines = p.lines; const size = p.size || 108; const lh = size * 1.22;
     const y0 = R.y + R.h / 2 - ((lines.length - 1) * lh) / 2 + size * 0.3;
-    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.34, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 22); const acc = rich(ctx, ln, R.x + R.w / 2, y0 + i * lh, size, th, clamp(k * 1.4), 'center', R.w - (p.badge ? 150 : 40)); ctx.restore();
-      const t0 = (le ? le.t : 0.05 + i * 0.16) + 0.45; acc.forEach(([ax, aw], j) => pen(ctx, [[ax, y0 + i * lh + size * 0.2], [ax + aw * 0.5, y0 + i * lh + size * 0.26], [ax + aw, y0 + i * lh + size * 0.18]], P(lt, t0, 0.45, ease.inOut), { w: 9, color: th.accent, seed: 11 + i + j, wob: 2 })); });
-    if (p.badge) { // tilted sticker with the step number, like the reference
-      const bk = pop(lt, 0.45, 0.32), bs = 112, bx = R.x + R.w - bs / 2 - 6, by = y0 - size * 0.62; ctx.save(); ctx.translate(bx, by); ctx.rotate(0.12); ctx.scale(bk, bk); ctx.fillStyle = th.accent; ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 6; rr(ctx, -bs / 2, -bs / 2, bs, bs, 26); ctx.fill(); ctx.shadowColor = 'transparent';
-      ctx.fillStyle = th.onAccent; ctx.font = DISP(70); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.badge), 0, 6); ctx.restore(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+    const BS = 104, GAP = 30, shift = p.badge ? (BS + GAP) / 2 : 0; let first = null; // the step sticker sits after the first line; text and sticker are centred as one group
+    lines.forEach((ln, i) => { const le = evs(S, 'line').find((e) => e.i === i); const k = P(lt, le ? le.t : 0.05 + i * 0.16, 0.5, ease.back); ctx.save(); ctx.translate(0, (1 - k) * 22); const acc = rich(ctx, ln, R.x + R.w / 2 - (i === 0 ? shift : 0), y0 + i * lh, size, th, clamp(k * 1.4), 'center', R.w - 40 - (i === 0 ? shift * 2 : 0)); if (i === 0) first = acc; ctx.restore();
+      const t0 = (le ? le.t : 0.05 + i * 0.16) + 0.45; acc.forEach(([ax, aw], j) => pen(ctx, [[ax, y0 + i * lh + acc.size * 0.2], [ax + aw * 0.5, y0 + i * lh + acc.size * 0.26], [ax + aw, y0 + i * lh + acc.size * 0.18]], P(lt, t0, 0.45, ease.inOut), { w: 9, color: th.accent, seed: 11 + i + j, wob: 2 })); });
+    if (p.badge && first) { // tilted sticker with the step number, like the reference
+      const bk = pop(lt, 0.45, 0.32), bx = R.x + R.w / 2 - shift + first.w / 2 + GAP + BS / 2, by = y0 - first.size * 0.3; ctx.save(); ctx.translate(bx, by); ctx.rotate(0.12); ctx.scale(bk, bk); ctx.fillStyle = th.accent; ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 6; rr(ctx, -BS / 2, -BS / 2, BS, BS, 26); ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.fillStyle = th.onAccent; ctx.font = DISP(68); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.badge), 0, 5); ctx.restore(); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
     if (p.sub) { ctx.font = MONO(34); ctx.fillStyle = th.muted; ctx.textAlign = 'center'; ctx.globalAlpha = P(lt, 0.6, 0.3); ctx.fillText(p.sub, R.x + R.w / 2, y0 + lines.length * lh + 20); ctx.globalAlpha = 1; ctx.textAlign = 'left'; }
   },
 
@@ -87,7 +90,7 @@ export const blocks = {
     const t0 = when(S, 'stars'); const t1 = isFinite(t0) ? t0 : 0.3;
     const sd = (evs(S, 'stars')[0] || {}).dur || 1.1; const stars = p.stars * ease.out(clamp(((S.ltf ?? lt) - t1) / sd));
     ctx.font = F(900, 78); star(ctx, x + 88, sy + 50, 36, th.accent);
-    ctx.fillStyle = th.accent; ctx.fillText(fmt(stars), x + 140, sy + 78);
+    ctx.fillStyle = th.accentDisplay; ctx.fillText(fmt(stars), x + 140, sy + 78);
     ctx.font = F(600, 36); ctx.fillStyle = th.muted; ctx.fillText('stars on GitHub', x + 140, sy + 128);
     if (p.forks) { ctx.font = F(800, 44); ctx.fillStyle = th.ink; ctx.fillText(compact(p.forks * ease.out(clamp(((S.ltf ?? lt) - t1) / sd))), x + 620, sy + 78); ctx.font = F(600, 36); ctx.fillStyle = th.muted; ctx.fillText('forks', x + 620, sy + 128); }
     // chips
@@ -134,8 +137,8 @@ export const blocks = {
   // ---- real screenshot in a window, with zoom + pen circle ---------------------------------
   shot(ctx, S) {
     const { R, th, p, lt, A } = S; const im = A[p.src]; if (!im) return;
-    const top = p.badge ? 120 : 0; const cw = R.w, ch = Math.min(R.h - 60 - top, cw * (im.height / im.width) + 64); const x = R.x, y = R.y + top + (R.h - top - ch) / 2;
-    if (p.badge) rich(ctx, p.badge, R.x + R.w / 2, R.y + 84, 80, th, P(lt, 0.02, 0.2));
+    const top = p.badge ? 120 : 0; const cw = R.w, ch = Math.min(R.h - (p.tag ? 100 : 60) - top, cw * (im.height / im.width) + 64); const x = R.x, y = R.y + top + (R.h - top - ch) / 2;
+    if (p.badge) rich(ctx, p.badge, R.x + R.w / 2, R.y + 84, 80, th, P(lt, 0.02, 0.2), 'center', R.w - 30);
     card(ctx, x, y, cw, ch, th, 34, th.card);
     ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 38 + i * 36, y + 32, 11, 0, 7); ctx.fill(); });
     const ix = x + 14, iy = y + 64, iw = cw - 28, ih = ch - 78;
@@ -153,7 +156,7 @@ export const blocks = {
       if (rp > 0 && rp < 1) { ctx.strokeStyle = th.accent; ctx.lineWidth = 6 * (1 - rp); ctx.beginPath(); ctx.arc(X, Y, 14 + 60 * rp, 0, 7); ctx.stroke(); }
       ctx.save(); ctx.translate(X, Y); ctx.scale(1.5, 1.5); ctx.fillStyle = '#111'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.lineTo(7, 18); ctx.lineTo(12, 29); ctx.lineTo(17, 27); ctx.lineTo(12, 16); ctx.lineTo(21, 16); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
     ctx.restore();
-    if (p.tag) { const k = P(lt, 0.3, 0.3); ctx.globalAlpha = k; ctx.font = MONO(30); ctx.fillStyle = th.muted; ctx.fillText(p.tag, x + 6, y + ch + 46); ctx.globalAlpha = 1; }
+    if (p.tag) tagPill(ctx, th, p.tag, x + 6, y + ch + 50, P(lt, 0.3, 0.3));
   },
 
   // ---- before / after: a wipe line sweeps across on the 'reveal' word and the second picture takes over ----------
@@ -169,7 +172,7 @@ export const blocks = {
     if (k > 0 && k < 1) { ctx.fillStyle = '#fff'; ctx.fillRect(wx - 3, iy, 6, ih); ctx.beginPath(); ctx.arc(wx, iy + ih / 2, 26, 0, 7); ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(wx - 9, iy + ih / 2 - 8); ctx.lineTo(wx - 15, iy + ih / 2); ctx.lineTo(wx - 9, iy + ih / 2 + 8); ctx.moveTo(wx + 9, iy + ih / 2 - 8); ctx.lineTo(wx + 15, iy + ih / 2); ctx.lineTo(wx + 9, iy + ih / 2 + 8); ctx.stroke(); }
     ctx.restore();
     ctx.textBaseline = 'middle'; if (k < 0.98) pill(ctx, p.labelA || 'before', ix + iw - 190, iy + 22, th, { bg: th.bad, fg: '#fff', size: 30, h: 54, padX: 22 }); if (k > 0.12) pill(ctx, p.labelB || 'after', ix + 22, iy + 22, th, { bg: th.good, fg: '#fff', size: 30, h: 54, padX: 22 });
-    if (p.tag) { ctx.globalAlpha = P(lt, 0.3, 0.3); ctx.font = MONO(30); ctx.fillStyle = th.muted; ctx.textBaseline = 'alphabetic'; ctx.fillText(p.tag, x + 6, y + ch + 46); ctx.globalAlpha = 1; }
+    if (p.tag) tagPill(ctx, th, p.tag, x + 6, y + ch + 50, P(lt, 0.3, 0.3));
   },
 
   // ---- terminal ---------------------------------------------------------------------------

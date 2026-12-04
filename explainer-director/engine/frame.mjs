@@ -22,26 +22,36 @@ function finish(ctx, th, W, H) {
   const dark = th.name === 'black'; const g = ctx.createRadialGradient(W / 2, H * 0.48, H * 0.3, W / 2, H * 0.5, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,0.5)' : 'rgba(60,40,20,0.14)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); grain(ctx, W, H, dark ? 0.07 : th.name === 'cream' ? 0.075 : 0.05);
 }
 
+// Caption fit: at most two lines, balanced, inside the caption zone. Size stays at 74 unless a long word forces it down (never below 54).
+const CAPFIT = new WeakMap();
+function fitCaption(ctx, ch, L) {
+  if (CAPFIT.has(ch)) return CAPFIT.get(ch); const maxW = L.caption.w - 24; let out = null;
+  for (const size of [74, 70, 66, 62, 58, 54]) {
+    const fontOf = (w) => (w.key ? `400 ${Math.round(size * 1.08)}px Display` : `600 ${size}px Body`); const sp = size * 0.27;
+    const ms = ch.words.map((w) => { ctx.font = fontOf(w); ctx.letterSpacing = `${(-0.012 * size).toFixed(2)}px`; return { w, m: ctx.measureText(w.w).width + (w.key ? 16 : 0) }; }); ctx.letterSpacing = '0px';
+    const sum = (a, b) => ms.slice(a, b).reduce((t, o) => t + o.m + sp, -sp);
+    if (sum(0, ms.length) <= maxW) { out = { size, fontOf, sp, lines: [ms] }; break; }
+    let bi = -1, bw = 1e9; for (let i = 1; i < ms.length; i++) { const x = sum(0, i), y = sum(i, ms.length); if (x <= maxW && y <= maxW && Math.max(x, y) < bw) { bw = Math.max(x, y); bi = i; } }
+    if (bi > 0) { out = { size, fontOf, sp, lines: [ms.slice(0, bi), ms.slice(bi)] }; break; }
+  }
+  if (!out) { const size = 54, fontOf = (w) => (w.key ? `400 58px Display` : `600 ${size}px Body`); out = { size, fontOf, sp: 15, lines: [ch.words.map((w) => ({ w, m: 200 }))] }; }
+  CAPFIT.set(ch, out); return out;
+}
 function captions(ctx, s, t, th, L, style) {
-  const ch = s.chunks.find((c) => t >= c.t0 && t < c.t1) || (t >= s.t0 ? null : null); if (!ch) return;
-  const host = style === 'host'; const size = host ? 76 : 84; const maxW = L.caption.w;
+  const ch = s.chunks.find((c) => t >= c.t0 && t < c.t1); if (!ch) return;
+  const { size, fontOf, sp, lines } = fitCaption(ctx, ch, L); const lh = size * 1.2; const yb = L.caption.y + L.caption.h - 62; // the last line always sits on the same baseline
   ctx.textBaseline = 'alphabetic';
-  // spoken words: Bricolage bold. keywords: Archivo Black, a little larger, accent colour, halftone-dot shadow and a dotted underline
-  const fontOf = (w) => (w.key ? `400 ${Math.round(size * 1.1)}px Display` : `700 ${size}px Body`);
-  const meas = (w) => { ctx.font = fontOf(w); return ctx.measureText(w.w).width + (w.key ? 14 : 0); };
-  const sp = size * 0.3; const lines = [[]]; let lw = 0;
-  ch.words.forEach((w) => { const m = meas(w); if (lw + m > maxW && lines[lines.length - 1].length) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ w, m }); lw += m + sp; });
-  const lh = size * 1.32; const y0 = L.caption.y + (host ? 80 : 120) + (lines.length > 1 ? 14 : 0);
   lines.forEach((ln, li) => {
-    const tw = ln.reduce((a, o) => a + o.m + sp, -sp); let x = L.caption.x + (L.caption.w - tw) / 2; const y = y0 + li * lh;
+    const tw = ln.reduce((a, o) => a + o.m + sp, -sp); let x = L.caption.x + (L.caption.w - tw) / 2; const y = yb - (lines.length - 1 - li) * lh;
     ln.forEach(({ w, m }) => {
-      const k = clamp((t - (w.t0 - 0.07)) / 0.08); if (k > 0) {
-        ctx.save(); ctx.translate(x + m / 2, y - size * 0.3 + (1 - k) * 10); ctx.globalAlpha = k; ctx.font = fontOf(w);
+      const t0 = w.t0 - 0.07, k = clamp((t - t0) / 0.1), r = ease.expo(clamp((t - t0) / 0.26)); // a quick fade, a longer rise
+      if (k > 0) {
+        ctx.save(); ctx.translate(x + m / 2, y + (1 - r) * 16); ctx.globalAlpha = k; ctx.font = fontOf(w); ctx.letterSpacing = `${(-0.012 * size).toFixed(2)}px`; const fs = w.key ? Math.round(size * 1.08) : size;
         if (w.key) {
-          dotShadow(ctx, w.w, fontOf(w), -m / 2 + 7, size * 0.3, th.name === 'black' ? 'rgba(244,242,236,0.45)' : 'rgba(20,20,19,0.62)', 5, 6);
-          ctx.fillStyle = th.accent; ctx.fillText(w.w, -m / 2 + 7, size * 0.3);
-          ctx.fillStyle = th.accent; for (let dx = -m / 2 + 8; dx < m / 2 - 6; dx += 9) { ctx.beginPath(); ctx.arc(dx, size * 0.3 + 15, 2.8, 0, 7); ctx.fill(); }
-        } else { ctx.fillStyle = th.ink; ctx.fillText(w.w, -m / 2, size * 0.3); }
+          dotShadow(ctx, w.w, fontOf(w), -m / 2 + 8, 0, th.name === 'black' ? 'rgba(244,242,236,0.42)' : 'rgba(20,20,19,0.6)', 5, 6);
+          ctx.fillStyle = th.accentDisplay; ctx.fillText(w.w, -m / 2 + 8, 0);
+          for (let dx = -m / 2 + 10; dx < m / 2 - 6; dx += 9) { ctx.beginPath(); ctx.arc(dx, fs * 0.2, 2.8, 0, 7); ctx.fill(); }
+        } else { ctx.fillStyle = th.ink; ctx.fillText(w.w, -m / 2, 0); }
         ctx.restore();
       }
       x += m + sp;
@@ -52,7 +62,7 @@ function captions(ctx, s, t, th, L, style) {
 function furniture(ctx, s, t, th, sb, W) {
   ctx.textBaseline = 'alphabetic'; ctx.font = `700 34px Mono`; ctx.fillStyle = th.muted; ctx.fillText(s.label || '', 60, 104);
   const secs = sb.sections || []; if (!secs.length) return; const cur = secs.indexOf(s.sec); const n = secs.length;
-  if (th.name === 'cream') { ctx.textAlign = 'right'; ctx.font = '700 34px Mono'; ctx.fillStyle = th.muted; const lab = 'STEP '; const num = `${cur + 1}/${n}`; const nw = ctx.measureText(num).width; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.accent; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.muted; ctx.fillText(lab, W - 60 - nw, 104); ctx.textAlign = 'left'; return; }
+  if (th.name === 'cream') { ctx.textAlign = 'right'; ctx.font = '700 34px Mono'; ctx.fillStyle = th.muted; const lab = 'STEP '; const num = `${cur + 1}/${n}`; const nw = ctx.measureText(num).width; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.accentText; ctx.fillText(num, W - 60, 104); ctx.fillStyle = th.muted; ctx.fillText(lab, W - 60 - nw, 104); ctx.textAlign = 'left'; return; }
   const gap = 10; const w = Math.min(70, (360 - gap * (n - 1)) / n);
   secs.forEach((_, i) => { ctx.fillStyle = i < cur ? th.ink : i === cur ? th.accent : th.border; rr(ctx, W - 60 - (n - i) * (w + gap) + gap, 90, w, 10, 5); ctx.fill(); });
 }
@@ -77,7 +87,7 @@ export function makeFrame(tl, sb, A, hostDraw) {
     for (const p of tl.punches) if (t >= p && t < p + 0.4) cam += 0.02 * (1 - ease.out((t - p) / 0.5));
     ctx.save(); ctx.translate(W / 2, L.stage.y + L.stage.h / 2); ctx.scale(cam, cam); ctx.translate(-W / 2, -(L.stage.y + L.stage.h / 2));
     for (const b of blocks.filter((b) => t >= b.t0 - 0.001 && t < b.t1 + 0.02).sort((a, b) => a.z - b.z)) {
-      const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0; const inK = ease.out(clamp((lt + e0) / 0.24)); const outK = t > b.t1 - 0.08 ? clamp((t - (b.t1 - 0.08)) / 0.1) : 0; // gone by the boundary: two scenes never overlap // e0: the first scene is already on screen at frame 0
+      const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0; const inK = ease.expo(clamp((lt + e0) / 0.42)); const outK = t > b.t1 - 0.08 ? clamp((t - (b.t1 - 0.08)) / 0.1) : 0; // gone by the boundary: two scenes never overlap // e0: the first scene is already on screen at frame 0
       const a = clamp((lt + e0) / 0.1) * (1 - outK); if (a <= 0) continue;
       ctx.save(); const cx = b.rect.x + b.rect.w / 2, cy = b.rect.y + b.rect.h / 2; const px = pushT.some((p) => Math.abs(p - b.t0) < 0.01) ? (1 - inK) * 140 : pushT.some((p) => Math.abs(p - b.t1) < 0.01) ? -outK * 140 : 0; ctx.translate(cx + px, cy + (1 - inK) * 16); const sc = 0.97 + 0.03 * inK; ctx.scale(sc, sc); ctx.translate(-cx, -cy); ctx.globalAlpha = a;
       DEV[b.type](ctx, { lt, ltf: (fi ?? t * 30) / 30 - b.t0, R: b.rect, th, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A });
@@ -87,7 +97,7 @@ export function makeFrame(tl, sb, A, hostDraw) {
     finish(ctx, th, W, H);
     captions(ctx, s, t, th, L, sb.style);
     furniture(ctx, s, t, th, sb, W);
-    for (const sc of scenes) if (sc.in === 'wipe' && Math.abs(t - sc.t0) < 0.2) { const p = (t - (sc.t0 - 0.2)) / 0.4, x0 = -W * 1.2 + p * W * 2.4; ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x0 + 140, 0); ctx.lineTo(x0 + W * 1.2 + 140, 0); ctx.lineTo(x0 + W * 1.2, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fill(); }
+    for (const sc of scenes) if (sc.in === 'wipe' && Math.abs(t - sc.t0) < 0.25) { const p = ease.whip(clamp((t - (sc.t0 - 0.25)) / 0.5)), x0 = -W * 1.2 + p * W * 2.4; ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x0 + 140, 0); ctx.lineTo(x0 + W * 1.2 + 140, 0); ctx.lineTo(x0 + W * 1.2, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fill(); }
     // transitions: dots wipe is centred on the scene boundary; flash is a white blink
     for (const sc of scenes) { if (sc.in === 'dots') halftone(ctx, sc.t0, t, W, H); if (sc.in === 'flash' && t >= sc.t0 && t < sc.t0 + 0.14) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - (t - sc.t0) / 0.14)})`; ctx.fillRect(0, 0, W, H); } }
     if (hostDraw) hostDraw(ctx, fi, th); // the host stays on top of every transition
