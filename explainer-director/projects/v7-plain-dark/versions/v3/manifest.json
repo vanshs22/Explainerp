@@ -1,0 +1,40 @@
+{
+ "n": 3,
+ "label": "v3",
+ "note": "Use original composed music",
+ "at": "2026-12-05T16:08:07.264Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 89.6,
+  "stages": {
+   "script": 100,
+   "storyboard": 96.1,
+   "frames": 78.1,
+   "voice": 96.4,
+   "motion": 76.3,
+   "direction": 100,
+   "render": 75,
+   "audio": 89.8,
+   "engagement": 94.1
+  }
+ },
+ "autofix": [
+  "audio.sfx_local@2.35 s1: narration is masked by music or effects at 2.35s",
+  "audio.sfx_local@5.68 s1: narration is masked by music or effects at 5.68s",
+  "audio.sfx_local@7.08 s2: narration is masked by music or effects at 7.08s",
+  "audio.sfx_local@9.2 s2: narration is masked by music or effects at 9.2s",
+  "audio.sfx_local@5.8 s1: an effect is nearly as loud as the voice at 5.8s",
+  "audio.sfx_local@16.53 s3: an effect is nearly as loud as the voice at 16.53s",
+  "audio.sfx_local@18.87 s4: an effect is nearly as loud as the voice at 18.87s"
+ ],
+ "rendered": {
+  "total": 13,
+  "rendered": [],
+  "reused": 13,
+  "seconds": 0.2
+ },
+ "storyboard_sha1": "fa8ac28c83e4449efbf1e5c58c999967aa72c07a",
+ "overrides_sha1": "5419cddc9fc508d89c2b618f3a2564067ac7a2a5",
+ "final_sha1": "4ad9695f97c8aa9221b23f677148309f53e66131"
+}

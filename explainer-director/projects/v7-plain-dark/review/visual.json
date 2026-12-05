@@ -1,6 +1,6 @@
 {
- "reviewer": "agent, looking at review/frames_sheet_*.jpg (final layouts and fonts); not a human approval",
- "storyboard_sha1": "13e2211635f68e5b1cd175122116520f7ad42d4b",
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.7 render; not a human approval",
+ "storyboard_sha1": "fa8ac28c83e4449efbf1e5c58c999967aa72c07a",
  "mute_test": {
   "followable": true
  },
@@ -24,10 +24,10 @@
    "notes": "lens and title"
   },
   "s4": {
-   "composition": 7,
+   "composition": 8,
    "hierarchy": 8,
-   "polish": 7,
-   "notes": "purple statement: large type, bare stage"
+   "polish": 8,
+   "notes": "violet colour block holds a large arrow; no bare area"
   },
   "s4b": {
    "composition": 8,
@@ -39,7 +39,7 @@
    "composition": 7,
    "hierarchy": 7,
    "polish": 7,
-   "notes": "full-bleed after image"
+   "notes": "full-bleed after image; change rings not visible in the sampled frame"
   },
   "s6": {
    "composition": 8,
@@ -55,15 +55,15 @@
   },
   "s7": {
    "composition": 7,
-   "hierarchy": 7,
+   "hierarchy": 8,
    "polish": 7,
-   "notes": "three monogram tiles; thin"
+   "notes": "hub with three linked nodes; airy but not thin"
   },
   "s8": {
    "composition": 8,
    "hierarchy": 8,
-   "polish": 7,
-   "notes": "phone with notifications"
+   "polish": 8,
+   "notes": "phone is a lit 3D slab with two notifications"
   },
   "s9": {
    "composition": 8,

@@ -1,6 +1,6 @@
 {
- "reviewer": "agent, looking at review/frames_sheet_*.jpg (final layouts and fonts); not a human approval",
- "storyboard_sha1": "a1eccd444ea2b53b70d1ef09a577e5f35e60301c",
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.7 render; not a human approval",
+ "storyboard_sha1": "dc8e927730e6a710aa0d10bbbc0937746d3d10ca",
  "mute_test": {
   "followable": true
  },
@@ -24,10 +24,10 @@
    "notes": "lens over the screenshot names the sign"
   },
   "s4": {
-   "composition": 7,
+   "composition": 8,
    "hierarchy": 8,
    "polish": 7,
-   "notes": "colour-block statement, large bare area, host tiny"
+   "notes": "colour block now holds a large arrow that morphs in; host still small, but the area is no longer bare"
   },
   "s4b": {
    "composition": 8,
@@ -39,7 +39,7 @@
    "composition": 7,
    "hierarchy": 7,
    "polish": 7,
-   "notes": "full-bleed after image, host only peeks"
+   "notes": "full-bleed after image; the sampled frame does not show the change rings, so this is not confirmed here"
   },
   "s6": {
    "composition": 8,
@@ -55,15 +55,15 @@
   },
   "s7": {
    "composition": 7,
-   "hierarchy": 7,
+   "hierarchy": 8,
    "polish": 7,
-   "notes": "three tiles with monograms in one short row; thin"
+   "notes": "hub: unslop in the centre with three linked nodes; better than three tiles, still airy below the hub"
   },
   "s8": {
    "composition": 8,
    "hierarchy": 8,
-   "polish": 7,
-   "notes": "tilted phone with two notifications"
+   "polish": 8,
+   "notes": "phone is a lit 3D slab; Ravi picks it up late in the scene; his hand is hidden behind it"
   },
   "s9": {
    "composition": 8,

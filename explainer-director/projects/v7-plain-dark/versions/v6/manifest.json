@@ -1,0 +1,46 @@
+{
+ "n": 6,
+ "label": "v6",
+ "note": "re-render",
+ "at": "2026-12-05T16:39:02.567Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 92.5,
+  "stages": {
+   "script": 100,
+   "storyboard": 96.1,
+   "frames": 78.5,
+   "voice": 96.4,
+   "motion": 76.3,
+   "direction": 100,
+   "render": 100,
+   "audio": 94.5,
+   "engagement": 94.1
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s4b",
+   "s5",
+   "s6",
+   "s6b",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "reused": 0,
+  "seconds": 165.8
+ },
+ "storyboard_sha1": "fa8ac28c83e4449efbf1e5c58c999967aa72c07a",
+ "overrides_sha1": "5419cddc9fc508d89c2b618f3a2564067ac7a2a5",
+ "final_sha1": "534a4a595dcef66f0faf9dd042584d4829604bec"
+}

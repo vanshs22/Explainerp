@@ -199,7 +199,7 @@
    "t1": 41.058,
    "speech_t1": 40.918,
    "nwords": 20,
-   "in": "whip",
+   "in": null,
    "tone": null,
    "key": [
     "works",
@@ -241,7 +241,7 @@
    "t1": 51.156,
    "speech_t1": 50.856,
    "nwords": 19,
-   "in": "iris",
+   "in": "dots",
    "tone": null,
    "key": [
     "catch",
@@ -262,7 +262,7 @@
    "t1": 55.009,
    "speech_t1": 54.709,
    "nwords": 13,
-   "in": "zoom",
+   "in": "whip",
    "tone": null,
    "key": [
     "license",
@@ -514,7 +514,7 @@
    "t1": 19.045,
    "rect": {
     "x": 60,
-    "y": 615,
+    "y": 330,
     "w": 960,
     "h": 560
    },
@@ -534,6 +534,28 @@
      "op": "part",
      "t": 17.2423,
      "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_1",
+   "type": "morph",
+   "t0": 16.707,
+   "t1": 19.045,
+   "rect": {
+    "x": 60,
+    "y": 910,
+    "w": 960,
+    "h": 550
+   },
+   "text": "blob | arrow",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "morph",
+     "t": 17.2423
     }
    ],
    "real": false
@@ -712,6 +734,18 @@
    "assets": [],
    "ev": [
     {
+     "op": "ring",
+     "t": 24.9493
+    },
+    {
+     "op": "ring",
+     "t": 25.2493
+    },
+    {
+     "op": "ring",
+     "t": 25.8243
+    },
+    {
      "op": "reveal",
      "t": 26.799300000000002
     }
@@ -805,59 +839,31 @@
   },
   {
    "id": "s7_0",
-   "type": "kinetic",
+   "type": "hub",
    "t0": 35.683,
    "t1": 41.058,
    "rect": {
     "x": 60,
-    "y": 300,
+    "y": 420,
     "w": 960,
-    "h": 260
+    "h": 940
    },
-   "text": "Works | support | with | keyword",
-   "numbers": [
-    70,
-    112
-   ],
+   "text": "unslop | Codex | Antigravity | Site link",
+   "numbers": [],
    "assets": [],
    "ev": [
     {
-     "op": "part",
-     "t": 36.068000000000005,
-     "i": 0
-    }
-   ],
-   "real": false
-  },
-  {
-   "id": "s7_1",
-   "type": "tiles",
-   "t0": 35.683,
-   "t1": 41.058,
-   "rect": {
-    "x": 60,
-    "y": 590,
-    "w": 960,
-    "h": 890
-   },
-   "text": "Codex | C | Antigravity | A | Site link | globe",
-   "numbers": [
-    3
-   ],
-   "assets": [],
-   "ev": [
-    {
-     "op": "pop",
+     "op": "node",
      "t": 36.493,
      "i": 0
     },
     {
-     "op": "pop",
+     "op": "node",
      "t": 37.068000000000005,
      "i": 1
     },
     {
-     "op": "pop",
+     "op": "node",
      "t": 39.233000000000004,
      "i": 2
     }
@@ -1069,6 +1075,6 @@
   }
  ],
  "punches": [],
- "sfx": 41,
+ "sfx": 43,
  "unknownBlocks": []
 }

@@ -8,6 +8,8 @@
    "energy": 0.8,
    "brightness": "bright"
   },
+  "source": "library",
+  "seed": 1,
   "track": "mixkit-50.mp3",
   "why": "closest to energetic / energy 0.80 / bright: score 0.539",
   "alternatives": [
@@ -246,20 +248,6 @@
    "why": "keyword box"
   },
   {
-   "t": 23.355,
-   "kind": "pop",
-   "gain": 0.312,
-   "imp": 1,
-   "why": "tiles item 6"
-  },
-  {
-   "t": 23.855,
-   "kind": "pop",
-   "gain": 0.312,
-   "imp": 1,
-   "why": "tiles item 7"
-  },
-  {
    "t": 24.255,
    "kind": "pop",
    "gain": 0.312,
@@ -272,6 +260,20 @@
    "gain": 0.719,
    "imp": 4,
    "why": "transition dots"
+  },
+  {
+   "t": 25.249,
+   "kind": "pen",
+   "gain": 0.454,
+   "imp": 2,
+   "why": "slider.ring"
+  },
+  {
+   "t": 25.824,
+   "kind": "pen",
+   "gain": 0.454,
+   "imp": 2,
+   "why": "slider.ring"
   },
   {
    "t": 26.799,
@@ -309,25 +311,18 @@
    "why": "reply"
   },
   {
-   "t": 35.383,
-   "kind": "whoosh:1",
-   "gain": 0.719,
-   "imp": 4,
-   "why": "transition whip"
-  },
-  {
-   "t": 35.823,
+   "t": 35.683,
    "kind": "pop",
    "gain": 0.437,
    "imp": 2,
-   "why": "tiles enters (pop)"
+   "why": "hub enters (pop)"
   },
   {
    "t": 37.068,
    "kind": "pop",
    "gain": 0.312,
    "imp": 1,
-   "why": "tiles item 1"
+   "why": "hub.node"
   },
   {
    "t": 41.058,
@@ -380,10 +375,10 @@
   },
   {
    "t": 50.856,
-   "kind": "whoosh:0",
+   "kind": "whoosh:1",
    "gain": 0.719,
    "imp": 4,
-   "why": "transition zoom"
+   "why": "transition whip"
   },
   {
    "t": 51.691,
@@ -422,19 +417,19 @@
   }
  ],
  "stats": {
-  "sfxPer10s": 6,
+  "sfxPer10s": 5.8,
   "kinds": {
    "tick": 3,
    "thud": 7,
-   "pen": 1,
-   "pop": 12,
+   "pen": 3,
+   "pop": 10,
    "whoosh:2": 3,
    "whoosh:3": 1,
    "whoosh": 1,
-   "whoosh:0": 2,
+   "whoosh:0": 1,
    "key": 2,
-   "whoosh:1": 1,
-   "ding": 3
+   "ding": 3,
+   "whoosh:1": 1
   }
  }
 }

@@ -1,0 +1,1104 @@
+{
+ "schema": "scene-direction/1",
+ "identity": {
+  "domain": "tech",
+  "tone": "energetic",
+  "background": "light",
+  "palette": "ember",
+  "fonts": "editorial",
+  "music": {
+   "mood": "energetic",
+   "energy": 0.8,
+   "brightness": "bright"
+  },
+  "why": {
+   "domain": [
+    [
+     "tech",
+     22
+    ],
+    [
+     "creative",
+     9
+    ]
+   ],
+   "tone": [
+    [
+     "energetic",
+     3
+    ],
+    [
+     "playful",
+     2
+    ]
+   ],
+   "background": "light -> light"
+  },
+  "audit": {
+   "ok": true,
+   "failing": []
+  }
+ },
+ "audit": {
+  "theme": "cream",
+  "palette": "ember",
+  "accent": "#E8481C",
+  "rows": [
+   {
+    "pair": "ink on paper",
+    "ratio": 14.51,
+    "min": 7,
+    "ok": true
+   },
+   {
+    "pair": "ink on card",
+    "ratio": 17.64,
+    "min": 7,
+    "ok": true
+   },
+   {
+    "pair": "muted on paper",
+    "ratio": 4.68,
+    "min": 4.5,
+    "ok": true
+   },
+   {
+    "pair": "muted on card",
+    "ratio": 5.69,
+    "min": 4.5,
+    "ok": true
+   },
+   {
+    "pair": "accent text on paper",
+    "ratio": 4.55,
+    "min": 4.5,
+    "ok": true
+   },
+   {
+    "pair": "accent display on paper",
+    "ratio": 3.65,
+    "min": 3.6,
+    "ok": true
+   },
+   {
+    "pair": "text on accent fill",
+    "ratio": 3.91,
+    "min": 3,
+    "ok": true
+   },
+   {
+    "pair": "good on card",
+    "ratio": 3.26,
+    "min": 3,
+    "ok": true
+   },
+   {
+    "pair": "bad on card",
+    "ratio": 4.22,
+    "min": 3,
+    "ok": true
+   }
+  ],
+  "ok": true,
+  "failing": []
+ },
+ "scenes": [
+  {
+   "schema": "scene-direction/1",
+   "id": "s1",
+   "narrative": {
+    "beat": "hook",
+    "claim": "free skill twenty five thousand stars",
+    "tone": "excited",
+    "purpose": "earn the next five seconds",
+    "audience_reaction": "curiosity",
+    "numbers": [
+     25000
+    ],
+    "entities": [],
+    "emphasis": [
+     "twenty",
+     "free",
+     "skill"
+    ]
+   },
+   "concept": {
+    "pattern": "hook_collage",
+    "why": "the promise is a visible change: put the two states in one tilted pile",
+    "alternatives": [
+     {
+      "id": "hook_collage",
+      "score": 9.15,
+      "why": "the promise is a visible change: put the two states in one tilted pile"
+     },
+     {
+      "id": "repo_proof",
+      "score": 9.05,
+      "why": "the claim is about a real repository, so show its real card and age"
+     },
+     {
+      "id": "stat_focus",
+      "score": 7.3,
+      "why": "one number carries the sentence, so it gets most of the stage"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "stack",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "collage",
+    "kinetic"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "number",
+     "text": "25000"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.07
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "stack",
+   "key": [
+    "twenty",
+    "free",
+    "skill"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s2",
+   "narrative": {
+    "beat": "introduction",
+    "claim": "called unslop got thirty five days",
+    "tone": "neutral",
+    "purpose": "name the thing",
+    "audience_reaction": "understanding",
+    "numbers": [
+     35
+    ],
+    "entities": [],
+    "emphasis": [
+     "thirty",
+     "called",
+     "unslop"
+    ]
+   },
+   "concept": {
+    "pattern": "repo_proof",
+    "why": "the claim is about a real repository, so show its real card and age",
+    "alternatives": [
+     {
+      "id": "repo_proof",
+      "score": 9.05,
+      "why": "the claim is about a real repository, so show its real card and age"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "hero",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "repo"
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "text_hierarchy": [],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.06
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "hero",
+   "key": [
+    "thirty",
+    "called",
+    "unslop"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s3",
+   "narrative": {
+    "beat": "discovery",
+    "claim": "First audits listing signs slop purple",
+    "tone": "neutral",
+    "purpose": "reveal the mechanism",
+    "audience_reaction": "oh, that is how",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "purple",
+     "glows",
+     "emoji",
+     "shouty",
+     "uneven"
+    ]
+   },
+   "concept": {
+    "pattern": "lens_audit",
+    "why": "inspecting a list of faults: a lens travels over the real screenshot and names each one",
+    "alternatives": [
+     {
+      "id": "lens_audit",
+      "score": 8.8,
+      "why": "inspecting a list of faults: a lens travels over the real screenshot and names each one"
+     },
+     {
+      "id": "list_tiles",
+      "score": 7.65,
+      "why": "a list is a set of things: tiles light up one by one with the word"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "stack",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "magnify",
+    "kinetic"
+   ],
+   "assets": [
+    "before"
+   ],
+   "text_hierarchy": [
+    {
+     "role": "keyword",
+     "text": "The audit"
+    }
+   ],
+   "camera": {
+    "move": "track",
+    "z": [
+     1,
+     1.05
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "stack",
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "uneven"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s4",
+   "narrative": {
+    "beat": "discovery",
+    "claim": "picks direction product",
+    "tone": "neutral",
+    "purpose": "reveal the mechanism",
+    "audience_reaction": "oh, that is how",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "picks",
+     "direction"
+    ]
+   },
+   "concept": {
+    "pattern": "statement_idea",
+    "why": "a short idea with nothing to show is a full-screen statement",
+    "alternatives": [
+     {
+      "id": "statement_idea",
+      "score": 7.1,
+      "why": "a short idea with nothing to show is a full-screen statement"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "statement",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "morph"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "headline",
+     "text": "A direction"
+    },
+    {
+     "role": "support",
+     "text": "Then it picks from your product"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.05
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "statement",
+   "key": [
+    "picks",
+    "direction"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s4b",
+   "narrative": {
+    "beat": "explanation",
+    "claim": "Next come nine passes spacing color",
+    "tone": "neutral",
+    "purpose": "carry the idea",
+    "audience_reaction": "understanding",
+    "numbers": [
+     9
+    ],
+    "entities": [],
+    "emphasis": [
+     "nine",
+     "spacing",
+     "color",
+     "icons",
+     "copy"
+    ]
+   },
+   "concept": {
+    "pattern": "list_tiles",
+    "why": "a list is a set of things: tiles light up one by one with the word",
+    "alternatives": [
+     {
+      "id": "list_tiles",
+      "score": 8.45,
+      "why": "a list is a set of things: tiles light up one by one with the word"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "hero",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "tiles",
+    "progress"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "keyword",
+     "text": "Nine Passes"
+    }
+   ],
+   "camera": {
+    "move": "track",
+    "z": [
+     1,
+     1.04
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "hero",
+   "key": [
+    "nine",
+    "spacing",
+    "color",
+    "icons",
+    "copy"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s5",
+   "narrative": {
+    "beat": "transformation",
+    "claim": "Same dashboard same data Watch purple",
+    "tone": "neutral",
+    "purpose": "show the change",
+    "audience_reaction": "satisfaction",
+    "numbers": [],
+    "entities": [
+     "Watch"
+    ],
+    "emphasis": [
+     "same",
+     "dashboard"
+    ]
+   },
+   "concept": {
+    "pattern": "before_after",
+    "why": "a change is best shown as the same picture before and after",
+    "alternatives": [
+     {
+      "id": "before_after",
+      "score": 8.55,
+      "why": "a change is best shown as the same picture before and after"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "full",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "slider"
+   ],
+   "assets": [
+    "before",
+    "after"
+   ],
+   "text_hierarchy": [],
+   "camera": {
+    "move": "pull",
+    "z": [
+     1.07,
+     1
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "full",
+   "key": [
+    "same",
+    "dashboard"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s6",
+   "narrative": {
+    "beat": "demonstration",
+    "claim": "Install one line Claude Code",
+    "tone": "neutral",
+    "purpose": "show how",
+    "audience_reaction": "I could do that",
+    "numbers": [
+     1
+    ],
+    "entities": [
+     "Claude",
+     "Code"
+    ],
+    "emphasis": [
+     "one",
+     "install"
+    ]
+   },
+   "concept": {
+    "pattern": "terminal",
+    "why": "a command is read off a terminal",
+    "alternatives": [
+     {
+      "id": "terminal",
+      "score": 8.15,
+      "why": "a command is read off a terminal"
+     },
+     {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
+     {
+      "id": "entity_tiles",
+      "score": 7.55,
+      "why": "named things are a set: one tile each, then the open-ended case"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "stack",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "code"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "keyword",
+     "text": "ONE LINE"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.05
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "stack",
+   "key": [
+    "one",
+    "install"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s6b",
+   "narrative": {
+    "beat": "demonstration",
+    "claim": "type slash unslop point screen",
+    "tone": "neutral",
+    "purpose": "show how",
+    "audience_reaction": "I could do that",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "type",
+     "slash"
+    ]
+   },
+   "concept": {
+    "pattern": "chat_prompt",
+    "why": "typing a command to an assistant is a chat window",
+    "alternatives": [
+     {
+      "id": "chat_prompt",
+      "score": 8.15,
+      "why": "typing a command to an assistant is a chat window"
+     },
+     {
+      "id": "phone_demo",
+      "score": 8,
+      "why": "something that ends up on a phone is shown on a phone"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "left",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "chat"
+   ],
+   "assets": [],
+   "text_hierarchy": [],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.05
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "left",
+   "key": [
+    "type",
+    "slash"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s7",
+   "narrative": {
+    "beat": "resolution",
+    "claim": "works Codex Antigravity live site link",
+    "tone": "confident",
+    "purpose": "remove doubt",
+    "audience_reaction": "relief",
+    "numbers": [],
+    "entities": [
+     "Codex",
+     "Antigravity"
+    ],
+    "emphasis": [
+     "works",
+     "codex"
+    ]
+   },
+   "concept": {
+    "pattern": "entity_tiles",
+    "why": "forced by the script",
+    "alternatives": [
+     {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
+     {
+      "id": "entity_tiles",
+      "score": 7.55,
+      "why": "named things are a set: one tile each, then the open-ended case"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "hero",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "tiles"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "support",
+     "text": "Works"
+    },
+    {
+     "role": "keyword",
+     "text": "with"
+    }
+   ],
+   "camera": {
+    "move": "track",
+    "z": [
+     1,
+     1.04
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "hero",
+   "key": [
+    "works",
+    "codex"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s8",
+   "narrative": {
+    "beat": "resolution",
+    "claim": "make short story video screen cleaning",
+    "tone": "confident",
+    "purpose": "remove doubt",
+    "audience_reaction": "relief",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "make",
+     "short"
+    ]
+   },
+   "concept": {
+    "pattern": "phone_demo",
+    "why": "something that ends up on a phone is shown on a phone",
+    "alternatives": [
+     {
+      "id": "phone_demo",
+      "score": 8,
+      "why": "something that ends up on a phone is shown on a phone"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "stack",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "phone",
+    "notify"
+   ],
+   "assets": [
+    "frames"
+   ],
+   "text_hierarchy": [],
+   "camera": {
+    "move": "dolly",
+    "z": [
+     1.02,
+     1.08
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "stack",
+   "key": [
+    "make",
+    "short"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s9",
+   "narrative": {
+    "beat": "conflict",
+    "claim": "catch fixes product looks asks before",
+    "tone": "serious",
+    "purpose": "be honest about limits",
+    "audience_reaction": "caution",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "catch",
+     "fixes"
+    ]
+   },
+   "concept": {
+    "pattern": "compare_table",
+    "why": "a limit is clearer as a short table of what changes and what does not",
+    "alternatives": [
+     {
+      "id": "compare_table",
+      "score": 8.95,
+      "why": "a limit is clearer as a short table of what changes and what does not"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     },
+     {
+      "id": "kinetic_plain",
+      "score": 3.3,
+      "why": "fallback: the sentence's own key words, typeset"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "hero",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "table"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "headline",
+     "text": "The Catch"
+    }
+   ],
+   "camera": {
+    "move": "tension push",
+    "z": [
+     1,
+     1.065
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "hero",
+   "key": [
+    "catch",
+    "fixes"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s10",
+   "narrative": {
+    "beat": "resolution",
+    "claim": "license credit Damir remix",
+    "tone": "confident",
+    "purpose": "remove doubt",
+    "audience_reaction": "relief",
+    "numbers": [],
+    "entities": [
+     "CC",
+     "BY",
+     "Damir"
+    ],
+    "emphasis": [
+     "license",
+     "credit"
+    ]
+   },
+   "concept": {
+    "pattern": "license_profile",
+    "why": "a licence is a name and a rule: show the licence big and the person to credit",
+    "alternatives": [
+     {
+      "id": "license_profile",
+      "score": 8.55,
+      "why": "a licence is a name and a rule: show the licence big and the person to credit"
+     },
+     {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
+     {
+      "id": "entity_tiles",
+      "score": 7.25,
+      "why": "named things are a set: one tile each, then the open-ended case"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "stack",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic",
+    "profile"
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "text_hierarchy": [
+    {
+     "role": "headline",
+     "text": "CC BY 4.0"
+    },
+    {
+     "role": "note",
+     "text": "free to remix, with credit"
+    }
+   ],
+   "camera": {
+    "move": "drift",
+    "z": [
+     1,
+     1.03
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "stack",
+   "key": [
+    "license",
+    "credit"
+   ]
+  },
+  {
+   "schema": "scene-direction/1",
+   "id": "s11",
+   "narrative": {
+    "beat": "cta",
+    "claim": "Star run ugliest purple dashboard tell",
+    "tone": "warm",
+    "purpose": "ask for one action",
+    "audience_reaction": "action",
+    "numbers": [],
+    "entities": [],
+    "emphasis": [
+     "star",
+     "run"
+    ]
+   },
+   "concept": {
+    "pattern": "cta_close",
+    "why": "the last scene asks for one action, so the host or the words fill the frame",
+    "alternatives": [
+     {
+      "id": "cta_close",
+      "score": 9.3,
+      "why": "the last scene asks for one action, so the host or the words fill the frame"
+     },
+     {
+      "id": "terminal",
+      "score": 7.85,
+      "why": "a command is read off a terminal"
+     },
+     {
+      "id": "evidence_shot",
+      "score": 5.55,
+      "why": "show the real thing"
+     }
+    ]
+   },
+   "environment": {
+    "style": "host",
+    "comp": "close",
+    "theme": "cream",
+    "palette": "ember"
+   },
+   "objects": [
+    "kinetic"
+   ],
+   "assets": [],
+   "text_hierarchy": [
+    {
+     "role": "keyword",
+     "text": "Star it."
+    },
+    {
+     "role": "headline",
+     "text": "Run it."
+    },
+    {
+     "role": "keyword",
+     "text": "Tell me."
+    },
+    {
+     "role": "note",
+     "text": "which slop sign you hate most"
+    }
+   ],
+   "camera": {
+    "move": "push",
+    "z": [
+     1,
+     1.05
+    ]
+   },
+   "character": {
+    "acting": "planned by direct.mjs from the beats"
+   },
+   "transition": "planned by direct.mjs planScenes (budgeted)",
+   "sound": "pop on each block, tick on counters, whoosh on transitions (mix.py)",
+   "timing": "word-anchored events (ev.at)",
+   "comp": "close",
+   "key": [
+    "star",
+    "run"
+   ]
+  }
+ ]
+}

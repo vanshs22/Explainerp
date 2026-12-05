@@ -62,5 +62,53 @@
   "overall": 96.8,
   "pass": true,
   "final_sha1": "bf8850df9c15b0bac2c614de230441a4a22490b8"
+ },
+ {
+  "n": 9,
+  "note": "re-render",
+  "at": "2026-12-05T16:25:50.904Z",
+  "overall": 94.2,
+  "pass": true,
+  "final_sha1": "48bbf9f767c3e2e9db14c6c6ed5c02ef2db19ebb"
+ },
+ {
+  "n": 10,
+  "note": "re-render",
+  "at": "2026-12-05T16:28:16.247Z",
+  "overall": 95.6,
+  "pass": true,
+  "final_sha1": "48bbf9f767c3e2e9db14c6c6ed5c02ef2db19ebb"
+ },
+ {
+  "n": 11,
+  "note": "re-render",
+  "at": "2026-12-05T16:44:52.953Z",
+  "overall": 96.5,
+  "pass": true,
+  "final_sha1": "89c3e06bce8bcd98ad1d207abd2352e89cf9a8cd"
+ },
+ {
+  "n": 12,
+  "note": "/projects/sandbox/work/cmp/multi_ops.json",
+  "at": "2026-12-05T17:06:50.039Z",
+  "overall": 93.5,
+  "pass": true,
+  "final_sha1": "27bf1bcb969d1cc1419e7d5b479774cd3edc192c"
+ },
+ {
+  "n": 13,
+  "note": "revert to v11",
+  "at": "2026-12-05T17:41:12.474Z",
+  "overall": 96.5,
+  "pass": true,
+  "final_sha1": "89c3e06bce8bcd98ad1d207abd2352e89cf9a8cd"
+ },
+ {
+  "n": 14,
+  "note": "re-render",
+  "at": "2026-12-05T17:46:21.458Z",
+  "overall": 96.5,
+  "pass": true,
+  "final_sha1": "7dd872a628f24877fd2851cf70f107d23583d374"
  }
 ]

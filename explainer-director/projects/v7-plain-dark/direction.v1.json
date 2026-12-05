@@ -5,7 +5,7 @@
   "tone": "energetic",
   "background": "dark",
   "palette": "violet",
-  "fonts": "grotesque",
+  "fonts": "editorial",
   "music": {
    "mood": "energetic",
    "energy": 0.8,
@@ -373,7 +373,8 @@
     "palette": "violet"
    },
    "objects": [
-    "kinetic"
+    "kinetic",
+    "morph"
    ],
    "assets": [],
    "text_hierarchy": [
@@ -584,14 +585,14 @@
       "why": "a command is read off a terminal"
      },
      {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
+     {
       "id": "entity_tiles",
       "score": 7.55,
       "why": "named things are a set: one tile each, then the open-ended case"
-     },
-     {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
      }
     ]
    },
@@ -714,9 +715,14 @@
     ]
    },
    "concept": {
-    "pattern": "entity_tiles",
-    "why": "named things are a set: one tile each, then the open-ended case",
+    "pattern": "entity_hub",
+    "why": "one thing that connects to several: a hub with the named things around it",
     "alternatives": [
+     {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
      {
       "id": "entity_tiles",
       "score": 7.55,
@@ -726,11 +732,6 @@
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
@@ -741,25 +742,15 @@
     "palette": "violet"
    },
    "objects": [
-    "kinetic",
-    "tiles"
+    "hub"
    ],
    "assets": [],
-   "text_hierarchy": [
-    {
-     "role": "support",
-     "text": "Works"
-    },
-    {
-     "role": "keyword",
-     "text": "with"
-    }
-   ],
+   "text_hierarchy": [],
    "camera": {
-    "move": "track",
+    "move": "drift",
     "z": [
      1,
-     1.04
+     1.03
     ]
    },
    "character": null,
@@ -942,13 +933,13 @@
      },
      {
       "id": "entity_tiles",
-      "score": 7.25,
+      "score": 7.55,
       "why": "named things are a set: one tile each, then the open-ended case"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "entity_hub",
+      "score": 7.45,
+      "why": "one thing that connects to several: a hub with the named things around it"
      }
     ]
    },

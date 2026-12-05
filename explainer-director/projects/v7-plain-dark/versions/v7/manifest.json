@@ -1,0 +1,46 @@
+{
+ "n": 7,
+ "label": "v7",
+ "note": "Change the font throughout the video.",
+ "at": "2026-12-05T16:49:49.796Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 89.9,
+  "stages": {
+   "script": 100,
+   "storyboard": 96.1,
+   "frames": 78.5,
+   "voice": 96.4,
+   "motion": 75.4,
+   "direction": 100,
+   "render": 75,
+   "audio": 94.5,
+   "engagement": 93.9
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s4b",
+   "s5",
+   "s6",
+   "s6b",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "reused": 0,
+  "seconds": 155.1
+ },
+ "storyboard_sha1": "5053f05d6576f35268a28a5cf9d3af9bc7c0564a",
+ "overrides_sha1": "e60877b15ffc855ecb74ce5590e7facc8cab091f",
+ "final_sha1": "c52bf4949eebc24c76f599c6faaca8f0bc17978e"
+}

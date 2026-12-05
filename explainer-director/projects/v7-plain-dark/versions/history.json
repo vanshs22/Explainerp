@@ -14,5 +14,77 @@
   "overall": 95.1,
   "pass": true,
   "final_sha1": "20f0aacb438dc88d7095d0e8ee612f52f7104c1c"
+ },
+ {
+  "n": 3,
+  "note": "Use original composed music",
+  "at": "2026-12-05T16:08:07.264Z",
+  "overall": 89.6,
+  "pass": true,
+  "final_sha1": "4ad9695f97c8aa9221b23f677148309f53e66131"
+ },
+ {
+  "n": 4,
+  "note": "re-render",
+  "at": "2026-12-05T16:30:39.647Z",
+  "overall": 90,
+  "pass": true,
+  "final_sha1": "2435a9db1915f021d50a4f77baa3fbe92852fc96"
+ },
+ {
+  "n": 5,
+  "note": "re-render",
+  "at": "2026-12-05T16:33:10.761Z",
+  "overall": 92.5,
+  "pass": true,
+  "final_sha1": "2435a9db1915f021d50a4f77baa3fbe92852fc96"
+ },
+ {
+  "n": 6,
+  "note": "re-render",
+  "at": "2026-12-05T16:39:02.567Z",
+  "overall": 92.5,
+  "pass": true,
+  "final_sha1": "534a4a595dcef66f0faf9dd042584d4829604bec"
+ },
+ {
+  "n": 7,
+  "note": "Change the font throughout the video.",
+  "at": "2026-12-05T16:49:49.796Z",
+  "overall": 89.9,
+  "pass": true,
+  "final_sha1": "c52bf4949eebc24c76f599c6faaca8f0bc17978e"
+ },
+ {
+  "n": 8,
+  "note": "revert to v6",
+  "at": "2026-12-05T16:53:08.830Z",
+  "overall": 92.5,
+  "pass": true,
+  "final_sha1": "534a4a595dcef66f0faf9dd042584d4829604bec"
+ },
+ {
+  "n": 9,
+  "note": "Change the colour treatment throughout the video.",
+  "at": "2026-12-05T16:58:17.130Z",
+  "overall": 89.8,
+  "pass": true,
+  "final_sha1": "cbfa8a3cb19aec68024bfe796d8acbd598f77e7a"
+ },
+ {
+  "n": 10,
+  "note": "revert to v6",
+  "at": "2026-12-05T17:00:45.142Z",
+  "overall": 92.5,
+  "pass": true,
+  "final_sha1": "534a4a595dcef66f0faf9dd042584d4829604bec"
+ },
+ {
+  "n": 11,
+  "note": "re-render",
+  "at": "2026-12-05T17:48:40.291Z",
+  "overall": 92.5,
+  "pass": true,
+  "final_sha1": "5455af4e5d01ddc22a2f5ab0a717993c87f7f7d7"
  }
 ]

@@ -4,8 +4,8 @@
   "domain": "tech",
   "tone": "energetic",
   "background": "light",
-  "palette": "violet",
-  "fonts": "grotesque",
+  "palette": "ember",
+  "fonts": "editorial",
   "music": {
    "mood": "energetic",
    "energy": 0.8,
@@ -40,61 +40,61 @@
   }
  },
  "audit": {
-  "theme": "white",
-  "palette": "violet",
-  "accent": "#6B4EFF",
+  "theme": "cream",
+  "palette": "ember",
+  "accent": "#E8481C",
   "rows": [
    {
     "pair": "ink on paper",
-    "ratio": 17.25,
+    "ratio": 14.51,
     "min": 7,
     "ok": true
    },
    {
     "pair": "ink on card",
-    "ratio": 18.43,
+    "ratio": 17.64,
     "min": 7,
     "ok": true
    },
    {
     "pair": "muted on paper",
-    "ratio": 4.54,
+    "ratio": 4.68,
     "min": 4.5,
     "ok": true
    },
    {
     "pair": "muted on card",
-    "ratio": 4.85,
+    "ratio": 5.69,
     "min": 4.5,
     "ok": true
    },
    {
     "pair": "accent text on paper",
-    "ratio": 4.73,
+    "ratio": 4.55,
     "min": 4.5,
     "ok": true
    },
    {
     "pair": "accent display on paper",
-    "ratio": 4.73,
+    "ratio": 3.65,
     "min": 3.6,
     "ok": true
    },
    {
     "pair": "text on accent fill",
-    "ratio": 5.05,
+    "ratio": 3.91,
     "min": 3,
     "ok": true
    },
    {
     "pair": "good on card",
-    "ratio": 3.41,
+    "ratio": 3.26,
     "min": 3,
     "ok": true
    },
    {
     "pair": "bad on card",
-    "ratio": 4.41,
+    "ratio": 4.22,
     "min": 3,
     "ok": true
    }
@@ -146,8 +146,8 @@
    "environment": {
     "style": "host",
     "comp": "stack",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "collage",
@@ -223,8 +223,8 @@
    "environment": {
     "style": "host",
     "comp": "hero",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "repo"
@@ -296,8 +296,8 @@
    "environment": {
     "style": "host",
     "comp": "stack",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "magnify",
@@ -374,11 +374,12 @@
    "environment": {
     "style": "host",
     "comp": "statement",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
-    "kinetic"
+    "kinetic",
+    "morph"
    ],
    "assets": [],
    "text_hierarchy": [
@@ -455,8 +456,8 @@
    "environment": {
     "style": "host",
     "comp": "hero",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "kinetic",
@@ -534,8 +535,8 @@
    "environment": {
     "style": "host",
     "comp": "full",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "slider"
@@ -595,22 +596,22 @@
       "why": "a command is read off a terminal"
      },
      {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
+     {
       "id": "entity_tiles",
       "score": 7.55,
       "why": "named things are a set: one tile each, then the open-ended case"
-     },
-     {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
      }
     ]
    },
    "environment": {
     "style": "host",
     "comp": "stack",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "kinetic",
@@ -682,8 +683,8 @@
    "environment": {
     "style": "host",
     "comp": "left",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "chat"
@@ -729,9 +730,14 @@
     ]
    },
    "concept": {
-    "pattern": "entity_tiles",
-    "why": "named things are a set: one tile each, then the open-ended case",
+    "pattern": "entity_hub",
+    "why": "one thing that connects to several: a hub with the named things around it",
     "alternatives": [
+     {
+      "id": "entity_hub",
+      "score": 7.75,
+      "why": "one thing that connects to several: a hub with the named things around it"
+     },
      {
       "id": "entity_tiles",
       "score": 7.55,
@@ -741,40 +747,25 @@
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
    "environment": {
     "style": "host",
     "comp": "hero",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
-    "kinetic",
-    "tiles"
+    "hub"
    ],
    "assets": [],
-   "text_hierarchy": [
-    {
-     "role": "support",
-     "text": "Works"
-    },
-    {
-     "role": "keyword",
-     "text": "with"
-    }
-   ],
+   "text_hierarchy": [],
    "camera": {
-    "move": "track",
+    "move": "drift",
     "z": [
      1,
-     1.04
+     1.03
     ]
    },
    "character": {
@@ -829,8 +820,8 @@
    "environment": {
     "style": "host",
     "comp": "stack",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "phone",
@@ -899,8 +890,8 @@
    "environment": {
     "style": "host",
     "comp": "hero",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "kinetic",
@@ -963,21 +954,21 @@
      },
      {
       "id": "entity_tiles",
-      "score": 7.25,
+      "score": 7.55,
       "why": "named things are a set: one tile each, then the open-ended case"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "entity_hub",
+      "score": 7.45,
+      "why": "one thing that connects to several: a hub with the named things around it"
      }
     ]
    },
    "environment": {
     "style": "host",
     "comp": "stack",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "kinetic",
@@ -1055,8 +1046,8 @@
    "environment": {
     "style": "host",
     "comp": "close",
-    "theme": "white",
-    "palette": "violet"
+    "theme": "cream",
+    "palette": "ember"
    },
    "objects": [
     "kinetic"

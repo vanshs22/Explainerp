@@ -96,9 +96,11 @@
    "why": "positive"
   },
   {
-   "t": 44.4982,
-   "g": "thumbs",
-   "why": "positive"
+   "t": 42.604,
+   "g": "hold",
+   "hold": 3.2,
+   "holds": "s8_0",
+   "why": "holds the phone up"
   },
   {
    "t": 47.9292,
@@ -124,51 +126,99 @@
  "expr": [
   {
    "t": 0,
-   "e": "surprised"
+   "e": "surprised",
+   "mix": {
+    "name": "excited",
+    "w": 0.45
+   }
   },
   {
    "t": 5.9052999999999995,
-   "e": "neutral"
+   "e": "neutral",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 9.5013,
-   "e": "curious"
+   "e": "curious",
+   "mix": {
+    "name": "thinking",
+    "w": 0.35
+   }
   },
   {
    "t": 11.8513,
-   "e": "neutral"
+   "e": "neutral",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 13.2713,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 14.3963,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 16.577299999999997,
-   "e": "neutral"
+   "e": "neutral",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 18.9153,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 21.010299999999997,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 22.045299999999997,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.25
+   }
   },
   {
    "t": 23.8153,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 24.909299999999998,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 26.7593,
@@ -176,19 +226,35 @@
   },
   {
    "t": 28.109299999999998,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 30.2476,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.25
+   }
   },
   {
    "t": 32.7563,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.25
+   }
   },
   {
    "t": 33.731300000000005,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.25
+   }
   },
   {
    "t": 35.553000000000004,
@@ -196,7 +262,11 @@
   },
   {
    "t": 36.903000000000006,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 40.9283,
@@ -204,11 +274,19 @@
   },
   {
    "t": 44.3782,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "excited",
+    "w": 0.25
+   }
   },
   {
    "t": 45.4743,
-   "e": "serious"
+   "e": "serious",
+   "mix": {
+    "name": "skeptical",
+    "w": 0.5
+   }
   },
   {
    "t": 47.809200000000004,
@@ -216,23 +294,43 @@
   },
   {
    "t": 48.809200000000004,
-   "e": "neutral"
+   "e": "neutral",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 51.0259,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "curious",
+    "w": 0.2
+   }
   },
   {
    "t": 52.7759,
-   "e": "smiling"
+   "e": "smiling",
+   "mix": {
+    "name": "excited",
+    "w": 0.2
+   }
   },
   {
    "t": 54.8785,
-   "e": "happy"
+   "e": "happy",
+   "mix": {
+    "name": "excited",
+    "w": 0.2
+   }
   },
   {
    "t": 57.7085,
-   "e": "frustrated"
+   "e": "frustrated",
+   "mix": {
+    "name": "serious",
+    "w": 0.35
+   }
   }
  ],
  "gaze": [
@@ -423,7 +521,7 @@
    ],
    "focus": {
     "x": 540,
-    "y": 895
+    "y": 1166
    },
    "path": null
   },
@@ -613,9 +711,9 @@
    "comp": "hero",
    "cam": [
     1,
-    1.04
+    1.03
    ],
-   "in": "whip",
+   "in": null,
    "beats": [
     {
      "t0": 35.67,
@@ -646,26 +744,10 @@
     }
    ],
    "focus": {
-    "x": 860,
-    "y": 1070
+    "x": 540,
+    "y": 925
    },
-   "path": [
-    [
-     35.683,
-     860,
-     1070
-    ],
-    [
-     37.068000000000005,
-     540,
-     1070
-    ],
-    [
-     39.233000000000004,
-     860,
-     1070
-    ]
-   ]
+   "path": null
   },
   {
    "id": "s8",
@@ -760,7 +842,7 @@
     1,
     1.03
    ],
-   "in": "zoom",
+   "in": "whip",
    "beats": [
     {
      "t0": 51.15,
@@ -855,10 +937,10 @@
   "dots",
   "zoom",
   null,
-  "whip",
+  null,
   null,
   "iris",
-  "zoom",
+  "whip",
   null
  ],
  "enters": [
@@ -893,9 +975,14 @@
    "enter": "zoom"
   },
   {
+   "id": "s4_1",
+   "type": "morph",
+   "enter": "float"
+  },
+  {
    "id": "s4b_0",
    "type": "kinetic",
-   "enter": "float"
+   "enter": "rise"
   },
   {
    "id": "s4b_1",
@@ -905,7 +992,7 @@
   {
    "id": "s4b_2",
    "type": "progress",
-   "enter": "wipe"
+   "enter": "float"
   },
   {
    "id": "s5_0",
@@ -929,12 +1016,7 @@
   },
   {
    "id": "s7_0",
-   "type": "kinetic",
-   "enter": "whipIn"
-  },
-  {
-   "id": "s7_1",
-   "type": "tiles",
+   "type": "hub",
    "enter": "pop"
   },
   {
@@ -960,7 +1042,7 @@
   {
    "id": "s10_0",
    "type": "kinetic",
-   "enter": "zoomIn"
+   "enter": "whipIn"
   },
   {
    "id": "s10_1",

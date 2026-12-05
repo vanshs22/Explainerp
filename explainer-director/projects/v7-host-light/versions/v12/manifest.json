@@ -1,0 +1,46 @@
+{
+ "n": 12,
+ "label": "v12",
+ "note": "/projects/sandbox/work/cmp/multi_ops.json",
+ "at": "2026-12-05T17:06:50.039Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 93.5,
+  "stages": {
+   "script": 100,
+   "storyboard": 90.3,
+   "frames": 88.7,
+   "voice": 96.4,
+   "motion": 94.3,
+   "direction": 94.3,
+   "render": 86.1,
+   "audio": 93.5,
+   "engagement": 100
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s4b",
+   "s5",
+   "s6",
+   "s6b",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "reused": 0,
+  "seconds": 207.9
+ },
+ "storyboard_sha1": "9bdab8ff4988c2a6f2aab59d680e3bc463f491b3",
+ "overrides_sha1": "2c7ab11c9a9bf84e4b7ffcccd639eff5581f69ea",
+ "final_sha1": "27bf1bcb969d1cc1419e7d5b479774cd3edc192c"
+}

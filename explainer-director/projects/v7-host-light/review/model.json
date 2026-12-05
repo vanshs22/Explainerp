@@ -1,8 +1,8 @@
 {
  "style": "host",
- "theme": "white",
- "accent": "#6B4EFF",
- "palette": "violet",
+ "theme": "cream",
+ "accent": "#E8481C",
+ "palette": "ember",
  "duration": 60.007,
  "voice": {
   "name": "am_michael",
@@ -232,7 +232,7 @@
    "t1": 41.058,
    "speech_t1": 40.918,
    "nwords": 20,
-   "in": "whip",
+   "in": null,
    "tone": null,
    "key": [
     "works",
@@ -307,7 +307,7 @@
    "t1": 55.009,
    "speech_t1": 54.709,
    "nwords": 13,
-   "in": "zoom",
+   "in": "whip",
    "tone": null,
    "key": [
     "license",
@@ -529,9 +529,9 @@
    "t1": 19.045,
    "rect": {
     "x": 60,
-    "y": 615,
+    "y": 430,
     "w": 960,
-    "h": 560
+    "h": 521
    },
    "text": "A direction | headline | Then it picks from your product | support",
    "numbers": [
@@ -549,6 +549,28 @@
      "op": "part",
      "t": 17.2423,
      "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_1",
+   "type": "morph",
+   "t0": 16.707,
+   "t1": 19.045,
+   "rect": {
+    "x": 60,
+    "y": 971,
+    "w": 960,
+    "h": 389
+   },
+   "text": "blob | arrow",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "morph",
+     "t": 17.2423
     }
    ],
    "real": false
@@ -727,6 +749,18 @@
    "assets": [],
    "ev": [
     {
+     "op": "ring",
+     "t": 24.9493
+    },
+    {
+     "op": "ring",
+     "t": 25.2493
+    },
+    {
+     "op": "ring",
+     "t": 25.8243
+    },
+    {
      "op": "reveal",
      "t": 26.799300000000002
     }
@@ -820,59 +854,31 @@
   },
   {
    "id": "s7_0",
-   "type": "kinetic",
+   "type": "hub",
    "t0": 35.683,
    "t1": 41.058,
    "rect": {
     "x": 60,
-    "y": 430,
+    "y": 455,
     "w": 960,
-    "h": 260
+    "h": 940
    },
-   "text": "Works | support | with | keyword",
-   "numbers": [
-    70,
-    112
-   ],
+   "text": "unslop | Codex | Antigravity | Site link",
+   "numbers": [],
    "assets": [],
    "ev": [
     {
-     "op": "part",
-     "t": 36.068000000000005,
-     "i": 0
-    }
-   ],
-   "real": false
-  },
-  {
-   "id": "s7_1",
-   "type": "tiles",
-   "t0": 35.683,
-   "t1": 41.058,
-   "rect": {
-    "x": 60,
-    "y": 720,
-    "w": 960,
-    "h": 700
-   },
-   "text": "Codex | C | Antigravity | A | Site link | globe",
-   "numbers": [
-    3
-   ],
-   "assets": [],
-   "ev": [
-    {
-     "op": "pop",
+     "op": "node",
      "t": 36.493,
      "i": 0
     },
     {
-     "op": "pop",
+     "op": "node",
      "t": 37.068000000000005,
      "i": 1
     },
     {
-     "op": "pop",
+     "op": "node",
      "t": 39.233000000000004,
      "i": 2
     }
@@ -1084,7 +1090,7 @@
   }
  ],
  "punches": [],
- "sfx": 39,
+ "sfx": 41,
  "unknownBlocks": [],
  "host": {
   "plan": [
@@ -1174,9 +1180,9 @@
     "why": "positive"
    },
    {
-    "t": 44.4982,
-    "g": "thumbs",
-    "why": "positive"
+    "t": 42.604,
+    "g": "hold",
+    "why": "holds the phone up"
    },
    {
     "t": 47.9292,
@@ -1201,13 +1207,13 @@
   ],
   "gestures_per_min": 21.997433632742847,
   "min_gap": 0.47499999999999964,
-  "rest_frac": 0.42207792207792205,
+  "rest_frac": 0.4025974025974026,
   "zigzag_per10s": 0.16664722449047611,
-  "vmax": 2912.1485855659594,
-  "lip_corr": 0.36722905974970366,
+  "vmax": 2919.6759537281096,
+  "lip_corr": 0.3902624845183458,
   "lip_lag": 0,
-  "mouth_open_in_silence": 0.0830860534124629,
-  "mouth_shapes": 23,
+  "mouth_open_in_silence": 0.04747774480712166,
+  "mouth_shapes": 21,
   "look": "ravi"
  },
  "v5": {
@@ -1315,9 +1321,9 @@
     "anchored": false
    },
    {
-    "t": 44.5,
-    "g": "thumbs",
-    "why": "positive",
+    "t": 42.6,
+    "g": "hold",
+    "why": "holds the phone up",
     "anchored": false
    },
    {
@@ -1348,51 +1354,99 @@
   "expr": [
    {
     "t": 0,
-    "e": "surprised"
+    "e": "surprised",
+    "mix": {
+     "name": "excited",
+     "w": 0.45
+    }
    },
    {
     "t": 5.9052999999999995,
-    "e": "neutral"
+    "e": "neutral",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 9.5013,
-    "e": "curious"
+    "e": "curious",
+    "mix": {
+     "name": "thinking",
+     "w": 0.35
+    }
    },
    {
     "t": 11.8513,
-    "e": "neutral"
+    "e": "neutral",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 13.2713,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 14.3963,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 16.577299999999997,
-    "e": "neutral"
+    "e": "neutral",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 18.9153,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 21.010299999999997,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 22.045299999999997,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.25
+    }
    },
    {
     "t": 23.8153,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 24.909299999999998,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 26.7593,
@@ -1400,19 +1454,35 @@
    },
    {
     "t": 28.109299999999998,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 30.2476,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.25
+    }
    },
    {
     "t": 32.7563,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.25
+    }
    },
    {
     "t": 33.731300000000005,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.25
+    }
    },
    {
     "t": 35.553000000000004,
@@ -1420,7 +1490,11 @@
    },
    {
     "t": 36.903000000000006,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 40.9283,
@@ -1428,11 +1502,19 @@
    },
    {
     "t": 44.3782,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "excited",
+     "w": 0.25
+    }
    },
    {
     "t": 45.4743,
-    "e": "serious"
+    "e": "serious",
+    "mix": {
+     "name": "skeptical",
+     "w": 0.5
+    }
    },
    {
     "t": 47.809200000000004,
@@ -1440,23 +1522,43 @@
    },
    {
     "t": 48.809200000000004,
-    "e": "neutral"
+    "e": "neutral",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 51.0259,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "curious",
+     "w": 0.2
+    }
    },
    {
     "t": 52.7759,
-    "e": "smiling"
+    "e": "smiling",
+    "mix": {
+     "name": "excited",
+     "w": 0.2
+    }
    },
    {
     "t": 54.8785,
-    "e": "happy"
+    "e": "happy",
+    "mix": {
+     "name": "excited",
+     "w": 0.2
+    }
    },
    {
     "t": 57.7085,
-    "e": "frustrated"
+    "e": "frustrated",
+    "mix": {
+     "name": "serious",
+     "w": 0.35
+    }
    }
   ],
   "gaze": 2,
@@ -1507,9 +1609,14 @@
     "enter": "zoom"
    },
    {
+    "id": "s4_1",
+    "type": "morph",
+    "enter": "float"
+   },
+   {
     "id": "s4b_0",
     "type": "kinetic",
-    "enter": "float"
+    "enter": "rise"
    },
    {
     "id": "s4b_1",
@@ -1519,7 +1626,7 @@
    {
     "id": "s4b_2",
     "type": "progress",
-    "enter": "wipe"
+    "enter": "float"
    },
    {
     "id": "s5_0",
@@ -1543,12 +1650,7 @@
    },
    {
     "id": "s7_0",
-    "type": "kinetic",
-    "enter": "whipIn"
-   },
-   {
-    "id": "s7_1",
-    "type": "tiles",
+    "type": "hub",
     "enter": "pop"
    },
    {
@@ -1574,7 +1676,7 @@
    {
     "id": "s10_0",
     "type": "kinetic",
-    "enter": "zoomIn"
+    "enter": "whipIn"
    },
    {
     "id": "s10_1",
@@ -1596,10 +1698,10 @@
    "dots",
    "zoom",
    null,
-   "whip",
+   null,
    null,
    "iris",
-   "zoom",
+   "whip",
    null
   ],
   "cams": [
@@ -1637,7 +1739,7 @@
    ],
    [
     1,
-    1.04
+    1.03
    ],
    [
     1.02,
@@ -1658,68 +1760,68 @@
   ],
   "longestEventGap": 4.42,
   "longestEventGapAt": 1.5,
-  "armsVisibleFrac": 0.52,
+  "armsVisibleFrac": 0.54,
   "energyPerSec": [
    3.6,
-   722.9,
-   138.3,
+   733.3,
+   148.9,
    535.6,
    1.1,
    1.7,
-   1532.3,
-   636.1,
-   780.5,
+   1533.4,
+   657.7,
+   780.4,
    3.8,
-   41.1,
-   1388.1,
-   734.5,
-   20.5,
-   3.2,
-   3.5,
-   99.1,
-   90.6,
-   1538.3,
-   744.9,
-   665.3,
-   205.2,
-   1315,
-   115.3,
-   1150.2,
-   1308.9,
+   40.3,
+   1397.2,
+   741.8,
+   28.3,
+   17.2,
+   17.4,
+   108.9,
+   101.3,
+   1537.1,
+   759.8,
+   694.7,
+   227.6,
+   1328.1,
+   124.3,
+   1177.4,
+   1315.4,
    31.7,
-   78.4,
-   541.4,
-   653.3,
+   76.8,
+   559.7,
+   656.2,
    68.9,
    42.5,
    3.4,
-   110.6,
-   450.4,
-   606,
+   108.6,
+   467.5,
+   609.5,
    4.2,
-   646.3,
-   335.4,
+   651,
+   347.6,
    252,
-   1102.8,
-   671.5,
-   1316.7,
-   8.1,
-   698.7,
-   547.4,
-   107.5,
-   1251.7,
-   611.9,
-   1480.3,
-   203.8,
-   344.3,
-   608.4,
+   1101.5,
+   697,
+   861.3,
+   25.5,
+   21.6,
+   765.6,
+   5.6,
+   1253,
+   623.4,
+   1480.7,
+   201.9,
+   362.5,
+   611.1,
    5.5,
    2.7,
-   1265.2,
-   296.3,
+   1284,
+   318.2,
    870.3,
-   1168.4,
-   1158.1
+   1186.8,
+   1171.9
   ],
   "keyTimes": [
    0.12,
@@ -1796,6 +1898,7 @@
    9.92,
    16.62,
    17.24,
+   17.24,
    18.96,
    20.48,
    21.05,
@@ -1815,13 +1918,15 @@
    23.36,
    23.86,
    24.26,
+   24.95,
+   25.25,
+   25.82,
    26.8,
    30.94,
    30.29,
    31.16,
    32.95,
    34.3,
-   36.07,
    36.49,
    37.07,
    39.23,
@@ -1851,12 +1956,12 @@
    "collage+kinetic",
    "repo",
    "kinetic+magnify",
-   "kinetic",
+   "kinetic+morph",
    "kinetic+progress+tiles",
    "slider",
    "code+kinetic",
    "chat",
-   "kinetic+tiles",
+   "hub",
    "notify+phone",
    "kinetic+table",
    "kinetic+profile",
@@ -1864,7 +1969,7 @@
   ],
   "colorScenes": 1,
   "tones": [
-   "white"
+   "cream"
   ],
   "beats": [
    [

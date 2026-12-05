@@ -7,7 +7,7 @@
   "tone": "energetic",
   "background": "dark",
   "palette": "violet",
-  "fonts": "grotesque",
+  "fonts": "editorial",
   "music": {
    "mood": "energetic",
    "energy": 0.8,
@@ -41,7 +41,7 @@
    "failing": []
   }
  },
- "fonts": "grotesque",
+ "fonts": "editorial",
  "grade": {
   "name": "v7-black-energetic",
   "c": 0.2,
@@ -65,7 +65,46 @@
  "presentation": "plain",
  "background": "dark",
  "captions": {},
- "audioOverrides": {},
+ "audioOverrides": {
+  "source": "composed",
+  "sfxLocal": [
+   {
+    "t": 2.35,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 5.68,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 7.08,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 9.2,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 5.8,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 16.53,
+    "db": -5,
+    "within": 0.7
+   },
+   {
+    "t": 18.87,
+    "db": -5,
+    "within": 0.7
+   }
+  ]
+ },
  "musicIdentity": {
   "mood": "energetic",
   "energy": 0.8,
@@ -417,7 +456,7 @@
      "type": "kinetic",
      "slot": [
       0,
-      285,
+      0,
       960,
       560
      ],
@@ -445,6 +484,25 @@
        "at": "then",
        "op": "part",
        "i": 1
+      }
+     ]
+    },
+    {
+     "type": "morph",
+     "slot": [
+      0,
+      580,
+      960,
+      550
+     ],
+     "props": {
+      "from": "blob",
+      "to": "arrow"
+     },
+     "ev": [
+      {
+       "at": "direction",
+       "op": "morph"
       }
      ]
     }
@@ -689,6 +747,30 @@
       {
        "at": "watch",
        "op": "reveal"
+      },
+      {
+       "at": "same",
+       "op": "ring",
+       "x": 0.21,
+       "y": 0.37,
+       "rx": 0.17,
+       "ry": 0.06
+      },
+      {
+       "at": "dashboard",
+       "op": "ring",
+       "x": 0.21,
+       "y": 0.65,
+       "rx": 0.17,
+       "ry": 0.06
+      },
+      {
+       "at": "same#2",
+       "op": "ring",
+       "x": 0.4,
+       "y": 0.83,
+       "rx": 0.17,
+       "ry": 0.06
       }
      ]
     }
@@ -830,79 +912,39 @@
    "comp": "hero",
    "cam": [
     1,
-    1.04
+    1.03
    ],
    "blocks": [
     {
-     "type": "kinetic",
+     "type": "hub",
      "slot": [
       0,
-      0,
+      120,
       960,
-      260
+      940
      ],
      "props": {
-      "parts": [
-       {
-        "t": "Works",
-        "role": "support",
-        "size": 70
-       },
-       {
-        "t": "with",
-        "role": "keyword",
-        "size": 112
-       }
-      ]
-     },
-     "ev": [
-      {
-       "at": "works",
-       "op": "part",
-       "i": 0
-      }
-     ]
-    },
-    {
-     "type": "tiles",
-     "slot": [
-      0,
-      290,
-      960,
-      890
-     ],
-     "props": {
-      "cols": 3,
-      "ghost": true,
-      "items": [
-       {
-        "t": "Codex",
-        "mono": "C"
-       },
-       {
-        "t": "Antigravity",
-        "mono": "A"
-       },
-       {
-        "t": "Site link",
-        "icon": "globe"
-       }
+      "center": "unslop",
+      "nodes": [
+       "Codex",
+       "Antigravity",
+       "Site link"
       ]
      },
      "ev": [
       {
        "at": "codex",
-       "op": "pop",
+       "op": "node",
        "i": 0
       },
       {
        "at": "antigravity",
-       "op": "pop",
+       "op": "node",
        "i": 1
       },
       {
        "at": "site",
-       "op": "pop",
+       "op": "node",
        "i": 2
       }
      ]
@@ -926,7 +968,13 @@
    "blocks": [
     {
      "type": "phone",
-     "persp": -12,
+     "over": true,
+     "solid": {
+      "rotY": -24,
+      "rotX": 5,
+      "thick": 40,
+      "sway": 8
+     },
      "slot": [
       20,
       125,
