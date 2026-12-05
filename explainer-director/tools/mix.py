@@ -14,7 +14,7 @@ rs = np.random.RandomState(4)
 SFXDIR = pathlib.Path(__file__).resolve().parent.parent / "assets" / "sfx"   # Kenney "Interface Sounds", CC0
 SFX2 = SFXDIR.parent / "sfx2"   # Freesound/Kenney CC0 files from the Barty-Bart motion-graphics kit (see LICENSES.md)
 WHOOSH = ["fs-786514-swoosh-v2", "fs-816262-broomstick-whoosh-3-quiet-okm1", "fs-683096-woosh", "fs-702773-swipe-wav"]
-MAP = {"pop": ["open_001", "open_002", "open_003", "select_001", "select_002"], "tick": ["tick_001", "tick_002", "tick_003"], "key": ["click_001", "click_002", "click_003", "click_004"],
+MAP = {"click": ["click_001", "click_002", "click_003", "click_004", "click_005"], "pop": ["open_001", "open_002", "open_003", "select_001", "select_002"], "tick": ["tick_001", "tick_002", "tick_003"], "key": ["click_001", "click_002", "click_003", "click_004"],
        "thud": ["kenney-impact-impactsoft-heavy-000"], "ding": ["fs-571513-soft-notifications-bell-ding-d"], "whoosh": WHOOSH, "pen": ["scratch_001", "scratch_002", "scratch_003"]}
 _cache = {}
 def _load(name):
@@ -27,9 +27,9 @@ def _load(name):
 def sample(kind, n):
     """A real recorded sound, rotated through variants (and nudged in pitch and level) so repeats do not sound mechanical. None -> use the synth.
     Returns (audio, align): align = seconds from the file start to the moment that must land on the cue (attack, or the peak of a whoosh)."""
-    fs = MAP.get(kind)
+    base, _, idx = kind.partition(':'); fs = MAP.get(base)   # 'whoosh:2' = that recording only: each transition type keeps its own sound
     if not fs: return None
-    name = fs[n % len(fs)]
+    name = fs[int(idx) % len(fs)] if idx else fs[n % len(fs)]; kind = base
     if name not in _cache:
         x = _load(name)
         if x is None: return None
@@ -98,7 +98,7 @@ def room(v):
         ir = lp(r.randn(n), 5200) * np.exp(-t / 0.065); ir[: int(0.011 * SR)] = 0; ir /= np.abs(ir).sum() + 1e-9; chans.append(fftconvolve(v, ir)[: len(v)])
     w = np.stack(chans, 1); return np.stack([v, v], 1) * 0.94 + w * 0.06 * 5.5
 
-def load_music(path, n, start=0.0):
+def load_music(path, n, start=0.0, fin=0.8, fout=2.5):
     tmp = path.with_suffix(".48k.wav")
     if not tmp.exists() or tmp.stat().st_mtime < path.stat().st_mtime:
         subprocess.run([os.environ.get("FFMPEG", "ffmpeg"), "-y", "-loglevel", "error", "-i", str(path), "-ar", str(SR), "-ac", "2", str(tmp)], check=True)
@@ -106,7 +106,7 @@ def load_music(path, n, start=0.0):
     m0, xf = m, int(1.5 * SR)
     while len(m) < n and len(m0) > 4 * xf:   # loop with a crossfade
         m = np.concatenate([m[:-xf], m[-xf:] * np.linspace(1, 0, xf)[:, None] + m0[:xf] * np.linspace(0, 1, xf)[:, None], m0[xf:]])
-    m = m[:n].copy(); m *= np.minimum(1, np.arange(n) / (0.8 * SR))[:, None] * np.minimum(1, (np.arange(n)[::-1]) / (2.5 * SR))[:, None]; return m
+    m = m[:n].copy(); m *= np.minimum(1, np.arange(n) / (fin * SR))[:, None] * np.minimum(1, (np.arange(n)[::-1]) / (fout * SR))[:, None]; return m
 
 def pocket(m):
     """Carve the voice's range out of the bed: a wide dip at 1.2 kHz and a gentle shelf off the top."""
@@ -129,27 +129,37 @@ def main(proj):
     proj = pathlib.Path(proj); sb = json.load(open(proj / "storyboard.json")); v, sr = sf.read(proj / "narration.wav"); v = v if v.ndim == 1 else v.mean(1)
     if sr != SR: v = np.interp(np.arange(int(len(v) * SR / sr)) / SR, np.arange(len(v)) / sr, v)
     tmpv = proj / "voice_raw48.wav"; sf.write(tmpv, v, SR); master_voice(tmpv, proj / "voice_m.wav"); v, _ = sf.read(proj / "voice_m.wav"); tmpv.unlink()
-    tail = 1.2; n = len(v) + int(tail * SR); out = np.zeros((n, 2)); vs = room(v); out[:len(v)] += vs * 0.9
+    tail = 1.2; n = len(v) + int(tail * SR); out = np.zeros((n, 2)); sfxb = np.zeros((n, 2)); musb = np.zeros((n, 2)); vs = room(v); out[:len(v)] += vs * 0.9
+    plan = json.load(open(proj / 'audio.json')) if (proj / 'audio.json').exists() else None  # V7: the audio director's plan (music choice, gain automation, effects)
     ve = np.zeros(n); ve[:len(v)] = (np.convolve(np.abs(v), np.ones(int(0.05 * SR)) / int(0.05 * SR), "same") > 0.02).astype(float)
     last = {}; cnt = {}
-    for k, e in enumerate(json.load(open(proj / "sfx.json"))):
+    for k, e in enumerate(plan['sfx'] if plan else json.load(open(proj / "sfx.json"))):
         if e["t"] - last.get(e["kind"], -9) < 0.09: continue  # no machine-gun duplicates
-        last[e["kind"]] = e["t"]; cnt[e["kind"]] = cnt.get(e["kind"], -1) + 1; sm = sample(e["kind"], cnt[e["kind"]])
-        s, al = sm if sm is not None else (snd(e["kind"]), 0.0)
-        due = e["t"] + (0.30 if e["kind"] == "whoosh" else -0.012)          # the cue is the whoosh's start; its peak lands on the scene boundary
+        kb = e["kind"].split(':')[0]; last[e["kind"]] = e["t"]; cnt[e["kind"]] = cnt.get(e["kind"], -1) + 1; sm = sample(e["kind"], cnt[e["kind"]])
+        s, al = sm if sm is not None else (snd(kb), 0.0)
+        due = e["t"] + (0.30 if kb == "whoosh" else -0.012)          # the cue is the whoosh's start; its peak lands on the scene boundary
         i = int(max(0, due - al) * SR); L = min(len(s), n - i)
         pan = 0.22 * np.sin(k * 2.399); g = e.get("gain", 0.5) * 10 ** (-13 / 20)
-        if L > 0: out[i:i + L, 0] += s[:L] * g * (1 - pan); out[i:i + L, 1] += s[:L] * g * (1 + pan)
+        if L > 0: sfxb[i:i + L, 0] += s[:L] * g * (1 - pan); sfxb[i:i + L, 1] += s[:L] * g * (1 + pan)
     mus = sb.get("music"); mpath = None
-    if mus and mus.get("mixkit"):
+    if plan and plan['music'].get('track'): mus = {'start': plan['music'].get('start', 0.0), 'gain': 10 ** (plan['music'].get('baseGainDb', 0) / 20), 'file': plan['music']['track']}
+    if mus and mus.get('file'): mpath = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'music' / mus['file']
+    elif mus and mus.get("mixkit"):
         mpath = pathlib.Path(__file__).resolve().parent.parent / "assets" / "music" / f"mixkit-{mus['mixkit']}.mp3"
         if not mpath.exists(): subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "music.py"), "fetch", str(mus["mixkit"])], check=False)
     if mpath and mpath.exists():
-        m = pocket(load_music(mpath, n, mus.get("start", 0.0)))
-        # level: integrated loudness 17 LU under the voice, then ducked 7 dB more while someone speaks
-        meter = pyln.Meter(SR); lv = meter.integrated_loudness(v); lm = meter.integrated_loudness(m); m *= 10 ** ((lv - 17 - lm) / 20) * duck(ve)[:, None]; out += m * mus.get("gain", 1.0); print(f"music {mpath.name}: voice {lv:.1f} LUFS, bed {lv - 17:.1f} LUFS")
+        m = pocket(load_music(mpath, n, mus.get("start", 0.0), (plan or {}).get('music', {}).get('fadeIn', 0.8), (plan or {}).get('music', {}).get('fadeOut', 2.5)))
+        # level: integrated loudness 17 LU under the voice, then ducked while someone speaks; V7: a gain curve per scene (section energy) and a deeper duck in dense scenes
+        meter = pyln.Meter(SR); lv = meter.integrated_loudness(v); lm = meter.integrated_loudness(m); gcurve = np.zeros(n); xdb = np.zeros(n)
+        if plan:
+            for sec in plan['music']['sections']: a, b = int(sec['t0'] * SR), min(n, int(sec['t1'] * SR)); gcurve[a:b] = sec['gainDb']; xdb[a:b] = sec.get('duckExtraDb', 0)
+            gcurve[int(plan['music']['sections'][-1]['t1'] * SR):] = plan['music']['sections'][-1]['gainDb']; k = int(1.2 * SR); ker = np.ones(k) / k; gcurve = np.convolve(np.pad(gcurve, (k, k), mode='edge'), ker, 'same')[k:-k]; xdb = np.convolve(np.pad(xdb, (k, k), mode='edge'), ker, 'same')[k:-k]
+        dd = (plan['ducking']['depthDb'] if plan else 7.0)
+        m *= 10 ** ((lv - (plan['music'].get('bedLU', 17) if plan else 17) - lm) / 20) * duck(ve, dd + xdb)[:, None] * (10 ** (gcurve / 20))[:, None]; musb += m * mus.get("gain", 1.0); print(f"music {mpath.name}: voice {lv:.1f} LUFS, bed {lv - (plan['music'].get('bedLU', 17) if plan else 17):.1f} LUFS")
     else:
-        mono = music(n / SR, ve)[:n]; out += np.stack([mono, np.concatenate([np.zeros(int(0.011 * SR)), mono])[:n]], 1)
+        mono = music(n / SR, ve)[:n]; musb += np.stack([mono, np.concatenate([np.zeros(int(0.011 * SR)), mono])[:n]], 1)
+    vstem = out.copy(); out = out + sfxb + musb
+    for nm, arr in (('voice', vstem), ('music', musb), ('sfx', sfxb)): sf.write(proj / f'stem_{nm}.wav', arr, SR)  # kept for the audio critic
     out = np.tanh(out * 1.1) * 0.95; sf.write(proj / "mix.wav", out, SR); print("mix.wav", round(n / SR, 1), "s")
 
 main(sys.argv[1])
