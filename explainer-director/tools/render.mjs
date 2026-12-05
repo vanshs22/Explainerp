@@ -23,7 +23,7 @@ for (const [k, p] of Object.entries(sb.assets || {})) {
 }
 if (sb.palette) { const pal = PALETTES[sb.palette]; if (pal) { sb.accent = sb.accent || pal[0]; sb.accent2 = sb.accent2 || pal[1]; } }
 const host = sb.style === 'host' ? hostFor(sb)(sb, tl, timing, FPS) : null;
-const draw = makeFrame(tl, sb, A, host && host.draw);
+const draw = makeFrame(tl, sb, A, host && host.draw, host && host.state);
 const W = Math.round(1080 * scale), H = Math.round(1920 * scale); const canvas = createCanvas(W, H); const ctx = canvas.getContext('2d');
 const BLUR = +opt('--blur', scale >= 1 ? 3 : 1); const acc = createCanvas(W, H), actx = acc.getContext('2d'); // temporal supersampling: N sub-frames over a half-frame shutter, averaged
 const one = (t, f) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.scale(scale, scale); ctx.filter = 'none'; ctx.globalAlpha = 1; draw(ctx, t, f); };

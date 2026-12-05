@@ -22,8 +22,14 @@ if (P) { // ---- V7
 const audit = auditStyle(script.theme, script.palette); if (!audit.ok) console.warn('style audit failing pairs:', audit.failing.join(', '));
 // ---- per-scene overrides (edits): a forced pattern, text scale, removed blocks, a transition, enrichment
 script.scenes.forEach((sc) => { const so = (O.scenes || {})[sc.id]; if (so && so.pattern) sc.pattern = so.pattern; if (so && so.in) sc.in = so.in === 'cut' ? 'cut' : so.in; });
+import { loadImage, createCanvas } from '@napi-rs/canvas';
+async function diffRegions() { // where the "after" picture differs most from the "before" picture, as fractions of the image: where a ring belongs
+  const A = script.assets || {}; if (!A.before || !A.after) return []; const g = async (f) => { const im = await loadImage(path.resolve(proj, f)), c = createCanvas(48, 48), x = c.getContext('2d'); x.drawImage(im, 0, 0, 48, 48); return x.getImageData(0, 0, 48, 48).data; };
+  const a = await g(A.before), b = await g(A.after), cell = []; for (let j = 0; j < 48; j++) for (let i = 0; i < 48; i++) { const k = (j * 48 + i) * 4; cell.push({ i, j, d: Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]) }); }
+  const out = []; for (const c of cell.sort((p, q) => q.d - p.d)) { if (out.length >= 3) break; if (out.every((o) => Math.hypot(o[0] - c.i / 48, o[1] - c.j / 48) > 0.24)) out.push([c.i / 48 + 0.02, c.j / 48 + 0.02]); } return out.sort((p, q) => p[1] - q[1]); }
+const diff = await diffRegions();
 const assets = Object.fromEntries(Object.keys(script.assets || {}).map((k) => [k, true]));
-const dirs = directScenes(script, { research, assets, commands: script.commands || [], chat: script.chat, author: script.author, assetTag: script.assetTag });
+const dirs = directScenes(script, { research, assets, diff, commands: script.commands || [], chat: script.chat, author: script.author, assetTag: script.assetTag });
 const scenes = dirs.map((d, i) => { const sc = script.scenes[i], so = (O.scenes || {})[sc.id] || {}; let blocks = d.blocks;
   if (so.textScale) blocks.forEach((b) => b.type === 'kinetic' && b.props.parts.forEach((p) => p.size && (p.size = Math.round(p.size * so.textScale))));
   if (so.removeTypes) blocks = blocks.filter((b) => !so.removeTypes.includes(b.type)); if (so.hideKinetic) blocks = blocks.filter((b) => b.type !== 'kinetic');

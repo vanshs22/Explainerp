@@ -4,6 +4,7 @@
 // write the scene directions by hand; everything downstream reads only the schema.
 import { hasIcon, brand } from './icons.mjs';
 import { compsFor } from './theme.mjs';
+import { shapeFor } from './shapes.mjs';
 
 export const SCHEMA = 'scene-direction/1';
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9']/g, '');
@@ -93,7 +94,7 @@ export const PATTERNS = {
       return [{ type: 'magnify', slot: a, props: { src, r: 150, zoom: 2.3, labels: L.map((it) => it.words.join(' ')) }, ev }, K(b, [{ t: `The ${stem}`, role: 'keyword', size: 100 }], e2)]; } },
   before_after: { cost: 1, evidence: 1, comps: ['full', 'hero', 'stack'], h: 900,
     rel: (f, c) => (c.assets.before && c.assets.after && f.ba && c.i > 0 ? 8 : 0), why: 'a change is best shown as the same picture before and after',
-    build(f, c, S) { const rv = find(f.tk, /glow|disappear|fixes|watch|clean/), ev = [{ at: atWord(f.tk, rv < 0 ? Math.floor(f.tk.length / 2) : rv), op: 'reveal' }]; return [{ type: 'slider', slot: [0, 0, S.w, Math.min(S.h, 1100)], props: { before: 'before', after: 'after', labelA: 'before', labelB: 'after', fx: 0.2, fy: 0.3, tag: c.assetTag || '' }, ev }]; } },
+    build(f, c, S) { const rv = find(f.tk, /glow|disappear|fixes|watch|clean/), ev = [{ at: atWord(f.tk, rv < 0 ? Math.floor(f.tk.length / 2) : rv), op: 'reveal' }]; (c.diff || []).slice(0, 3).forEach((d, i) => { const w = f.content[i]; if (w) ev.push({ at: atWord(f.tk, w.k), op: 'ring', x: +d[0].toFixed(2), y: +d[1].toFixed(2), rx: 0.17, ry: 0.06 }); }); return [{ type: 'slider', slot: [0, 0, S.w, Math.min(S.h, 1100)], props: { before: 'before', after: 'after', labelA: 'before', labelB: 'after', fx: 0.2, fy: 0.3, tag: c.assetTag || '' }, ev }]; } },
   terminal: { cost: 1, evidence: 0, comps: ['stack', 'hero'], h: 700,
     rel: (f, c) => (c.commands.length && f.cmd && !f.slash ? 8 : 0), why: 'a command is read off a terminal',
     build(f, c, S) { const [a, b] = colSlots(S, [{ h: 270 }, { h: Math.min(470, S.h - 290) }], 20), ev = [], oneLine = /\bone line\b/.test(f.low), k = find(f.tk, oneLine ? /^one$/ : /install|run|paste/); part(ev, f.tk, Math.max(0, k), 0);
@@ -114,7 +115,7 @@ export const PATTERNS = {
   phone_demo: { cost: 2, evidence: 1, comps: ['stack', 'hero'], h: 800,
     rel: (f, c) => (c.assets.frames && f.phone && !f.lists.length ? 7.6 : 0), why: 'something that ends up on a phone is shown on a phone',
     build(f, c, S) { const cl = f.tk.join(' ').split(/,\s*/).map((x) => cap(x.split(/\s+/).slice(-4).join(' ').replace(/[.!?]+$/, ''))).filter((x) => x.split(' ').length >= 2).slice(0, 2); const items = cl.map((t) => ({ icon: 'send', title: t, text: '' }));
-      return [{ type: 'phone', persp: -12, slot: [20, 0, 420, Math.min(S.h, 880)], rot: -3, props: { src: 'frames', caption: 'preview' }, ev: [] }, { type: 'notify', at: atWord(f.tk, Math.min(f.tk.length - 1, Math.floor(f.tk.length / 2))), slot: [450, 150, 510, 420], props: { items }, ev: items.map((_, i) => ({ at: atWord(f.tk, Math.min(f.tk.length - 1, i ? f.tk.length - 2 : Math.floor(f.tk.length / 2))), op: 'pop', i })) }]; } },
+      return [{ type: 'phone', over: true, solid: { rotY: -24, rotX: 5, thick: 40, sway: 8 }, slot: [20, 0, 420, Math.min(S.h, 880)], rot: -3, props: { src: 'frames', caption: 'preview' }, ev: [] }, { type: 'notify', at: atWord(f.tk, Math.min(f.tk.length - 1, Math.floor(f.tk.length / 2))), slot: [450, 150, 510, 420], props: { items }, ev: items.map((_, i) => ({ at: atWord(f.tk, Math.min(f.tk.length - 1, i ? f.tk.length - 2 : Math.floor(f.tk.length / 2))), op: 'pop', i })) }]; } },
   cta_close: { cost: 0, evidence: 0, comps: ['close', 'statement'], h: 600,
     rel: (f, c) => (c.i === c.n - 1 && f.cta ? 9 : 0), why: 'the last scene asks for one action, so the host or the words fill the frame',
     build(f, c, S) { const tk = f.tk, cl = tk.join(' ').split(/,\s*(?:and\s+)?/).filter(Boolean), ev = [], parts = []; let pos = 0;
@@ -122,7 +123,8 @@ export const PATTERNS = {
       const q = tk.findIndex((w) => /^(which|what|why|how)$/i.test(w)); if (q >= 0) { parts.push({ t: tk.slice(q).join(' ').replace(/[.]+$/, ''), role: 'note', size: sz(S, 34), accent: true }); part(ev, tk, q, parts.length - 1); } return [K([0, 0, S.w, Math.min(S.h, 690)], parts, ev, { gap: 18 })]; } },
   statement_idea: { cost: 0, evidence: 0, comps: ['statement'], h: 600,
     rel: (f, c) => (f.words <= 12 && !f.lists.length && !f.nums.length && c.i > 0 && c.i < c.n - 1 && ['discovery', 'explanation', 'transformation', 'surprise'].includes(f.beat) && c.sinceColor >= 4 ? 6.8 : 0), why: 'a short idea with nothing to show is a full-screen statement',
-    build(f, c, S) { const h = headline(f), ev = []; part(ev, f.tk, h.k, 0); part(ev, f.tk, 0, 1); return [K([0, 0, S.w, Math.min(S.h, 560)], [{ t: cap(h.head), role: 'headline', size: sz(S, 150) }, { t: cap(h.rest), role: 'support', size: sz(S, 72) }], ev)]; } },
+    build(f, c, S) { const h = headline(f), ev = []; part(ev, f.tk, h.k, 0); part(ev, f.tk, 0, 1); const kh = Math.min(560, Math.round(S.h * 0.56)), sh = shapeFor([h.head, ...f.content.map((x) => x.w)]); // the empty half carries the idea as a shape that forms on the headline word
+      return [K([0, 0, S.w, kh], [{ t: cap(h.head), role: 'headline', size: sz(S, 150) }, { t: cap(h.rest), role: 'support', size: sz(S, 72) }], ev), { type: 'morph', slot: [0, kh + 20, S.w, Math.max(300, S.h - kh - 20)], props: { from: 'blob', to: sh }, ev: [{ at: atWord(f.tk, h.k), op: 'morph' }] }]; } },
   entity_tiles: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 800,
     rel: (f) => (f.entities.length >= 2 && !f.lists.length ? 7.4 : 0), why: 'named things are a set: one tile each, then the open-ended case',
     build(f, c, S) { const tk = f.tk, E = f.entities.slice(0, 4), lastC = content(tk.slice(Math.max(...E.map((e) => e.k)) + 1)).slice(-2), items = E.map((e) => tileItem([e.w])), at = E.map((e) => e.k);
@@ -142,6 +144,10 @@ export const PATTERNS = {
     rel: (f) => (f.nums.length >= 2 && new Set(f.nums.map((n) => n.value)).size >= 2 && /\b(from|to|grew|rose|up|doubled|jumped|dropped|fell|than)\b/.test(f.low) ? 7.9 : 0), why: 'numbers that change are bars that grow',
     build(f, c, S) { const tk = f.tk, N = f.nums.slice(0, 5), bars = N.map((n, i) => ({ l: cap(content(tk.slice(n.k1 + 1, n.k1 + 3))[0] ? content(tk.slice(n.k1 + 1, n.k1 + 3))[0].w : i ? 'now' : 'before'), v: n.value })), unit = content(tk.slice(N[N.length - 1].k1 + 1))[0];
       return [{ type: 'chart', slot: [0, 0, S.w, Math.min(S.h, 700)], props: { title: f.content.slice(0, 3).map((x) => x.w).join(' '), bars, total: unit ? unit.w : '', dur: 1.6 }, ev: [{ at: atWord(tk, N[0].k0), op: 'grow' }] }]; } },
+  entity_hub: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 800,
+    rel: (f) => (f.entities.length >= 2 && !f.lists.length ? 7.6 : 0), why: 'one thing that connects to several: a hub with the named things around it',
+    build(f, c, S) { const tk = f.tk, E = f.entities.slice(0, 4), lastC = content(tk.slice(Math.max(...E.map((e) => e.k)) + 1)).slice(-2), nodes = E.map((e) => cap(e.w)), at = E.map((e) => e.k); if (lastC.length) { nodes.push(cap(lastC.map((x) => x.w).join(' '))); at.push(lastC[0].k + Math.max(...E.map((e) => e.k)) + 1); }
+      const center = (c.research && c.research.repo ? c.research.repo.split('/')[1] : f.content[0] ? f.content[0].w : 'it'); return [{ type: 'hub', slot: [0, 0, S.w, Math.min(S.h, 940)], props: { center, nodes }, ev: at.map((k, i) => ({ at: atWord(tk, Math.min(tk.length - 1, k)), op: 'node', i })) }]; } },
   evidence_shot: { cost: 1, evidence: 1, comps: ['stack', 'hero'], h: 700,
     rel: (f, c) => (imageAsset(c, ['shot', 'hero', 'readme0', 'before']) && !c.used.has('evidence_shot') ? 5 : 0), why: 'show the real thing',
     build(f, c, S) { const src = imageAsset(c, ['shot', 'hero', 'readme0', 'before']), cs = f.content, ev = cs.slice(0, 3).map((x, i) => ({ at: atWord(f.tk, x.k), op: 'zoom', z: 1.5 + i * 0.2, fx: [0.3, 0.7, 0.5][i], fy: [0.4, 0.3, 0.7][i] })); return [{ type: 'shot', slot: [0, 0, S.w, Math.min(S.h, 900)], props: { src, badge: cap(cs[0] ? cs[0].w : 'Look'), tag: c.assetTag || '' }, ev }]; } },

@@ -27,8 +27,8 @@ const count = (re, t) => (t.match(re) || []).length;
 const top = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]);
 
 // domain -> candidate palettes, best first (the first one that passes the contrast audit on the chosen theme wins)
-const PAL = { tech: ['violet', 'indigo', 'ocean', 'teal'], finance: ['forest', 'gold', 'teal', 'indigo'], health: ['teal', 'rose', 'forest'], science: ['indigo', 'ocean', 'teal'], education: ['amber', 'ocean', 'forest'], creative: ['ember', 'rose', 'violet'], security: ['crimson', 'ember', 'graphite'], consumer: ['rose', 'ember', 'amber'], news: ['graphite', 'crimson', 'gold'] };
-const FONTS = { tech: 'grotesque', finance: 'grotesque', science: 'grotesque', security: 'grotesque', health: 'editorial', education: 'editorial', creative: 'editorial', consumer: 'editorial', news: 'documentary' };
+const PAL = { tech: { light: ['ember', 'indigo', 'teal'], dark: ['violet', 'indigo', 'ocean', 'teal'] }, finance: ['forest', 'gold', 'teal', 'indigo'], health: ['teal', 'rose', 'forest'], science: ['indigo', 'ocean', 'teal'], education: ['amber', 'ocean', 'forest'], creative: ['ember', 'rose', 'violet'], security: ['crimson', 'ember', 'graphite'], consumer: ['rose', 'ember', 'amber'], news: ['graphite', 'crimson', 'gold'] };
+const FONTS = { tech: 'editorial', finance: 'grotesque', science: 'grotesque', security: 'grotesque', health: 'editorial', education: 'editorial', creative: 'editorial', consumer: 'editorial', news: 'documentary' };
 const GRADE = { // contrast c, warm, cool, saturation, lift (see tools/make_lut.py); strength k is fixed there
   playful: { c: 0.18, warm: 0.012, cool: 0.006, sat: 1.12, lift: 0.0 }, serious: { c: 0.22, warm: 0.004, cool: 0.02, sat: 0.96, lift: 0.01 }, energetic: { c: 0.2, warm: 0.008, cool: 0.012, sat: 1.14, lift: 0.0 },
   calm: { c: 0.12, warm: 0.01, cool: 0.01, sat: 1.0, lift: 0.006 }, cinematic: { c: 0.26, warm: 0.014, cool: 0.024, sat: 1.04, lift: 0.014 }, suspense: { c: 0.24, warm: 0.002, cool: 0.026, sat: 0.94, lift: 0.012 },
@@ -41,10 +41,10 @@ export function chooseIdentity({ text, background = 'auto', research = null, ass
   const domain = top(dom)[0][1] ? top(dom)[0][0] : 'consumer', tone = top(ton)[0][1] ? top(ton)[0][0] : 'calm', second = top(ton)[1] && top(ton)[1][1] ? top(ton)[1][0] : null;
   // background: light / dark when asked; auto = dark for technical, tense or cinematic subjects, light otherwise. Host or plain is not consulted.
   let bg = background; if (bg === 'auto') bg = (['tech', 'security'].includes(domain) && tone !== 'playful' && tone !== 'calm') || ['suspense', 'cinematic'].includes(tone) ? 'dark' : 'light';
-  const paper = bg === 'light' && (['creative', 'consumer', 'education', 'health', 'news'].includes(domain) || tone === 'playful' || tone === 'calm');
+  const paper = bg === 'light' && !['finance', 'science', 'security'].includes(domain); // the cream paper is the reference look: every light film gets it unless the subject asks for a colder, cleaner page
   const themeName = bg === 'dark' ? 'black' : paper ? 'cream' : 'white';
-  let palette = null, audit = null; for (const name of PAL[domain]) { const a = auditStyle(themeName, name); if (a.ok) { palette = name; audit = a; break; } }
-  if (!palette) { palette = PAL[domain][0]; audit = auditStyle(themeName, palette); }
+  let palette = null, audit = null; const cands = Array.isArray(PAL[domain]) ? PAL[domain] : PAL[domain][bg === 'dark' ? 'dark' : 'light']; for (const name of cands) { const a = auditStyle(themeName, name); if (a.ok) { palette = name; audit = a; break; } }
+  if (!palette) { palette = cands[0]; audit = auditStyle(themeName, palette); }
   const g = { ...GRADE[tone] }, name = `v7-${themeName}-${tone}`; if (themeName === 'cream') g.warm = Math.min(g.warm, 0.01); // paper stays paper
   const T = theme(themeName, PALETTES[palette][0], PALETTES[palette][1]);
   return { schema: 'identity/1', domain, tone, secondaryTone: second, background: bg, theme: themeName, palette, accent: T.accent, accent2: T.accent2, fonts: FONTS[domain],

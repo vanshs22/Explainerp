@@ -4,6 +4,7 @@ import { clamp, lerp, ease, rr, drawCover, wrap, pen, ellipsePts, dotShadow, rng
 import { icon } from './icons.mjs';
 import { spr, enterState } from './motion.mjs';
 import { FONT } from './theme.mjs';
+import { shape, morphPts } from './shapes.mjs';
 import { card, shadowBox, pill, mark, ring, evs, when, F, DISP, MONO } from './devices.mjs';
 
 const BODY = (s) => `600 ${s}px ${FONT.body}`, HAND = (s) => `700 ${s}px Hand`;
@@ -12,6 +13,15 @@ const P = (lt, t0, d, e = ease.out) => e(clamp((lt - t0) / d));
 const place = (ctx, S, cx, cy, st) => { ctx.translate(cx + st.dx, cy + st.dy); ctx.rotate(st.rot); ctx.scale(st.s, st.s); ctx.translate(-cx, -cy); ctx.globalAlpha *= st.a; };
 
 export const NEW = {
+  // ---- a shape that turns into another: a messy form that settles into the thing the scene is about --------------------------------------------------
+  morph(ctx, S) {
+    const { R, th, p, lt } = S; const a = shape(p.from || 'blob'), b = shape(p.to || 'star'), t0 = isFinite(evT(S, 'morph')) ? evT(S, 'morph') : 0.6, k = ease.snap(clamp((lt - t0) / 0.95)), wob = (1 - k) * 0.06;
+    const pts = morphPts(a, b, k).map(([x, y], i) => [x + Math.sin(lt * 2.3 + i * 0.27) * wob, y + Math.cos(lt * 1.9 + i * 0.33) * wob]), r = Math.min(R.w, R.h) * 0.4, cx = R.x + R.w / 2, cy = R.y + R.h / 2, rt = (1 - k) * -0.45 + Math.sin(lt * 0.7) * 0.03;
+    const path = (dx, dy) => { ctx.beginPath(); pts.forEach(([x, y], i) => { const X = cx + dx + (x * Math.cos(rt) - y * Math.sin(rt)) * r, Y = cy + dy + (x * Math.sin(rt) + y * Math.cos(rt)) * r; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); };
+    ctx.save(); ctx.lineJoin = 'round'; path(r * 0.07, r * 0.09); ctx.fillStyle = th.name === 'black' ? 'rgba(0,0,0,0.45)' : 'rgba(20,20,19,0.22)'; ctx.fill(); path(0, 0); ctx.fillStyle = th.accentDisplay; ctx.fill(); ctx.strokeStyle = th.ink; ctx.lineWidth = 7; ctx.stroke();
+    const u = clamp((lt - t0 - 0.95) / 0.8); if (u > 0 && u < 1) { ctx.globalAlpha = 1 - u; ctx.strokeStyle = th.accentDisplay; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r * (1.05 + 0.5 * ease.out(u)), 0, 7); ctx.stroke(); } ctx.restore();
+  },
+
   // ---- overlapping tilted picture cards, each arriving its own way -------------------------------------------------------------------------
   collage(ctx, S) {
     const { R, th, p, lt, A } = S; const ST = ['swing', 'drop', 'pop', 'float'];
@@ -28,7 +38,8 @@ export const NEW = {
 
   // ---- timeline: a line that draws itself, nodes that pop on words, a counter riding the head ------------------------------------------------
   timeline(ctx, S) {
-    const { R, th, p, lt } = S; const y = R.y + R.h * 0.56, x0 = R.x + 50, x1 = R.x + R.w - 50; const t0 = isFinite(evT(S, 'run')) ? evT(S, 'run') : 0.2, dur = p.dur || 2.4; const k = P(lt, t0, dur, ease.inOut);
+    const { R, th, p, lt } = S; const y = R.y + R.h * 0.56, x0 = R.x + 50, x1 = R.x + R.w - 50; const t0 = isFinite(evT(S, 'run')) ? Math.max(evT(S, 'run'), isFinite(evT(S, 'node', 0)) ? evT(S, 'node', 0) : 0) : 0.2, // the line starts as the first node lands
+     dur = p.dur || 2.4; const k = P(lt, t0, dur, ease.inOut);
     ctx.lineCap = 'round'; ctx.strokeStyle = th.border; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
     ctx.strokeStyle = th.accent; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(lerp(x0, x1, k), y); ctx.stroke();
     p.nodes.forEach((n, i) => { const nx = lerp(x0, x1, n.k), pt = isFinite(evT(S, 'node', i)) ? evT(S, 'node', i) : t0 + n.k * dur, q = ease.back(clamp((lt - pt) / 0.3)); if (q <= 0) return;

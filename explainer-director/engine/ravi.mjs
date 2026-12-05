@@ -136,14 +136,22 @@ function drawHead(g, F) {
 
 // ---- hands ----------------------------------------------------------------------------------------------------------------------------
 function capsule(g, x0, y0, x1, y1, w, col, edge) { g.lineCap = 'round'; g.strokeStyle = edge; g.lineWidth = w + 6; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(255,225,170,0.35)'; g.lineWidth = 4; g.beginPath(); g.moveTo(x0 - w * 0.2, y0 - 2); g.lineTo(x1 - w * 0.2, y1 + 1); g.stroke(); }
+// A finger is three phalanges. Closing it bends the knuckle, then the middle and tip joints in turn; seen from the front a bent phalanx is shorter by cos(its angle), so the finger
+// shortens and folds onto the palm instead of shrinking in one piece. Opening and closing are continuous, which is what makes a hand close around an object.
+function finger(g, x, base, ang, L, w, e) {
+  const c = 1 - e, th = [c * 1.2, c * 1.7, c * 1.0], ls = [0.46, 0.32, 0.22]; let X = x, Y = base, phi = 0; const pts = [[X, Y]];
+  th.forEach((q, k) => { phi += q; const len = L * ls[k] * Math.max(0.14, Math.cos(phi)); X += Math.sin(ang) * len; Y -= Math.cos(ang) * len; pts.push([X, Y]); });
+  for (let k = 0; k < 3; k++) capsule(g, pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], w * (1 - 0.08 * k), SK.base, SK.deep);
+  g.strokeStyle = 'rgba(100,50,20,0.45)'; g.lineWidth = 2; g.lineCap = 'round'; for (let k = 1; k < 3; k++) { const [px, py] = pts[k]; g.beginPath(); g.moveTo(px - w * 0.28, py); g.lineTo(px + w * 0.28, py); g.stroke(); } // the two creases
+}
 function hand(g, H) {
   const fw = [20, 21, 19, 16], fl = [64, 72, 66, 50], base = -78;
-  for (let i = 0; i < 4; i++) { const e = H.ext[i + 1]; if (e < 0.1) continue; const x = -27 + i * 18, ang = (i - 1.5) * H.spread * 0.5, L = fl[i] * e; capsule(g, x, base + 6, x + Math.sin(ang) * L, base - Math.cos(ang) * L, fw[i], SK.base, SK.deep); }
+  for (let i = 0; i < 4; i++) { const e = H.ext[i + 1]; if (e > 0.97 && false) continue; const x = -27 + i * 18, ang = (i - 1.5) * H.spread * 0.5; if (e < 0.08) continue; finger(g, x, base + 6, ang, fl[i], fw[i], e); }
   g.fillStyle = SK.base; g.strokeStyle = SK.deep; g.lineWidth = 3.4; g.beginPath(); g.roundRect(-37, -88, 74, 96, 26); g.fill(); g.stroke();
   const pg = g.createLinearGradient(-37, 0, 37, 0); pg.addColorStop(0, 'rgba(255,225,170,0.25)'); pg.addColorStop(1, 'rgba(110,55,20,0.3)'); g.fillStyle = pg; g.beginPath(); g.roundRect(-37, -88, 74, 96, 26); g.fill();
-  for (let i = 0; i < 4; i++) { if (H.ext[i + 1] >= 0.1) continue; const x = -27 + i * 18; g.fillStyle = SK.base; g.strokeStyle = SK.deep; g.lineWidth = 3; g.beginPath(); g.roundRect(x - fw[i] / 2 - 1, -92, fw[i] + 2, 40, 10); g.fill(); g.stroke(); g.strokeStyle = 'rgba(100,50,20,0.5)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x - 6, -66); g.quadraticCurveTo(x, -62, x + 6, -66); g.stroke(); }
-  const te = H.ext[0]; const tx0 = 34, ty0 = -26, up = te > 0.7 && H.ext[1] < 0.1; const tx1 = up ? tx0 + 6 : tx0 + 22 * te + 6, ty1 = up ? ty0 - 82 : ty0 - 40 * te - 8;
-  capsule(g, tx0 - 2, ty0, tx1 - 2, ty1, up ? 27 : 21, SK.base, SK.deep);
+  for (let i = 0; i < 4; i++) { const c = 1 - H.ext[i + 1]; if (c < 0.55) continue; const x = -27 + i * 18, k = Math.min(1, (c - 0.55) / 0.45); g.save(); g.globalAlpha = k; g.fillStyle = SK.base; g.strokeStyle = SK.deep; g.lineWidth = 3; g.beginPath(); g.roundRect(x - fw[i] / 2 - 1, -92, fw[i] + 2, 40, 10); g.fill(); g.stroke(); g.strokeStyle = 'rgba(100,50,20,0.5)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(x - 6, -66); g.quadraticCurveTo(x, -62, x + 6, -66); g.stroke(); g.restore(); } // knuckles of a closed finger, fading in as it folds
+  const te = H.ext[0], up = te > 0.7 && H.ext[1] < 0.1, a1 = up ? 0.1 : 0.2 + 0.75 * te, flex = up ? 0 : (1 - te) * 0.9, L1 = up ? 44 : 30, L2 = up ? 40 : 28, w = up ? 27 : 21, x0 = 34, y0 = -26, x1 = x0 + Math.sin(a1) * L1, y1 = y0 - Math.cos(a1) * L1, a2 = a1 - flex;
+  capsule(g, x0 - 2, y0, x1 - 2, y1, w, SK.base, SK.deep); capsule(g, x1 - 2, y1, x1 - 2 + Math.sin(a2) * L2, y1 - Math.cos(a2) * L2, w * 0.92, SK.base, SK.deep); // thumb: two segments
 }
 
 // ---- arm: a two-bone sleeve (shoulder, elbow, wrist), a cuff that follows the forearm, a wrist that rotates, then the hand and its prop ---------
@@ -258,6 +266,10 @@ export function buildRavi(sb, tl, timing, FPS) {
         const w = ws[i]; if (!w) return; const d = g.d[side]; let tg = d || REST[side]; if (d) vis += w; let tx = tg.x, ty = tg.y, ta = tg.a;
         if (d && d.mv) { const u = clamp((t - g.t) / holdOf(g)), mv = d.mv; if (mv.k === 'lin') { const e = ease.snap(u); tx += mv.dx * e; ty += (mv.dy || 0) * e; ta += (mv.da || 0) * e; } else { const o = Math.sin(2 * Math.PI * mv.f * (t - g.t)); tx += mv.ax * o; ty += mv.ay * o; } }
         if (d && d.aim && g.anchor) { const q = loc(g.anchor), dx = q.x - tx, dy = q.y - ty; ta = clamp(Math.atan2(dx, -dy), -1.7, 1.7); if (d.prop) { /* the lens sits between the hand and the target */ } }
+        if (d) { // gesture phases: anticipation (the wrist drops and turns back), the stroke, an overshoot on landing, a hold that breathes
+          const P_ = g.d.prep ?? 0.45, u = (t - (g.t - P_)) / P_; if (u > 0 && u < 0.55) { const bump = Math.sin(Math.PI * (u / 0.55)); ty += 16 * bump; ta -= Math.sign(ta || 1) * 0.22 * bump; }
+          if (t >= g.t && t < g.t + 0.6) { const q = t - g.t; ty -= 12 * Math.exp(-q * 5) * Math.sin(q * 15); }
+          if (t >= g.t && t < g.t + holdOf(g)) { ty += Math.sin(2 * Math.PI * 1.1 * (t - g.t)) * 3.2; tx += Math.sin(2 * Math.PI * 0.7 * (t - g.t) + 1) * 2.2; } }
         x += tx * w; y += ty * w; a += ta * w; const H = HANDS[tg.hand] || HANDS.open; H.ext.forEach((v, k) => (ext[k] += v * w)); spread += H.spread * w; if (d && d.prop && w > pk) { pr = d.prop; pk = w; }
       });
       const S = arms[side]; S.x.step(x / tot, dt); S.y.step(y / tot, dt); S.a.step(a / tot, dt);
@@ -265,7 +277,10 @@ export function buildRavi(sb, tl, timing, FPS) {
       A[side] = { x: S.x.x, y: S.y.x, a: S.a.x, ext: S.ext, spread: S.spread, prop: pr, pk };
     }
     // face: the director's expression, or (V3/V4 films) the active gesture's own
-    let name = 'neutral'; for (const e of exprCues) if (e.t <= t) name = e.e; if (!exprCues.length && dom) name = dom.d.expr || 'neutral'; const X = EXPR[name] || E0;
+    let name = 'neutral', mix = null; for (const e of exprCues) if (e.t <= t) { name = e.e; mix = e.mix || null; } if (!exprCues.length && dom) name = dom.d.expr || 'neutral'; const X0 = EXPR[name] || E0; let X = X0;
+    if (mix && EXPR[mix.name]) { X = {}; for (const k of EXPR_KEYS) X[k] = X0[k] + (EXPR[mix.name][k] - X0[k]) * mix.w; name = `${name}+${mix.name}`; } // two expressions at once: smiling while skeptical, surprised while looking at something
+    const phase = !dom ? 'idle' : t < dom.t - 0.55 * (dom.d.prep ?? 0.45) ? 'anticipation' : t < dom.t ? 'stroke' : t < dom.t + 0.6 ? 'action' : t < dom.t + holdOf(dom) ? 'hold' : 'recovery';
+    const hi = plan.findIndex((g, i) => g.holds && ws[i] > 0.02), hold = hi >= 0 ? { k: ws[hi], id: plan[hi].holds, x: at.x + fl * A.L.x * at.scale, y: at.y + A.L.y * at.scale } : null; // where the held object should be: in his hand
     for (const n of EXPR_KEYS) sp[n].step(X[n], dt);
     const laugh = sp.laugh.x; if (keys.has(f)) { ctl.nod.v += 0.8; sp.brow.v += 2.2; if (dom) arms.L.y.v -= 60; } ctl.nod.step(laugh * 0.22 * Math.sin(t * 13) * 0.5, dt);
     // gaze: toward whatever the director says is interesting (a card that just arrived, the thing he points at), else the camera with small saccades
@@ -283,10 +298,10 @@ export function buildRavi(sb, tl, timing, FPS) {
     m.o += (v[0] * (v[0] > 0.2 ? gain : 1) - m.o) * k; m.w += (v[1] - m.w) * k; m.t += (v[2] - m.t) * k; const mo0 = sp.mo0.x + laugh * 0.28 * (0.5 + 0.5 * Math.sin(t * 13));
     if (f === blinkAt) { blink = 0; blinkAt = f + (R() < 0.15 ? 9 : 75 + Math.floor(R() * 90)); } let bl = 0; if (blink >= 0) { bl = Math.sin((blink / 5) * Math.PI); blink++; if (blink > 5) blink = -1; }
     const up = sp.brow.x * 11 + clamp(sp.surprise.x) * 16;
-    frames.push({ arms: A, front, expr: name, at, wmax: Math.max(0, ...ws), lean: ctl.lean.x, shrug: ctl.shrug.x, turn: ctl.turn.x, bl: up, br: up + sp.asym.x * 14,
+    frames.push({ arms: A, front, expr: name, phase, hold, at, wmax: Math.max(0, ...ws), lean: ctl.lean.x, shrug: ctl.shrug.x, turn: ctl.turn.x, bl: up, br: up + sp.asym.x * 14,
       brow: sp.brow.x, smile: sp.smile.x, worry: sp.worry.x, frown: sp.frown.x, surprise: clamp(sp.surprise.x), squint: clamp(sp.squint.x), droop: clamp(sp.droop.x), think: 0, gx: ctl.gx.x, gy: ctl.gy.x, tilt, nod: ctl.nod.x,
       mo: clamp(m.o + mo0), mw: m.w - mo0 * 0.9, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5, sway: Math.sin(t * 0.7) * 3 + ctl.wx.x, wrist: [A.L.x, A.L.y, A.R.x, A.R.y], w0: A.L.x, w1: A.L.y, w2: A.R.x, w3: A.R.y });
   }
-  return { plan, frames, draw: (ctx, f, th) => { const F = frames[Math.min(f, frames.length - 1)]; drawRavi(ctx, th, F, F.at); } };
+  return { plan, frames, state: (f) => frames[Math.min(Math.max(0, f), frames.length - 1)].hold, draw: (ctx, f, th) => { const F = frames[Math.min(f, frames.length - 1)]; drawRavi(ctx, th, F, F.at); } };
 }
 export { drawRavi };

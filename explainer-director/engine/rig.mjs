@@ -13,6 +13,7 @@ export function ik2(wx, wy) {
 export const HANDS = {
   point: { ext: [0.25, 1, 0, 0, 0], spread: 0 }, open: { ext: [0.85, 1, 1, 1, 1], spread: 0.1 }, palm: { ext: [0.9, 1, 1, 1, 1], spread: 0.38 }, stop: { ext: [0.7, 1, 1, 1, 1], spread: 0.02 },
   thumbs: { ext: [1, 0, 0, 0, 0], spread: 0 }, fist: { ext: [0.2, 0, 0, 0, 0], spread: 0 }, claw: { ext: [0.6, 0.7, 0.75, 0.7, 0.6], spread: 0.7 }, chin: { ext: [0.15, 0.9, 0, 0, 0], spread: 0 },
+  grip: { ext: [0.45, 0.28, 0.28, 0.28, 0.3], spread: 0 }, pinch: { ext: [0.7, 0.55, 0.12, 0.12, 0.12], spread: 0.05 },
   c1: { ext: [0.2, 1, 0, 0, 0], spread: 0 }, c2: { ext: [0.1, 1, 1, 0, 0], spread: 0.25 }, c3: { ext: [0.1, 1, 1, 1, 0], spread: 0.2 }, c4: { ext: [0.1, 1, 1, 1, 1], spread: 0.15 }, c5: { ext: [1, 1, 1, 1, 1], spread: 0.3 },
 };
 export const REST = { L: { x: -320, y: 900, a: -0.1, hand: 'open' }, R: { x: 320, y: 900, a: 0.1, hand: 'open' } };
@@ -50,6 +51,7 @@ export const G = {
   stop:       { L: { x: -235, y: 250, a: -0.08, hand: 'stop' }, expr: 'serious', hold: 1.3, prep: 0.45 },
   think:      { L: { x: -190, y: 345, a: 0.62, hand: 'chin' }, body: { lean: 0.02 }, expr: 'thinking', hold: 1.7, prep: 0.55, front: true, gaze: [-0.7, -0.8] },
   magnify:    { L: { x: -290, y: 290, a: -0.9, hand: 'fist', prop: 'magnifier', aim: true }, body: { lean: -0.04, aim: true }, expr: 'curious', hold: 1.9, prep: 0.55 },
+  hold:       { L: { x: -255, y: 215, a: -0.2, hand: 'grip' }, body: { lean: -0.02 }, expr: 'smiling', hold: 2.8, prep: 0.6, holds: true },
   holdCard:   { L: { x: -285, y: 300, a: -0.35, hand: 'palm', prop: 'card' }, body: { lean: -0.02 }, expr: 'smiling', hold: 1.7, prep: 0.55 },
   none:       { body: {}, expr: null, hold: 0.8, prep: 0.2 },
 };

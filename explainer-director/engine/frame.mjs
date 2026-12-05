@@ -5,6 +5,7 @@ import { theme, FONT } from './theme.mjs';
 import { card } from './devices.mjs';
 import { allBlocks as DEV } from './blocks.mjs';
 import { enterState, exitState, idle } from './motion.mjs';
+import { drawSlab } from './solid.mjs';
 import { depthOf, SHADOWED, applyPlane, panFrom, focusAt, capture, shadowFor, blit, blitTilt } from './depth.mjs';
 
 const F = (w, s) => `${w} ${s}px Inter`;
@@ -94,7 +95,7 @@ const lerpRect = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: 
 // a block's rectangle at time t: its slot, then each `move` tweens it to a new slot (shared-element move: the same object grows into the next scene)
 function rectAt(b, t) { let r = b.rect, rot = b.rot; for (const m of b.moves) { if (t < m.t) break; const k = ease.snap(clamp((t - m.t) / m.dur)); r = lerpRect(r, m.rect, k); rot = lerp(rot, m.rot, k); } return { r, rot }; }
 
-export function makeFrame(tl, sb, A, hostDraw) {
+export function makeFrame(tl, sb, A, hostDraw, hostState) {
   const { L, scenes, blocks } = tl; const W = L.W, H = L.H; const V5 = !!sb.direct; CAPSCALE = (sb.captions && sb.captions.sizeScale) || 1; CAPY = (sb.captions && sb.captions.yOffset) || 0;
   const ths = { white: theme('white', sb.accent, sb.accent2), black: theme('black', sb.accent, sb.accent2), cream: theme('cream', sb.accent, sb.accent2) }; const pushT = scenes.filter((s) => s.in === 'push').map((s) => s.t0);
   const onColor = (th) => ({ ...th, ink: '#FFF8EE', accentDisplay: '#141413', accentText: '#141413', muted: 'rgba(255,248,238,0.82)' });
@@ -115,18 +116,21 @@ export function makeFrame(tl, sb, A, hostDraw) {
     const useDepth = V5 && !!sb.depth, mid = [W / 2, L.stage.y + L.stage.h / 2], fo0 = V5 && d && d.focus ? [d.focus.x, d.focus.y] : mid, fo = useDepth && d ? focusAt(d.path, t, fo0) : fo0, cam = { z: zc, pan: useDepth ? panFrom(fo, mid, zc) : [0, 0] }; if (useDepth && s.life) { cam.pan = [cam.pan[0] + Math.sin(t * 0.55) * 11, cam.pan[1] + Math.cos(t * 0.42) * 7]; } // an enriched scene keeps drifting
     const drawBlocks = (over) => {
       for (const b of blocks.filter((b) => !!b.over === over && t >= b.t0 - 0.001 && t < b.t1 + 0.3).sort((a, b) => a.z - b.z)) {
-        const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0, dl = b.delay || 0; const bth = ck > 0.5 && /^(hero|kinetic)$/.test(b.type) ? th : base; let alpha, tf = null;
+        const lt = t - b.t0, e0 = b.t0 < 0.01 ? 0.45 : 0, dl = b.delay || 0; const bth = ck > 0.5 && /^(hero|kinetic|morph)$/.test(b.type) ? th : base; let alpha, tf = null;
         if (b.enter || b.exit) { // V5 path: entrance and exit by role
           const en = enterState(b.enter || 'float', lt + e0 - dl), ed = b.exitD || 0.1, ek = clamp((t - (b.t1 - ed)) / ed); if (t > b.t1 + 0.02 && ek >= 1) continue; const ex = exitState(b.exit || 'fade', ek);
           alpha = lt + e0 < dl ? 0 : en.a * ex.a; tf = { dx: en.dx + ex.dx, dy: en.dy + ex.dy, rot: en.rot + ex.rot, s: en.s * ex.s, clip: en.clip, mask: en.mask };
         } else { const inK = ease.expo(clamp((lt + e0) / 0.42)); const outK = t > b.t1 - 0.08 ? clamp((t - (b.t1 - 0.08)) / 0.1) : 0; alpha = clamp((lt + e0) / 0.1) * (1 - outK); const px2 = pushT.some((p) => Math.abs(p - b.t0) < 0.01) ? (1 - inK) * 140 : pushT.some((p) => Math.abs(p - b.t1) < 0.01) ? -outK * 140 : 0; const sc = 0.97 + 0.03 * inK; tf = { dx: px2, dy: (1 - inK) * 16, rot: 0, s: sc, clip: 1, mask: null }; }
         if (alpha <= 0.002) continue;
         const { r: R, rot: br } = rectAt(b, t), id = idle(t, b.z + (b.id.length || 0)), sw = (b.float || ['collage', 'window', 'phone', 'shot'].includes(b.type)) && V5 ? id : { dy: 0, rot: 0 }, depth = depthOf(b);
-        ctx.save(); if (useDepth) applyPlane(ctx, cam, depth, mid, R, W); else { ctx.translate(fo[0], fo[1]); ctx.scale(zc, zc); ctx.translate(-fo[0], -fo[1]); }
+        const hd = tl.direction && tl.direction.holds && tl.direction.holds.find((h) => h.id === b.id), hs = hd && hostState ? hostState(fi ?? Math.round(t * 30)) : null, held = hs && hs.k > 0.01;
+        if (held) { const k = ease.snap(clamp(hs.k)), cx0 = R.x + R.w / 2, cy0 = R.y + R.h / 2; tf.dx += (hs.x - cx0) * k; tf.dy += (hs.y - R.h * 0.25 - 10 - cy0) * k; tf.s *= 1 + (0.5 - 1) * k; tf.rot += -0.1 * k; } // the object is in his hand: it follows the wrist, smaller, tilted
+        ctx.save(); if (useDepth && !held) applyPlane(ctx, cam, depth, mid, R, W); else if (!held) { ctx.translate(fo[0], fo[1]); ctx.scale(zc, zc); ctx.translate(-fo[0], -fo[1]); }
         const cx = R.x + R.w / 2, cy = R.y + R.h / 2; ctx.translate(cx + tf.dx, cy + tf.dy + sw.dy); ctx.rotate(br + tf.rot + sw.rot); ctx.scale(tf.s, tf.s); ctx.translate(-cx, -cy);
         if (tf.clip < 1) { ctx.beginPath(); if (tf.mask === 'left') ctx.rect(R.x - 60, R.y - 80, (R.w + 120) * tf.clip, R.h + 160); else if (tf.mask === 'top') ctx.rect(R.x - 60, R.y - 60, R.w + 120, (R.h + 120) * tf.clip); else ctx.rect(R.x - 60, R.y - 60, R.w + 120, R.h + 120); ctx.clip(); }
         const mkS = () => ({ pre: e0, lt, ltf: (fi ?? t * 30) / 30 - b.t0, R, th: bth, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A, t, b, par: useDepth ? [cam.pan[0] * (depth - 0.5), cam.pan[1] * (depth - 0.5)] : [0, 0] });
-        if (useDepth && SHADOWED.has(b.type)) { const cap = capture(R, 150, (g) => DEV[b.type](g, mkS())); shadowFor(ctx, cap, depth, bth, sb.lighting, alpha); if (b.persp) blitTilt(ctx, cap, R, b.persp, alpha); else blit(ctx, cap, alpha); }
+        if (useDepth && b.solid) { const cap = capture(R, 150, (g) => DEV[b.type](g, mkS())), sw2 = b.solid.sway || 0, ek = ease.expo(clamp((lt + e0 - dl) / 0.9)); ctx.globalAlpha = alpha; drawSlab(ctx, cap, R, { ...b.solid, rotY: b.solid.rotY + Math.sin(t * 0.8) * sw2 + (1 - ek) * 38, rotX: (b.solid.rotX || 0) + Math.cos(t * 0.6) * sw2 * 0.25 }, bth, (sb.lighting || {}).key); } // a real 3D object (CPU rasteriser, engine/solid.mjs)
+        else if (useDepth && SHADOWED.has(b.type)) { const cap = capture(R, 150, (g) => DEV[b.type](g, mkS())); shadowFor(ctx, cap, depth, bth, sb.lighting, alpha); if (b.persp) blitTilt(ctx, cap, R, b.persp, alpha); else blit(ctx, cap, alpha); }
         else { ctx.globalAlpha = alpha; DEV[b.type](ctx, mkS()); }
         ctx.restore();
       }

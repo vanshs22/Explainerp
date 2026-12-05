@@ -46,7 +46,7 @@ export function compile(sb, timing) {
     const t1 = b.until !== undefined ? at(b.until, si) : last.t1;
     const ev = (b.ev || []).map((e, k) => ({ ...e, t: at(e.at, si), i: e.i })).sort((a, b) => a.t - b.t);
     const stage = sb.style === 'host' || sb.direct ? s.compD.stage : undefined; const moves = (b.move || []).map((m) => ({ t: at(m.at, si), rect: m.rect ? { ...m.rect } : slotRect(m.slot, stage), rot: (m.rot ?? b.rot ?? 0) * Math.PI / 180, dur: m.dur || 0.55 })).sort((x, y) => x.t - y.t);
-    blocks.push({ id: b.id || `${s.id}_${bi}`, type: b.type, rect: slotRect(b.slot, stage), props: b.props || {}, t0, t1, ev, z: b.z ?? bi, rot: (b.rot || 0) * Math.PI / 180, over: !!b.over, moves, enter: b.enter, exit: b.exit, si, float: b.float, delay: b.delay, depth: b.depth, persp: b.persp });
+    blocks.push({ id: b.id || `${s.id}_${bi}`, type: b.type, rect: slotRect(b.slot, stage), props: b.props || {}, t0, t1, ev, z: b.z ?? bi, rot: (b.rot || 0) * Math.PI / 180, over: !!b.over, moves, enter: b.enter, exit: b.exit, si, float: b.float, delay: b.delay, depth: b.depth, persp: b.persp, solid: b.solid });
     if (t0 > s.t0 + 0.05 || bi === 0) sfx.push({ t: t0, kind: 'pop', gain: 0.5 });
     ev.forEach((e) => SFX[e.op] && sfx.push({ t: e.t, kind: SFX[e.op], gain: 0.45 }));
   }));

@@ -16,9 +16,12 @@ SFX2 = SFXDIR.parent / "sfx2"   # Freesound/Kenney CC0 files from the Barty-Bart
 WHOOSH = ["fs-786514-swoosh-v2", "fs-816262-broomstick-whoosh-3-quiet-okm1", "fs-683096-woosh", "fs-702773-swipe-wav"]
 MAP = {"click": ["click_001", "click_002", "click_003", "click_004", "click_005"], "pop": ["open_001", "open_002", "open_003", "select_001", "select_002"], "tick": ["tick_001", "tick_002", "tick_003"], "key": ["click_001", "click_002", "click_003", "click_004"],
        "thud": ["kenney-impact-impactsoft-heavy-000"], "ding": ["fs-571513-soft-notifications-bell-ding-d"], "whoosh": WHOOSH, "pen": ["scratch_001", "scratch_002", "scratch_003"]}
+SFX3 = SFXDIR.parent / "sfx3"   # CC0 clips from wyzowl/sfx-kit and Openverse, listed with source and licence in sfx3/catalog.json (tools/sfx_import.py)
+if (SFX3 / "catalog.json").exists():   # appended after the older variants, so whoosh:0..3 (one sound per transition type) keep their recordings
+    for _id, _m in sorted(json.load(open(SFX3 / "catalog.json"))["files"].items()): MAP.setdefault(_m["kind"], []).append(_id)
 _cache = {}
 def _load(name):
-    for d, ext in ((SFXDIR, "wav"), (SFX2, "ogg")):
+    for d, ext in ((SFXDIR, "wav"), (SFX2, "ogg"), (SFX3, "ogg")):
         f = d / f"{name}.{ext}"
         if f.exists():
             x, sr = sf.read(f); x = x if x.ndim == 1 else x.mean(1); x = np.interp(np.arange(int(len(x) * SR / sr)) / SR, np.arange(len(x)) / sr, x)[: int(2.0 * SR)]
@@ -147,8 +150,13 @@ def main(proj):
     elif mus and mus.get("mixkit"):
         mpath = pathlib.Path(__file__).resolve().parent.parent / "assets" / "music" / f"mixkit-{mus['mixkit']}.mp3"
         if not mpath.exists(): subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "music.py"), "fetch", str(mus["mixkit"])], check=False)
-    if mpath and mpath.exists():
-        m = pocket(load_music(mpath, n, mus.get("start", 0.0), (plan or {}).get('music', {}).get('fadeIn', 0.8), (plan or {}).get('music', {}).get('fadeOut', 2.5)))
+    comp = plan and plan['music'].get('source') == 'composed'
+    if comp: mpath = pathlib.Path('composed'); mus = {'gain': 10 ** (plan['music'].get('baseGainDb', 0) / 20)}
+    if comp or (mpath and mpath.exists()):
+        if comp:
+            from compose import compose; w = plan['music']['want']; m = compose(n / SR, w['mood'], w['energy'], w['brightness'], plan['music']['sections'], plan['music'].get('seed', 1)); fo = plan['music'].get('fadeOut', 2.6); m = m * np.minimum(1, np.arange(n)[::-1] / (fo * SR))[:, None]
+            m = pocket(m)
+        else: m = pocket(load_music(mpath, n, mus.get("start", 0.0), (plan or {}).get('music', {}).get('fadeIn', 0.8), (plan or {}).get('music', {}).get('fadeOut', 2.5)))
         # level: integrated loudness 17 LU under the voice, then ducked while someone speaks; V7: a gain curve per scene (section energy) and a deeper duck in dense scenes
         meter = pyln.Meter(SR); lv = meter.integrated_loudness(v); lm = meter.integrated_loudness(m); gcurve = np.zeros(n); xdb = np.zeros(n)
         if plan:
@@ -162,4 +170,4 @@ def main(proj):
     for nm, arr in (('voice', vstem), ('music', musb), ('sfx', sfxb)): sf.write(proj / f'stem_{nm}.wav', arr, SR)  # kept for the audio critic
     out = np.tanh(out * 1.1) * 0.95; sf.write(proj / "mix.wav", out, SR); print("mix.wav", round(n / SR, 1), "s")
 
-main(sys.argv[1])
+if __name__ == "__main__": main(sys.argv[1])

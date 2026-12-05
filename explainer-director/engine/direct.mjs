@@ -76,6 +76,7 @@ function classify(b, s, bi, nb) {
 }
 const EMO = { question: ['curious', 'thinking'], fun: ['laughing', 'excited'], bignum: ['surprised', 'excited'], frustration: ['frustrated', 'serious'], negation: ['serious', 'skeptical'], look: ['curious', 'thinking'], instruction: ['smiling', 'happy'], cta: ['happy', 'smiling'], positive: ['happy', 'excited'], intro: ['excited', 'happy'], explain: ['smiling', 'neutral', 'happy'] };
 const GES = { question: ['think', 'pointUp', 'shrug'], fun: ['excited', 'explainBoth', 'thumbs'], bignum: ['wow', 'point', 'bothUp', 'surprised'], frustration: ['frustrated', 'stop', 'shrug'], negation: ['stop', 'together', 'shrug', 'frustrated'], look: ['magnify', 'point', 'pointUp'], instruction: ['point', 'pointDown', 'confident'], cta: ['present', 'thumbs', 'pointDown'], positive: ['thumbs', 'spread', 'confident', 'explainR'], intro: ['explainBoth', 'bothUp', 'spread'], explain: ['explain', 'explainR', 'spread', 'explainBoth', 'confident', 'together'] };
+const MIX = { question: ['thinking', 0.45], fun: ['curious', 0.3], bignum: ['excited', 0.45], frustration: ['serious', 0.35], negation: ['skeptical', 0.5], look: ['thinking', 0.35], positive: ['excited', 0.25], intro: ['surprised', 0.3], explain: ['curious', 0.2], cta: ['excited', 0.2], instruction: ['curious', 0.25] }; // combined expressions per beat kind
 const FOCUS = ['shot', 'slider', 'collage', 'window', 'phone', 'repo', 'chat', 'code', 'receipt', 'stat', 'table', 'timeline', 'tiles', 'notify', 'chips', 'hero', 'kinetic'];
 
 // the point on screen a gesture or a glance should land on: an event's own target inside the block (a ring, a zoom), the pop-in item, or the block's centre
@@ -109,7 +110,7 @@ export function direct(sb, tl, timing) {
     beats.forEach((b, k) => {
       const kind = classify(b, s, k, nb); const em = EMO[kind]; const e = em[(info.beats.length + s.i) % em.length];
       // expression: changes on the beat, never twice inside 0.9 s, never the same one twice in a row
-      if (b.t0 - lastEt > 0.9 || k === 0) { const ee = e === lastE ? em[(em.indexOf(e) + 1) % em.length] : e; expr.push({ t: Math.max(0, b.t0 - 0.12), e: ee }); lastE = ee; lastEt = b.t0; nexp++; }
+      if (b.t0 - lastEt > 0.9 || k === 0) { const ee = e === lastE ? em[(em.indexOf(e) + 1) % em.length] : e, mx = MIX[kind]; expr.push({ t: Math.max(0, b.t0 - 0.12), e: ee, ...(mx && mx[0] !== ee ? { mix: { name: mx[0], w: mx[1] } } : {}) }); lastE = ee; lastEt = b.t0; nexp++; }
       const list = inList(b.t0); let g = null, why = kind, anchor = null;
       const stress = b.words.find((w) => w.key) || has(b, LEX.big) || has(b, LEX.neg) || has(b, LEX.instr) || b.w0, ts = Math.max(b.t0, (stress.t0 ?? b.t0) - 0.05);
       if (list) g = null;
@@ -126,7 +127,8 @@ export function direct(sb, tl, timing) {
     info.path = pts.length > 1 ? pts : null; scenes.push(info);
   });
   for (const o of sb.actingOverrides || []) { if (o.g) cues.push({ t: o.t, g: o.g, why: 'edit' }); if (o.e) expr.push({ t: o.t, e: o.e }); } // edits: 'make Ravi look surprised at 00:18'
+  const holds = []; for (const b of tl.blocks) if (b.type === 'phone' && b.over) { const t0 = Math.max(b.t0 + 1.0, tl.scenes[b.si].t1 - 3.0); for (let i = cues.length - 1; i >= 0; i--) if (cues[i].t > t0 - 0.8 && cues[i].t < t0 + 3.4) cues.splice(i, 1); cues.push({ t: t0, g: 'hold', hold: 3.2, holds: b.id, why: 'holds the phone up' }); holds.push({ id: b.id, t0, t1: t0 + 3.2 }); } // he picks the phone up and shows it
   if (sb.style !== 'host') { cues.length = 0; expr.length = 0; gaze.length = 0; } // a plain film has nobody to act
   expr.sort((a, b) => a.t - b.t); gaze.sort((a, b) => a.t0 - b.t0); cues.sort((a, b) => a.t - b.t);
-  return { cues, expr, gaze, scenes, stats: { cues: cues.length, expressions: new Set(expr.map((x) => x.e)).size, gestures: new Set(cues.map((c) => c.g)).size } };
+  return { cues, expr, gaze, scenes, holds, stats: { cues: cues.length, expressions: new Set(expr.map((x) => x.e)).size, gestures: new Set(cues.map((c) => c.g)).size } };
 }
