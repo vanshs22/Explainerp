@@ -52,7 +52,7 @@ export function analyze(sc, i, n, ctx) {
 function headline(f) { const cs = f.content; if (!cs.length) return { head: f.tk.slice(0, 2).join(' '), rest: f.tk.slice(2).join(' '), k: 0 }; const w = keyWord(cs), art = w.k > 0 && /^(a|an|the)$/i.test(norm(f.tk[w.k - 1])) ? w.k - 1 : w.k;
   return { head: f.tk.slice(art, w.k + 1).join(' ').replace(/[,.;:!?]+$/, ''), rest: clause(f.tk), k: w.k }; }
 // the sentence as a support line: whole if short, else cut at a comma inside nine words, else at nine words minus any dangling "the / so / of", with an ellipsis
-function clause(tk) { const at = tk.findIndex((w, k) => k >= 2 && k < 9 && /[,;:]$/.test(w)); let n = at >= 0 ? at + 1 : tk.length <= 9 ? tk.length : 9, cut = n < tk.length; while (n > 3 && STOP.has(norm(tk[n - 1]))) { n--; cut = true; } return tk.slice(0, n).join(' ').replace(/[,.;:!?]+$/, '') + (cut && !/[.!?]$/.test(tk[n - 1] || '') ? '…' : ''); }
+function clause(tk) { const at = tk.findIndex((w, k) => k >= 2 && k < 14 && /[,;:]$/.test(w)); let n = at >= 0 ? at + 1 : tk.length <= 14 ? tk.length : 14, cut = n < tk.length; while (n > 3 && STOP.has(norm(tk[n - 1]))) { n--; cut = true; } return tk.slice(0, n).join(' ').replace(/[,.;:!?]+$/, '') + (cut && !/[.!?]$/.test(tk[n - 1] || '') ? '…' : ''); }
 // centre a scene's blocks vertically in its stage so a short composition does not hang from the top
 export function centre(blocks, S) { const sl = blocks.filter((b) => Array.isArray(b.slot)); if (!sl.length) return blocks; const y0 = Math.min(...sl.map((b) => b.slot[1])), y1 = Math.max(...sl.map((b) => b.slot[1] + b.slot[3])), sh = Math.round((S.h - (y1 - y0)) / 2 - y0); if (sh < 24) return blocks; const d = Math.min(sh, Math.round(S.h * 0.3)); sl.forEach((b) => (b.slot = [b.slot[0], b.slot[1] + d, b.slot[2], b.slot[3]])); return blocks; }
 
@@ -167,13 +167,13 @@ export const PATTERNS = {
     rel: (f) => { const I = iconsIn(f); return I.length >= 2 ? 6.1 : I.length === 1 ? 5.6 : 0; }, why: 'the sentence names things, so each one gets a real picture that pops on its word',
     build(f, c, S) { const I = iconsIn(f).slice(0, 3), ev = I.map((q, i) => ({ at: atWord(f.tk, q.k), op: 'item', i })), used = new Set(I.map((q) => q.k)), hw = keyWord(f.content, used);
       if (!hw) return [{ type: 'bigicon', slot: [0, 0, S.w, Math.min(S.h, 900)], props: { items: I.map((q) => ({ t: cap(q.w), icon: q.icon })) }, ev }];
-      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, f.tk, hw.k, 0); return [K(a, [{ t: cap(hw.w), role: 'keyword', size: sz(S, 150) }], hev), { type: 'bigicon', slot: b, props: { items: I.map((q) => ({ t: cap(q.w), icon: q.icon })) }, ev }]; } },
+      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, f.tk, c.i === 0 ? 0 : hw.k, 0); return [K(a, [{ t: cap(hw.w), role: 'keyword', size: sz(S, 150) }], hev), { type: 'bigicon', slot: b, props: { items: I.map((q) => ({ t: cap(q.w), icon: q.icon })) }, ev }]; } },
   cause_effect: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 800,
     rel: (f) => (causal(f) ? 7.3 : 0), why: 'a cause and what it leads to: two linked steps that light in order',
     build(f, c, S) { const { cut, parts } = causal(f), tk = f.tk, nodes = parts.map((ix) => { const ws = content(ix.map((k) => tk[k])), ic = ws.map((x) => iconFor(x.w)).find(Boolean); return { ix, t: cap(ws.slice(0, 4).map((x) => x.w).join(' ') || tk[ix[0]]), icon: ic || 'circle-dot' }; });
       const used = new Set(nodes.flatMap((n) => n.ix)), kw = keyWord(f.content.filter((x) => x.w.length > 3)), fl = { type: 'flow', props: { nodes: nodes.map(({ t, icon }) => ({ t, icon })) }, ev: nodes.map((n, i) => ({ at: atWord(tk, n.ix[0]), op: 'node', i })) };
       if (!kw) return [{ ...fl, slot: [0, 0, S.w, Math.min(S.h, 1000)] }];
-      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, tk, kw.k, 0); return [K(a, [{ t: cap(kw.w), role: 'keyword', size: sz(S, 150) }], hev), { ...fl, slot: b }]; } },
+      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, tk, c.i === 0 ? 0 : kw.k, 0); return [K(a, [{ t: cap(kw.w), role: 'keyword', size: sz(S, 150) }], hev), { ...fl, slot: b }]; } },
   evidence_shot: { cost: 1, evidence: 1, comps: ['stack', 'hero'], h: 700,
     rel: (f, c) => (imageAsset(c, ['shot', 'hero', 'readme0', 'before']) && !c.used.has('evidence_shot') ? 5 : 0), why: 'show the real thing',
     build(f, c, S) { const src = imageAsset(c, ['shot', 'hero', 'readme0', 'before']), cs = f.content, ev = cs.slice(0, 3).map((x, i) => ({ at: atWord(f.tk, x.k), op: 'zoom', z: 1.5 + i * 0.2, fx: [0.3, 0.7, 0.5][i], fy: [0.4, 0.3, 0.7][i] })); return [{ type: 'shot', slot: [0, 0, S.w, Math.min(S.h, 900)], props: { src, badge: cap(cs[0] ? cs[0].w : 'Look'), tag: c.assetTag || '' }, ev }]; } },

@@ -15,6 +15,7 @@ CTA = re.compile(r"\b(try|follow|star|comment|tell me|let me know|subscribe|shar
 FILLER = re.compile(r"\b(really|very|just|actually|basically|literally|simply|quite|kind of|sort of|a lot of|amazing|incredible|awesome|game.?changer)\b", re.I)
 SUPER = re.compile(r"\b(best|fastest|greatest|only one|number one|never fails|always|perfect|unbeatable|revolutionary)\b", re.I)
 TTS_RISK = re.compile(r"(https?://|www\.|[()\[\]{}<>@#%$&*_=+/\\|~^])|\b[A-Z]{4,}\b|\d")
+LEXWORDS = set(re.findall(r"\b([a-z]+):\s*'", open(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', '..', 'engine', 'lexicon.mjs')).read().split('export const LEX = {')[1].split('};')[0]))  # words the director can draw
 SENT = re.compile(r"(?<=[.!?])\s+")
 
 def run(proj):
@@ -25,12 +26,12 @@ def run(proj):
     pts += 30 if 6 <= fw <= 18 else (15 if fw <= 22 else 0)
     pts += 25 if not GREET.search(first) else 0
     pts += 25 if sn else (10 if HOOKPOW.search(first) else 0)
-    pts += 20 if HOOKPOW.search(first) else 0
+    pts += 20 if (HOOKPOW.search(first) or (d['kind'] == 'explainer' and 6 <= fw <= 18 and not GREET.search(first))) else 0  # a teaching hook names its subject plainly; no pitch word needed
     dims.append(Dim("hook", pts, 14, f"{fw} words, number={'yes' if sn else 'no'}, greeting={'yes' if GREET.search(first) else 'no'}", "first sentence must promise something in 8-16 words with a number or a strong word and no greeting",
         f"scene {sc[0]['id']}: rewrite as [promise] + [hard number] in 8-16 words, no greeting, e.g. 'N things that ... for free'.", blocker=pts < 50))
     # 2 specificity
-    nums = len(spoken_numbers(text)); caps = len([w for s in sc for w in re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][a-z]+[A-Za-z]*", s["say"])]); spec = (nums * 2 + caps) / max(1, nw) * 100
-    dims.append(Dim("specificity", atleast(spec, 6, 1.5), 10, f"{nums} numbers, {caps} proper names, {spec:.1f} per 100 words", "numbers and names make claims believable", "add a hard number or a named thing to the vaguest scenes (replace 'fast' with 'in 3 seconds', 'a tool' with its name)."))
+    nums = len(spoken_numbers(text)); things = len([w for w in words if w.lower() in LEXWORDS]) if d['kind'] == 'explainer' else 0; caps = len([w for s in sc for w in re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][a-z]+[A-Za-z]*", s["say"])]); spec = (nums * 2 + caps + things * 0.5) / max(1, nw) * 100
+    dims.append(Dim("specificity", atleast(spec, 6, 1.5), 10, f"{nums} numbers, {caps} proper names" + (f", {things} concrete things" if things else "") + f", {spec:.1f} per 100 words", "numbers and names make claims believable", "add a hard number or a named thing to the vaguest scenes (replace 'fast' with 'in 3 seconds', 'a tool' with its name)."))
     # 3 clarity
     sents = [x for x in SENT.split(text) if x.strip()]; sl = [len(re.findall(r"[A-Za-z']+", x)) for x in sents]; avg = st.mean(sl); mx = max(sl); fk = fk_grade(text, sents); long_w = len([w for w in words if syl(w) >= 4]) / nw * 100
     c = (band(avg, 8, 15, 4, 24) * 0.35 + atmost(mx, 20, 32) * 0.25 + atmost(fk, 7, 12) * 0.25 + atmost(long_w, 6, 14) * 0.15)
@@ -46,7 +47,7 @@ def run(proj):
       miss = [k for k, v in has.items() if not v]; dims.append(Dim("structure", 100 * (len(has) - len(miss)) / len(has), 14, "missing: " + (", ".join(miss) or "nothing"), "hook, proof (numbers), steps, catch, call to action, 3+ sections", "add: " + ", ".join(miss) + "."))
     # 5 pacing
     dur = (d["tm"] or {}).get("scenes", [{}])[-1].get("speech_t1") or nw / 3.1; wps = nw / dur; per = [len(re.findall(r"[A-Za-z']+", s["say"])) for s in sc]; cv = st.pstdev(per) / st.mean(per)
-    p = band(wps, 2.9, 3.5, 2.2, 4.2) * 0.4 + band(dur, 40, 62, 25, 80) * 0.3 + atmost(max(per), 20, 32) * 0.15 + atmost(cv, 0.45, 0.9) * 0.15
+    p = band(wps, 2.9, 3.5, 2.2, 4.2) * 0.4 + band(dur, 25 if d['kind'] == 'explainer' else 40, 62, 15 if d['kind'] == 'explainer' else 25, 80) * 0.3 + atmost(max(per), 20, 32) * 0.15 + atmost(cv, 0.45, 0.9) * 0.15
     dims.append(Dim("pacing", p, 10, f"{wps:.2f} words/s, {dur:.0f} s, scene words {min(per)}-{max(per)}", "3.0-3.5 words/s, 40-62 s, 6-20 words per scene", "trim scenes over 20 words or merge scenes under 5; aim for 45-60 s."))
     # 6 honesty
     r = d["research"] or {}; known = set()
@@ -69,7 +70,7 @@ def run(proj):
     dims.append(Dim("repetition", atmost(rep, 1, 6) * 0.4 + atmost(ms, 3, 6) * 0.3 + atmost(fill, 2, 8) * 0.3, 6, f"{rep} repeated phrases, most common opener x{ms}, {fill} filler words", "no repeated phrasing, varied openers, no filler", "reword repeated phrases/openers; delete filler: " + ", ".join(sorted(set(m.lower() for m in FILLER.findall(text)))[:6]) + "."))
     # 8 cta + callback
     last2 = " ".join(s["say"] for s in sc[-2:]); hookw = set(w.lower() for w in re.findall(r"[A-Za-z']{5,}", first)); echo = bool(hookw & set(w.lower() for w in re.findall(r"[A-Za-z']{5,}", last2)))
-    dims.append(Dim("cta + callback", (60 if CTA.search(last2) else 0) + (40 if echo else 15), 6, f"cta={'yes' if CTA.search(last2) else 'no'}, echoes the hook={'yes' if echo else 'no'}", "one clear ask, and the last line echoes the first", "end with one ask ('tell me what you'd build') and reuse a hook word in the last two scenes."))
+    dims.append(Dim("cta + callback" if d["kind"] == "promo" else "callback", ((60 if CTA.search(last2) else 0) + (40 if echo else 15)) if d["kind"] == "promo" else (100 if echo else 70), 6, f"cta={'yes' if CTA.search(last2) else 'no'}, echoes the hook={'yes' if echo else 'no'}", "one clear ask, and the last line echoes the first", "end with one ask ('tell me what you'd build') and reuse a hook word in the last two scenes."))
     # 9 voice-ability
     risk = sorted(set(m.group(0) for s in sc for m in TTS_RISK.finditer(s["say"]))); dims.append(Dim("voice-ability", atmost(len(risk), 0, 5), 6, "risky tokens: " + (", ".join(risk) or "none"), "write numbers as spoken, no symbols, urls or ALLCAPS", "spell out or rephrase: " + ", ".join(risk) + "."))
     # 10 loops and bridges

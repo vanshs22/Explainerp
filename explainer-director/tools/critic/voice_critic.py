@@ -42,11 +42,12 @@ def run(proj):
     mixf = P / "mix_norm.wav" if (P / "mix_norm.wav").exists() else P / "mix.wav"
     if mixf.exists():
         import pyloudnorm as pl
-        z, zs = sf.read(mixf); z = z if z.ndim == 1 else z.mean(1); meter = pl.Meter(zs); lufs = meter.integrated_loudness(z); peak = 20 * np.log10(np.abs(z).max() + 1e-9)
+        z, zs = sf.read(mixf); z2 = z; z = z if z.ndim == 1 else z.mean(1); meter = pl.Meter(zs); lufs = meter.integrated_loudness(z2);  # BS.1770 sums the channels' power; a mono mean of a wide mix reads about 3 LU low
+        peak = 20 * np.log10(np.abs(z).max() + 1e-9)
         sil = np.zeros(len(z), bool); pad = int(0.12 * zs)
         for s in sc:
             for w in s["words"]: sil[max(0, int(w["t0"] * zs) - pad): int(w["t1"] * zs) + pad] = True
-        rms = lambda a: float(np.sqrt((a ** 2).mean()) + 1e-9); sp = rms(z[sil]); free = ~sil; free[:int(zs * 0.1)] = False
+        rms = lambda a: float(np.sqrt((a ** 2).mean()) + 1e-9); sp = rms(z[sil]); free = ~sil; free[:int(zs * 0.8)] = False; free[-int(zs * 3):] = False  # the opening and the fade-out are arrangement, not gaps between words
         gp = rms(z[free]) if free.sum() > zs * 0.5 else sp * 0.1; ratio = 20 * np.log10(gp / sp)
         dims.append(Dim("loudness", band(lufs, -15.5, -13, -20, -9) * 0.6 + atmost(peak, -1.0, 0.0) * 0.4, 14, f"{lufs:.1f} LUFS integrated, sample peak {peak:.1f} dBFS", "-16..-13 LUFS, peak below -1 dB", "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."))
         dims.append(Dim("music under voice", band(ratio, -22, -12, -36, -4), 8, f"gaps are {ratio:.1f} dB vs speech", "bed 12-22 dB below the voice (bed + sfx in gaps)", "lower `music()` gain in mix.py or the sfx gain."))

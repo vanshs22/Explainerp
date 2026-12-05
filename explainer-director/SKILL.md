@@ -63,7 +63,8 @@ Stages: script, storyboard, frames (OCR), voice (Whisper), motion, direction, re
 - The edit parser is rule based. Edits that touch the host's acting re-render a few scenes; style edits (font, colour, background) re-render all of them.
 - Automatic fixes beyond audio are unit-tested, not exercised on real findings. The motion critic's event-sync check can read a line that is already drawing as a late event.
 - Visual reviews are written by the coding agent, not a person. Scores of 8 mean good, not perfect.
-- Music from `assets/music` (Mixkit) is fetched at run time and never redistributed.
+- Music: the plan composes its own bed (`tools/compose.py`) unless stock tracks are present. Stock tracks (Mixkit) are not redistributable: fetch with `python3 tools/music.py fetch <id>`, then `python3 tools/music_index.py` to measure them; the plan then prefers a track that scores 0.42 or better.
+- A script with few concrete things and no numbers or sequences uses few device types (a demo about sourdough used three); the critics report it as low variety. Write more concrete things and steps.
 
 ## Files
 `engine/` draw and direction code, `tools/` pipeline, critics and importers, `fonts/`, `assets/` (CC0 effects), `docs/` (V7.md is the workflow reference, CRITICS.md, STORYBOARD.md, DIRECTOR.md, HOST.md), `examples/` (a script with no repository: `sourdough.txt`), `projects/` (two benchmark films with their reviews), `LICENSES.md`.
