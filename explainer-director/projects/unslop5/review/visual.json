@@ -1,0 +1,86 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg and stills of s2, s5, s6, s10 after the polish fixes (V5 direction)",
+ "mute_test": {
+  "followable": true
+ },
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "two tilted cards (before, after peeking behind) with the purple ring, counter below; collage arrives staggered"
+  },
+  "s2": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card plus a timeline whose counter rides the head; lower third is airy"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "a lens travels over the screenshot and names each slop sign; 'The audit' box under it"
+  },
+  "s4": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "colour-block scene: huge white headline, small product card, host peeks in the corner"
+  },
+  "s4b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "nine tiles light up with a segmented counter under them"
+  },
+  "s5": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "full-bleed slider with rings and a hand-lettered note; host only peeks at the bottom edge, lower fifth is bare"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "ONE LINE slams in an accent box above the terminal"
+  },
+  "s6b": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "chat window with typed command and reply; half the window is empty"
+  },
+  "s7": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "keyword box over a 2x2 tile grid of the runtimes"
+  },
+  "s8": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "phone mockup with notification banners; tight right column"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "comparison table with marks and a permission prompt; stack is dense"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "huge licence line and a profile card with the credit pill"
+  },
+  "s11": {
+   "composition": 9,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "host close-up with three kinetic call-to-action lines"
+  }
+ }
+}

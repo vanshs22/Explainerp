@@ -1,0 +1,44 @@
+{
+ "repo": "heydamir/unslop",
+ "url": "https://github.com/heydamir/unslop",
+ "source": "api.github.com",
+ "fetched": "2026-12-03",
+ "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+ "owner": "heydamir",
+ "owner_type": "User",
+ "stars": 25587,
+ "forks": 1648,
+ "open_issues": 31,
+ "watchers": 42,
+ "created": "2026-10-29",
+ "age_days": 35,
+ "stars_per_day": 731,
+ "pushed": "2026-11-15",
+ "license": "CC BY 4.0",
+ "language": "JavaScript",
+ "topics": [],
+ "homepage": null,
+ "commits_weekly": [],
+ "star_history": [],
+ "files": [
+  "README.md",
+  "skills/unslop/SKILL.md",
+  "examples/"
+ ],
+ "readme_images": [
+  "skills/unslop/references/refs/story-dashboard-frames.webp"
+ ],
+ "contributors": [],
+ "readme_headings": [
+  "Install",
+  "Use",
+  "What it does",
+  "Hire the unslopper",
+  "License"
+ ],
+ "readme_code": [
+  "claude plugin install unslop --marketplace heydamir/unslop",
+  "/unslop this dashboard"
+ ],
+ "readme_excerpt": "unslop is a skill for Claude Code, Codex and Google Antigravity that turns vibecoded, AI-looking UI into a designed interface with its own character."
+}

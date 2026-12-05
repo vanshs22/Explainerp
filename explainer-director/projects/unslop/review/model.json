@@ -1,0 +1,947 @@
+{
+ "style": "host",
+ "theme": "cream",
+ "accent": "#E8481C",
+ "palette": "ember",
+ "duration": 60.007,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+   "t0": 0,
+   "t1": 6.035,
+   "speech_t1": 5.895,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "stars",
+    "purple"
+   ],
+   "host": null,
+   "label": "// 00 · the tell"
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called unslop, and it got there in just thirty five days.",
+   "t0": 6.035,
+   "t1": 9.631,
+   "speech_t1": 9.491,
+   "nwords": 12,
+   "in": null,
+   "tone": null,
+   "key": [
+    "unslop"
+   ],
+   "host": null,
+   "label": "// 01 · the repo"
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing.",
+   "t0": 9.631,
+   "t1": 16.707,
+   "speech_t1": 16.407,
+   "nwords": 18,
+   "in": "dots",
+   "tone": null,
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "spacing"
+   ],
+   "host": null,
+   "label": "// 02 · the audit"
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "say": "Then it picks a direction from your product.",
+   "t0": 16.707,
+   "t1": 19.045,
+   "speech_t1": 18.745,
+   "nwords": 8,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "direction",
+    "product"
+   ],
+   "host": null,
+   "label": "// 03 · direction"
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.",
+   "t0": 19.045,
+   "t1": 25.039,
+   "speech_t1": 24.899,
+   "nwords": 13,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 04 · nine passes"
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear.",
+   "t0": 25.039,
+   "t1": 30.378,
+   "speech_t1": 30.078,
+   "nwords": 14,
+   "in": "push",
+   "tone": null,
+   "key": [
+    "purple",
+    "glow"
+   ],
+   "host": null,
+   "label": "// 05 · before / after"
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "say": "Install it with one line in Claude Code,",
+   "t0": 30.378,
+   "t1": 32.886,
+   "speech_t1": 32.586,
+   "nwords": 8,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "install"
+   ],
+   "host": null,
+   "label": "// 06 · install"
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "say": "then type slash unslop and point it at your screen.",
+   "t0": 32.886,
+   "t1": 35.683,
+   "speech_t1": 35.543,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [
+    "slash",
+    "screen"
+   ],
+   "host": null,
+   "label": "// 07 · run it"
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link.",
+   "t0": 35.683,
+   "t1": 41.058,
+   "speech_t1": 40.918,
+   "nwords": 20,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 08 · where it runs"
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post.",
+   "t0": 41.058,
+   "t1": 45.604,
+   "speech_t1": 45.464,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "video"
+   ],
+   "host": null,
+   "label": "// 09 · story video"
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything.",
+   "t0": 45.604,
+   "t1": 51.156,
+   "speech_t1": 50.856,
+   "nwords": 19,
+   "in": "wipe",
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 10 · the catch"
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "And the license is CC BY, so credit Damir if you remix it.",
+   "t0": 51.156,
+   "t1": 55.009,
+   "speech_t1": 54.709,
+   "nwords": 13,
+   "in": "push",
+   "tone": null,
+   "key": [
+    "license",
+    "credit"
+   ],
+   "host": null,
+   "label": "// 11 · license"
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "t0": 55.009,
+   "t1": 61.107,
+   "speech_t1": 60.007,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 12 · your turn"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "slider",
+   "t0": 0,
+   "t1": 6.035,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 880
+   },
+   "text": "before | after | vibecoded | designed",
+   "numbers": [
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "ring",
+     "t": 2.985
+    },
+    {
+     "op": "ring",
+     "t": 4.035
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 6.035,
+   "t1": 9.631,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 880
+   },
+   "text": "avatar | heydamir | unslop | A Claude skill that turns vibecoded, AI-looking UI into a designed interface. | JavaScript | CC BY | 35 days old",
+   "numbers": [
+    25587,
+    1648,
+    731
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 6.1203
+    },
+    {
+     "op": "ring",
+     "t": 7.6953
+    },
+    {
+     "op": "rate",
+     "t": 8.1703
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_0",
+   "type": "shot",
+   "t0": 9.631,
+   "t1": 16.707,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 880
+   },
+   "text": "before | The *audit* | the repo's own example",
+   "numbers": [],
+   "assets": [
+    "before"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 11.8913
+    },
+    {
+     "op": "zoom",
+     "t": 12.8363
+    },
+    {
+     "op": "zoom",
+     "t": 13.3113
+    },
+    {
+     "op": "zoom",
+     "t": 14.4363
+    },
+    {
+     "op": "zoom",
+     "t": 15.3113
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s4_0",
+   "type": "hero",
+   "t0": 16.707,
+   "t1": 19.045,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 600
+   },
+   "text": "A *direction* | from your *product*",
+   "numbers": [
+    110,
+    2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 16.892300000000002,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 17.9923,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_0",
+   "type": "hero",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 190
+   },
+   "text": "*Nine* passes",
+   "numbers": [
+    112
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 19.045,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_1",
+   "type": "tiles",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 650
+   },
+   "text": "Spacing | ruler | Color | palette | Icons | shapes | Copy | message-square | Type | type | Layout | layout-dashboard | Details | zoom-in | Visuals | image | Motion | play",
+   "numbers": [
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 20.480300000000003,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 21.0503,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 21.485300000000002,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 22.0853,
+     "i": 3
+    },
+    {
+     "op": "pop",
+     "t": 22.4953,
+     "i": 4
+    },
+    {
+     "op": "pop",
+     "t": 22.875300000000003,
+     "i": 5
+    },
+    {
+     "op": "pop",
+     "t": 23.355300000000003,
+     "i": 6
+    },
+    {
+     "op": "pop",
+     "t": 23.855300000000003,
+     "i": 7
+    },
+    {
+     "op": "pop",
+     "t": 24.255300000000002,
+     "i": 8
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s5_0",
+   "type": "slider",
+   "t0": 25.039,
+   "t1": 30.378,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 880
+   },
+   "text": "before | after | vibecoded | unslopped | the repo's own example",
+   "numbers": [
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "ring",
+     "t": 25.2493
+    },
+    {
+     "op": "ring",
+     "t": 26.099300000000003
+    },
+    {
+     "op": "ring",
+     "t": 26.799300000000002
+    },
+    {
+     "op": "reveal",
+     "t": 27.6993
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_0",
+   "type": "hero",
+   "t0": 30.378,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 200
+   },
+   "text": "*One* line",
+   "numbers": [
+    130,
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 30.378,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_1",
+   "type": "code",
+   "t0": 30.378,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 680,
+    "w": 960,
+    "h": 420
+   },
+   "text": "terminal | claude plugin install unslop |   --marketplace heydamir/unslop",
+   "numbers": [
+    31
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 30.2876,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 31.1626,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6b_0",
+   "type": "hero",
+   "t0": 32.886,
+   "t1": 35.683,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 200
+   },
+   "text": "Then */unslop*",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 32.886,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6b_1",
+   "type": "code",
+   "t0": 32.886,
+   "t1": 35.683,
+   "rect": {
+    "x": 60,
+    "y": 680,
+    "w": 960,
+    "h": 420
+   },
+   "text": "claude code | /unslop this dashboard |  | audit > direction > nine passes",
+   "numbers": [
+    36
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 33.246300000000005,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 34.8213,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_0",
+   "type": "hero",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Works *anywhere*",
+   "numbers": [
+    100
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 35.683,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_1",
+   "type": "tiles",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 650
+   },
+   "text": "Claude Code | claude | Codex | terminal | Antigravity | google | Any live link | link",
+   "numbers": [
+    2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 36.068000000000005,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 36.493,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 37.068000000000005,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 38.858000000000004,
+     "i": 3
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_0",
+   "type": "shot",
+   "t0": 41.058,
+   "t1": 45.604,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 560
+   },
+   "text": "frames | A *story video* | frames from the repo's own story video",
+   "numbers": [],
+   "assets": [
+    "frames"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 43.243300000000005
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s8_1",
+   "type": "chips",
+   "t0": 41.058,
+   "t1": 45.604,
+   "rect": {
+    "x": 60,
+    "y": 1030,
+    "w": 960,
+    "h": 280
+   },
+   "text": "under 10 seconds | clock | ready to post | send",
+   "numbers": [
+    54
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 41.7183,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 44.4182,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "hero",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 280
+   },
+   "text": "The *catch*",
+   "numbers": [
+    130
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 45.604,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "chips",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 750,
+    "w": 960,
+    "h": 560
+   },
+   "text": "fixes looks, not features | palette | asks before it edits | user",
+   "numbers": [
+    54
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 46.3392,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 49.074200000000005,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_0",
+   "type": "hero",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 330
+   },
+   "text": "*CC BY* 4.0",
+   "numbers": [
+    170
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 51.6909,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_1",
+   "type": "chips",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 810,
+    "w": 960,
+    "h": 500
+   },
+   "text": "credit @heydamir | user | remix it, even for money | badge-check",
+   "numbers": [
+    60
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 52.965900000000005,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 53.9159,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_0",
+   "type": "chips",
+   "t0": 55.009,
+   "t1": 61.107,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Star it | star",
+   "numbers": [
+    70
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 54.9185,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_1",
+   "type": "cta",
+   "t0": 57.8735,
+   "t1": 61.107,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 650
+   },
+   "text": "// your turn | Which slop sign do you hate most? | purple gradients",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "type",
+     "t": 58.0735
+    }
+   ],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 61,
+ "unknownBlocks": [],
+ "host": {
+  "plan": [
+   {
+    "t": 0.115,
+    "g": "thumbs",
+    "why": "free"
+   },
+   {
+    "t": 2.985,
+    "g": "point",
+    "why": "card highlight"
+   },
+   {
+    "t": 7.6953,
+    "g": "point",
+    "why": "card highlight"
+   },
+   {
+    "t": 15.2663,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 25.2493,
+    "g": "point",
+    "why": "card highlight"
+   },
+   {
+    "t": 37.523,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 45.6942,
+    "g": "stop",
+    "why": "warning"
+   },
+   {
+    "t": 48.9292,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 55.9485,
+    "g": "present",
+    "why": "to the viewer"
+   },
+   {
+    "t": 59.0785,
+    "g": "present",
+    "why": "to the viewer"
+   }
+  ],
+  "gestures_per_min": 9.998833469428567,
+  "min_gap": 2.8699999999999997,
+  "rest_frac": 0.7591991341991342,
+  "zigzag_per10s": 0,
+  "vmax": 0,
+  "lip_corr": 0.40265648616034555,
+  "lip_lag": 0,
+  "mouth_open_in_silence": 0.011869436201780416,
+  "mouth_shapes": 19,
+  "look": "ravi"
+ }
+}

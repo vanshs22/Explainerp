@@ -1,0 +1,425 @@
+{
+ "script": {
+  "stage": "script",
+  "score": 95.3,
+  "dims": [
+   {
+    "name": "hook",
+    "score": 85.0,
+    "weight": 14,
+    "value": "15 words, number=no, greeting=no",
+    "note": "first sentence must promise something in 8-16 words with a number or a strong word and no greeting",
+    "fix": "scene s1: rewrite as [promise] + [hard number] in 8-16 words, no greeting, e.g. 'N things that ... for free'.",
+    "blocker": false
+   },
+   {
+    "name": "specificity",
+    "score": 100.0,
+    "weight": 10,
+    "value": "8 numbers, 10 proper names, 14.2 per 100 words",
+    "note": "numbers and names make claims believable",
+    "fix": "add a hard number or a named thing to the vaguest scenes (replace 'fast' with 'in 3 seconds', 'a tool' with its name).",
+    "blocker": false
+   },
+   {
+    "name": "clarity",
+    "score": 100.0,
+    "weight": 12,
+    "value": "avg 8.3 words/sentence, longest 16, reading grade 4.0, long words 3%",
+    "note": "short spoken sentences, plain words",
+    "fix": "split the longest sentence ('It's called Craft Anything, and it hit forty seven thousand stars in j...') and swap words of 4+ syllables for plain ones.",
+    "blocker": false
+   },
+   {
+    "name": "structure",
+    "score": 100.0,
+    "weight": 14,
+    "value": "missing: nothing",
+    "note": "hook, proof (numbers), steps, catch, call to action, 3+ sections",
+    "fix": "add: .",
+    "blocker": false
+   },
+   {
+    "name": "pacing",
+    "score": 100.0,
+    "weight": 10,
+    "value": "3.12 words/s, 59 s, scene words 6-16",
+    "note": "3.0-3.5 words/s, 40-62 s, 6-20 words per scene",
+    "fix": "trim scenes over 20 words or merge scenes under 5; aim for 45-60 s.",
+    "blocker": false
+   },
+   {
+    "name": "honesty",
+    "score": 92.5,
+    "weight": 14,
+    "value": "caveat=yes, unsourced numbers: two thousand, superlatives: none",
+    "note": "every number traceable to research.json or a card; an honest catch; no unprovable superlatives",
+    "fix": "add a caveat scene (limits, alpha, licence); source or remove: two thousand",
+    "blocker": false
+   },
+   {
+    "name": "repetition",
+    "score": 100.0,
+    "weight": 6,
+    "value": "0 repeated phrases, most common opener x2, 1 filler words",
+    "note": "no repeated phrasing, varied openers, no filler",
+    "fix": "reword repeated phrases/openers; delete filler: just.",
+    "blocker": false
+   },
+   {
+    "name": "cta + callback",
+    "score": 75.0,
+    "weight": 6,
+    "value": "cta=yes, echoes the hook=no",
+    "note": "one clear ask, and the last line echoes the first",
+    "fix": "end with one ask ('tell me what you'd build') and reuse a hook word in the last two scenes.",
+    "blocker": false
+   },
+   {
+    "name": "voice-ability",
+    "score": 100.0,
+    "weight": 6,
+    "value": "risky tokens: none",
+    "note": "write numbers as spoken, no symbols, urls or ALLCAPS",
+    "fix": "spell out or rephrase: .",
+    "blocker": false
+   },
+   {
+    "name": "open loops",
+    "score": 100.0,
+    "weight": 8,
+    "value": "1 questions, 8 bridges",
+    "note": "a question or promise early that the next scenes pay off",
+    "fix": "turn one statement in the first third into a question the next scene answers.",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "cta + callback",
+    "score": 75,
+    "fix": "end with one ask ('tell me what you'd build') and reuse a hook word in the last two scenes."
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-02T10:47:05"
+ },
+ "storyboard": {
+  "stage": "storyboard",
+  "score": 87.5,
+  "dims": [
+   {
+    "name": "coverage",
+    "score": 85.0,
+    "weight": 14,
+    "value": "scenes without a picture 0; spoken numbers not on screen: s2:thirty two, s9b:two thousand; names not on screen: none",
+    "note": "every sentence has a picture; every number and name spoken is also on a card",
+    "fix": "put the number/name on a card in that scene (stat, chip, label) or cut it from the sentence: s2:thirty two, s9b:two thousand.",
+    "blocker": false
+   },
+   {
+    "name": "mute test (text proxy)",
+    "score": 100.0,
+    "weight": 8,
+    "value": "avg 45% of spoken content words visible; weak scenes: none",
+    "note": "with the sound off a viewer should still get the point",
+    "fix": "add a label or chip carrying the key words in: .",
+    "blocker": false
+   },
+   {
+    "name": "overlay budget",
+    "score": 100.0,
+    "weight": 14,
+    "value": "9.2 weighted appearances/10 s, 0 bursts, 3 stamps, 0 camera punches",
+    "note": "calm: 6-12 appearances per 10 s, no bursts, few stamps and thrusts",
+    "fix": "remove or delay one overlay inside each burst; turn a stamp into a state change; delete `punch` entries.",
+    "blocker": false
+   },
+   {
+    "name": "device variety",
+    "score": 100.0,
+    "weight": 8,
+    "value": "11 device types, top share 21%, longest repeat x2",
+    "note": "6+ different devices, none above 30%",
+    "fix": "swap one repeated device for another (versus, chart, tiles, flow, code, clip).",
+    "blocker": false
+   },
+   {
+    "name": "real evidence",
+    "score": 38.9,
+    "weight": 10,
+    "value": "4/15 scenes show real pictures, clips or data",
+    "note": "screenshots, clips, avatars, real numbers beat drawings",
+    "fix": "add a README screenshot, GIF clip or API chart to the plainest scenes.",
+    "blocker": false
+   },
+   {
+    "name": "layout + contrast",
+    "score": 100.0,
+    "weight": 10,
+    "value": "ink 17.2:1, accent-on-board 4.2:1, overlapping blocks none, outside the stage none",
+    "note": "accent text >= 3:1 on the board, blocks never overlap, nothing under the host",
+    "fix": "pick a darker accent (`palette`) or use it only for large text; move overlapping blocks to different slots.",
+    "blocker": false
+   },
+   {
+    "name": "scene length",
+    "score": 100.0,
+    "weight": 8,
+    "value": "mean 4.0 s; over 6 s: none; under 1.6 s: none",
+    "note": "2-5 s per scene",
+    "fix": "split long scenes at a comma; merge the very short ones: .",
+    "blocker": false
+   },
+   {
+    "name": "transitions",
+    "score": 35.0,
+    "weight": 7,
+    "value": "4 transitions (dots), 4 section changes, repeated back-to-back 3, closer than 4 s 0",
+    "note": "one transition per section change, 3 different kinds, never the same twice in a row",
+    "fix": "use dots, push, wipe and a tone flip across sections; remove transitions inside a section.",
+    "blocker": false
+   },
+   {
+    "name": "host",
+    "score": 100.0,
+    "weight": 10,
+    "value": "11.3 gestures/min, rest 60%, zig-zag 0.0/10 s, peak 2212 px/s, lip lag 1 frames, 18 mouth shapes",
+    "note": "few, purposeful gestures; hands at rest; no zig-zag; lips in sync",
+    "fix": "remove gestures without a reason; give the hands longer to rise (PREP in host.mjs) or fewer manual cues.",
+    "blocker": false
+   },
+   {
+    "name": "anchoring + dead air",
+    "score": 100.0,
+    "weight": 8,
+    "value": "longest stretch with no card event 3.0 s; first visual at 0.00 s",
+    "note": "a card event every <= 3 s; the hook is on screen at frame 0",
+    "fix": "give the card in the quiet stretch an event on a spoken word (zoom, cursor, check, count).",
+    "blocker": false
+   },
+   {
+    "name": "unknown devices",
+    "score": 100.0,
+    "weight": 5,
+    "value": "none",
+    "note": "",
+    "fix": "use a device from the library",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "real evidence",
+    "score": 39,
+    "fix": "add a README screenshot, GIF clip or API chart to the plainest scenes."
+   },
+   {
+    "dim": "transitions",
+    "score": 35,
+    "fix": "use dots, push, wipe and a tone flip across sections; remove transitions inside a section."
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-02T10:47:05"
+ },
+ "frames": {
+  "stage": "frames",
+  "score": 63.5,
+  "dims": [
+   {
+    "name": "legibility",
+    "score": 100.0,
+    "weight": 14,
+    "value": "0 text boxes under 30 px, 1 low-contrast boxes, OCR confidence 0.97",
+    "note": "every text readable on a phone: >= 30 px, contrast >= 3:1",
+    "fix": "enlarge the small text: ; fix contrast in: s8",
+    "blocker": false
+   },
+   {
+    "name": "clipping",
+    "score": 100.0,
+    "weight": 10,
+    "value": "0 text boxes touching the frame edge: ",
+    "note": "no text near or over the edge",
+    "fix": "shrink or wrap the text, or move the block inward in: ",
+    "blocker": false
+   },
+   {
+    "name": "hierarchy",
+    "score": 79.0,
+    "weight": 10,
+    "value": "largest/median text height 1.40",
+    "note": "one clearly dominant element per frame",
+    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s4, s5, s6, s7, s12",
+    "blocker": false
+   },
+   {
+    "name": "balance + space",
+    "score": 100.0,
+    "weight": 10,
+    "value": "coverage 0.25, centre offset 0.07; empty: none; crowded: none",
+    "note": "content fills 15-70% of the stage and sits near the centre",
+    "fix": "fill or enlarge the content in ; trim .",
+    "blocker": false
+   },
+   {
+    "name": "host vs content",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 text boxes inside the host zone",
+    "note": "nothing but the host in the host zone",
+    "fix": "move the block up or shrink it in: ",
+    "blocker": false
+   },
+   {
+    "name": "captions visible",
+    "score": 100.0,
+    "weight": 6,
+    "value": "0 scenes where OCR finds none of the spoken words",
+    "note": "captions on screen in every scene",
+    "fix": "check caption position/size in ",
+    "blocker": false
+   },
+   {
+    "name": "visual review (LLM eyes)",
+    "score": 0.0,
+    "weight": 30,
+    "value": "missing: review/visual.json",
+    "note": "someone must LOOK at review/frames_sheet_*.jpg and score every scene",
+    "fix": "open review/frames_sheet_*.jpg, judge each scene 0-10 for composition, hierarchy, polish and write review/visual.json (see docs/CRITICS.md).",
+    "blocker": true
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "visual review (LLM eyes)",
+    "score": 0,
+    "fix": "open review/frames_sheet_*.jpg, judge each scene 0-10 for composition, hierarchy, polish and write review/visual.json (see docs/CRITICS.md)."
+   },
+   {
+    "dim": "hierarchy",
+    "score": 79,
+    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s4, s5, s6, s7, s12"
+   }
+  ],
+  "blockers": [
+   "visual review (LLM eyes)"
+  ],
+  "at": "2026-12-02T10:50:18"
+ },
+ "voice": {
+  "stage": "voice",
+  "score": 96.0,
+  "dims": [
+   {
+    "name": "intelligibility (whisper)",
+    "score": 90.8,
+    "weight": 22,
+    "value": "word error rate 3.8% (5 wrong, 2 missing, 0 extra); s2:'forty'->'47', s2:'seven'->'000', s2:'thirty'->'32', s9b:'two'->'2', s9b:'thousand'->'000'",
+    "note": "an independent listener should hear exactly the script",
+    "fix": "change the voice, the spelling or the sentence for: s2:'forty'->'47', s2:'seven'->'000', s2:'thirty'->'32', s9b:'two'->'2', s9b:'thousand'->'000' (write the word the way it is said, or add a comma for a pause).",
+    "blocker": false
+   },
+   {
+    "name": "word-time agreement",
+    "score": 88.4,
+    "weight": 10,
+    "value": "whisper vs model: spread p90 147 ms (offset -56 ms, whisper runs early)",
+    "note": "two independent clocks agree within 120 ms",
+    "fix": "re-run tools/voice.py; if only some words disagree, check their spelling in the script.",
+    "blocker": false
+   },
+   {
+    "name": "loudness",
+    "score": 100.0,
+    "weight": 14,
+    "value": "-15.1 LUFS integrated, sample peak -2.0 dBFS",
+    "note": "-16..-13 LUFS, peak below -1 dB",
+    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
+    "blocker": false
+   },
+   {
+    "name": "music under voice",
+    "score": 100.0,
+    "weight": 8,
+    "value": "gaps are -15.7 dB vs speech",
+    "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
+    "fix": "lower `music()` gain in mix.py or the sfx gain.",
+    "blocker": false
+   },
+   {
+    "name": "pitch variety",
+    "score": 100.0,
+    "weight": 10,
+    "value": "pitch spread 3.8 semitones",
+    "note": "2-6 semitones: alive, not shouting, not monotone",
+    "fix": "try another voice (voice.name), vary punctuation (question marks, commas), shorten long flat sentences.",
+    "blocker": false
+   },
+   {
+    "name": "pace + pauses",
+    "score": 100.0,
+    "weight": 10,
+    "value": "rate CV 0.10, too fast none, too slow none, first sound at -0.01 s",
+    "note": "even pace, 0.1-0.4 s between scenes, sound at frame 0",
+    "fix": "set `speed` on the fast/slow scenes (scene.speed) or rewrite them: ",
+    "blocker": false
+   },
+   {
+    "name": "effects density",
+    "score": 100.0,
+    "weight": 6,
+    "value": "9.0 sound effects per 10 s",
+    "note": "a soft effect on each visual event, not on everything",
+    "fix": "remove effects on repeated events (mix.py de-duplicates within 90 ms).",
+    "blocker": false
+   }
+  ],
+  "fixes": [],
+  "blockers": [],
+  "at": "2026-12-02T10:50:28"
+ },
+ "motion": {
+  "stage": "motion",
+  "score": 69.0,
+  "dims": [
+   {
+    "name": "rhythm",
+    "score": 100.0,
+    "weight": 16,
+    "value": "9.5 visible changes/10 s, median gap 0.97 s, max gap 2.7 s, longest still 0.80 s",
+    "note": "something changes every ~1 s, never a dead second",
+    "fix": "give the quiet stretch a card event, or shorten the sentence: ",
+    "blocker": false
+   },
+   {
+    "name": "calm (no thrusts)",
+    "score": 100.0,
+    "weight": 16,
+    "value": "0 unplanned background flashes, 0 camera punches",
+    "note": "no flashes or jolts except on a planned transition",
+    "fix": "background flash at : remove the event that causes it; delete `punch` entries.",
+    "blocker": false
+   },
+   {
+    "name": "event sync",
+    "score": 24.0,
+    "weight": 22,
+    "value": "15/33 events land within -140..+80 ms of their word (median -142 ms), 2 produce no visible change",
+    "note": "every event is visible and lands on its word",
+    "fix": "check these events: s3_0:enter lag -345ms, s4_0:enter lag -148ms, s6_0:enter lag -142ms, s8_0:enter lag -331ms, s9_0:enter lag -143ms, s9_1:enter lag -143ms.",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "event sync",
+    "score": 24,
+    "fix": "check these events: s3_0:enter lag -345ms, s4_0:enter lag -148ms, s6_0:enter lag -142ms, s8_0:enter lag -331ms, s9_0:enter lag -143ms, s9_1:enter lag -143ms."
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-02T10:50:29"
+ }
+}

@@ -1,0 +1,920 @@
+{
+ "style": "host",
+ "theme": "black",
+ "accent": "#6B4EFF",
+ "palette": "violet",
+ "duration": 53.501,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "what",
+  "how",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "Two hundred forty four pixel effects for your games, all drawn by code, and all free.",
+   "t0": 0,
+   "t1": 4.749,
+   "speech_t1": 4.609,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [
+    "free",
+    "code"
+   ],
+   "host": null,
+   "label": "// 00 · the hook"
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called pixelfx, and it hit ten thousand stars in just thirty three days.",
+   "t0": 4.749,
+   "t1": 9.44,
+   "speech_t1": 9.3,
+   "nwords": 14,
+   "in": null,
+   "tone": null,
+   "key": [
+    "pixelfx"
+   ],
+   "host": null,
+   "label": "// 01 · the repo"
+  },
+  {
+   "id": "s3",
+   "sec": "what",
+   "say": "Fire, ice, lightning, explosions, magic, even weather: twenty one categories.",
+   "t0": 9.44,
+   "t1": 14.209,
+   "speech_t1": 13.909,
+   "nwords": 10,
+   "in": "dots",
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 02 · what is in it"
+  },
+  {
+   "id": "s4",
+   "sec": "what",
+   "say": "Normally you draw a fire like this frame by frame. Here, it is a few lines of code.",
+   "t0": 14.209,
+   "t1": 19.093,
+   "speech_t1": 18.953,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "code",
+    "frame"
+   ],
+   "host": null,
+   "label": "// 03 · real code"
+  },
+  {
+   "id": "s5",
+   "sec": "what",
+   "say": "Want it blue? Hand it a new palette, and the same fire burns blue.",
+   "t0": 19.093,
+   "t1": 22.815,
+   "speech_t1": 22.675,
+   "nwords": 14,
+   "in": null,
+   "tone": null,
+   "key": [
+    "blue",
+    "palette"
+   ],
+   "host": null,
+   "label": "// 04 · recolor"
+  },
+  {
+   "id": "s6",
+   "sec": "how",
+   "say": "Dropping one into a browser game takes a handful of lines.",
+   "t0": 22.815,
+   "t1": 26.284,
+   "speech_t1": 25.984,
+   "nwords": 11,
+   "in": "push",
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 05 · use one"
+  },
+  {
+   "id": "s7",
+   "sec": "how",
+   "say": "Another engine? Export a sprite sheet for Godot, Unity, GameMaker, or Bevy.",
+   "t0": 26.284,
+   "t1": 31.112,
+   "speech_t1": 30.972,
+   "nwords": 12,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 06 · other engines"
+  },
+  {
+   "id": "s8",
+   "sec": "how",
+   "say": "My favorite part is the acting: the hero winds up, the hit freezes, the target reels.",
+   "t0": 31.112,
+   "t1": 36.22,
+   "speech_t1": 36.08,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [
+    "acting"
+   ],
+   "host": null,
+   "label": "// 07 · acting"
+  },
+  {
+   "id": "s9",
+   "sec": "how",
+   "say": "Sixty one effects come with a character, and twelve moves chain them into combos.",
+   "t0": 36.22,
+   "t1": 40.558,
+   "speech_t1": 40.418,
+   "nwords": 14,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 08 · moves"
+  },
+  {
+   "id": "s10",
+   "sec": "how",
+   "say": "There's even a Claude Code skill that makes new ones: draft, render, look, refine.",
+   "t0": 40.558,
+   "t1": 45.062,
+   "speech_t1": 44.922,
+   "nwords": 14,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 09 · the skill"
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "The catch: the acted-out hero is a stock dummy, so bring your own character.",
+   "t0": 45.062,
+   "t1": 49.516,
+   "speech_t1": 49.216,
+   "nwords": 15,
+   "in": "wipe",
+   "tone": "white",
+   "key": [],
+   "host": null,
+   "label": "// 10 · the catch"
+  },
+  {
+   "id": "s12",
+   "sec": "catch",
+   "say": "Star it, try the blue fire, and tell me which pixel effect you'd add first.",
+   "t0": 49.516,
+   "t1": 54.601,
+   "speech_t1": 53.501,
+   "nwords": 15,
+   "in": null,
+   "tone": "white",
+   "key": [],
+   "host": null,
+   "label": "// 11 · your turn"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "stat",
+   "t0": 0,
+   "t1": 4.749,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 300
+   },
+   "text": "// pixel effects",
+   "numbers": [
+    244,
+    1.5
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "count",
+     "t": -0.35
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s1_1",
+   "type": "clip",
+   "t0": 0,
+   "t1": 4.749,
+   "rect": {
+    "x": 60,
+    "y": 740,
+    "w": 960,
+    "h": 550
+   },
+   "text": "montage | real effects from the repo",
+   "numbers": [],
+   "assets": [
+    "montage"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 4.749,
+   "t1": 9.44,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "avatar | patch-gg | pixelfx | 244 pixel art effects, every one a small piece of code. | JavaScript | MIT | 33 days old",
+   "numbers": [
+    10472,
+    1314,
+    317
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 4.834
+    },
+    {
+     "op": "ring",
+     "t": 7.0489999999999995
+    },
+    {
+     "op": "rate",
+     "t": 8.174
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_0",
+   "type": "tiles",
+   "t0": 9.44,
+   "t1": 14.209,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 640
+   },
+   "text": "Fire | flame | Ice | snowflake | Lightning | zap | Explosions | bomb | Magic | sparkles | Weather | cloud-rain",
+   "numbers": [
+    3,
+    12,
+    10,
+    11,
+    12,
+    12,
+    12
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 9.3503,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 9.7503,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 10.2003,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 10.6853,
+     "i": 3
+    },
+    {
+     "op": "pop",
+     "t": 11.3353,
+     "i": 4
+    },
+    {
+     "op": "pop",
+     "t": 11.9853,
+     "i": 5
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s3_1",
+   "type": "hero",
+   "t0": 12.4953,
+   "t1": 14.209,
+   "rect": {
+    "x": 60,
+    "y": 1080,
+    "w": 960,
+    "h": 210
+   },
+   "text": "*21* categories",
+   "numbers": [
+    96
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 12.4953,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_0",
+   "type": "clip",
+   "t0": 14.209,
+   "t1": 19.093,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "torch | fire/torch · the repo's own code",
+   "numbers": [
+    1.2
+   ],
+   "assets": [
+    "torch"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s5_0",
+   "type": "clip",
+   "t0": 19.093,
+   "t1": 22.815,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 470,
+    "h": 540
+   },
+   "text": "torch | default",
+   "numbers": [
+    0.8
+   ],
+   "assets": [
+    "torch"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s5_1",
+   "type": "clip",
+   "t0": 19.3027,
+   "t1": 22.815,
+   "rect": {
+    "x": 550,
+    "y": 410,
+    "w": 470,
+    "h": 540
+   },
+   "text": "torch_blue | new palette",
+   "numbers": [
+    0.8
+   ],
+   "assets": [
+    "torch_blue"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s5_2",
+   "type": "code",
+   "t0": 20.477700000000002,
+   "t1": 22.815,
+   "rect": {
+    "x": 60,
+    "y": 980,
+    "w": 960,
+    "h": 310
+   },
+   "text": "palette | { palette: [\"#102\", \"#215\", \"#43a\", |             \"#8cf\", \"#cff\", \"#fff\"] }",
+   "numbers": [
+    34
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 20.477700000000002,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 20.477700000000002,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_0",
+   "type": "code",
+   "t0": 22.815,
+   "t1": 26.284,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 480
+   },
+   "text": "my-game.js | import { createFx } from \"pixelfx\"; | import * as nova from |   \"pixelfx/fx/ice/frost-nova\"; | const fx = createFx(nova, |   { x: 160, y: 140 }); | fx.update(dt);   // every frame | fx.draw(frame, \"front\");",
+   "numbers": [
+    29
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 22.7253,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 23.125300000000003,
+     "i": 1
+    },
+    {
+     "op": "line",
+     "t": 23.125300000000003,
+     "i": 2
+    },
+    {
+     "op": "line",
+     "t": 23.575300000000002,
+     "i": 3
+    },
+    {
+     "op": "line",
+     "t": 23.575300000000002,
+     "i": 4
+    },
+    {
+     "op": "line",
+     "t": 24.750300000000003,
+     "i": 5
+    },
+    {
+     "op": "hl",
+     "t": 24.750300000000003,
+     "i": 5
+    },
+    {
+     "op": "line",
+     "t": 25.250300000000003,
+     "i": 6
+    },
+    {
+     "op": "hl",
+     "t": 25.250300000000003,
+     "i": 6
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_1",
+   "type": "clip",
+   "t0": 24.750300000000003,
+   "t1": 26.284,
+   "rect": {
+    "x": 60,
+    "y": 910,
+    "w": 960,
+    "h": 380
+   },
+   "text": "frost | ice/frost-nova",
+   "numbers": [
+    0,
+    90,
+    864,
+    330
+   ],
+   "assets": [
+    "frost"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s7_0",
+   "type": "hero",
+   "t0": 26.284,
+   "t1": 31.112,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Export a *sprite sheet*",
+   "numbers": [
+    84
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 27.359,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_1",
+   "type": "tiles",
+   "t0": 26.284,
+   "t1": 31.112,
+   "rect": {
+    "x": 60,
+    "y": 640,
+    "w": 960,
+    "h": 650
+   },
+   "text": "Godot | godot | Unity | unity | GameMaker | gamemaker | Bevy | bevy",
+   "numbers": [
+    2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 29.109,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 29.584000000000003,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 29.884,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 30.309,
+     "i": 3
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_0",
+   "type": "clip",
+   "t0": 31.112,
+   "t1": 36.22,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 480
+   },
+   "text": "fireball | moves/fireball-throw",
+   "numbers": [
+    30,
+    150,
+    520,
+    290,
+    -1.5
+   ],
+   "assets": [
+    "fireball"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s8_1",
+   "type": "chips",
+   "t0": 31.112,
+   "t1": 36.22,
+   "rect": {
+    "x": 60,
+    "y": 930,
+    "w": 960,
+    "h": 360
+   },
+   "text": "wind-up | timer | freeze | pause | recover | undo-2",
+   "numbers": [
+    46
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 33.367000000000004,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 34.392,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 35.422000000000004,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "stat",
+   "t0": 36.22,
+   "t1": 40.558,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 360
+   },
+   "text": "// effects with a character | + 12 full moves",
+   "numbers": [
+    61,
+    1.2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "count",
+     "t": 36.13
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "clip",
+   "t0": 36.22,
+   "t1": 40.558,
+   "rect": {
+    "x": 60,
+    "y": 800,
+    "w": 960,
+    "h": 490
+   },
+   "text": "sword | moves/sword-combo",
+   "numbers": [
+    60,
+    110,
+    540,
+    300
+   ],
+   "assets": [
+    "sword"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s10_0",
+   "type": "flow",
+   "t0": 40.558,
+   "t1": 45.062,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "// the Claude Code skill | repeat | Draft | pencil-ruler | Render | image | Look | eye | Refine | wand-sparkles",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "node",
+     "t": 42.892700000000005,
+     "i": 0
+    },
+    {
+     "op": "node",
+     "t": 43.4677,
+     "i": 1
+    },
+    {
+     "op": "node",
+     "t": 43.862700000000004,
+     "i": 2
+    },
+    {
+     "op": "node",
+     "t": 44.1327,
+     "i": 3
+    },
+    {
+     "op": "loop",
+     "t": 44.1327
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_0",
+   "type": "hero",
+   "t0": 45.062,
+   "t1": 49.516,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 330
+   },
+   "text": "The *catch*",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 45.062,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_1",
+   "type": "chips",
+   "t0": 45.062,
+   "t1": 49.516,
+   "rect": {
+    "x": 60,
+    "y": 790,
+    "w": 960,
+    "h": 400
+   },
+   "text": "stock dummy hero | user | swap in your own | swords",
+   "numbers": [
+    60
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 46.797000000000004,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 47.847,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s12_0",
+   "type": "chips",
+   "t0": 49.516,
+   "t1": 54.601,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 190
+   },
+   "text": "Star it | star",
+   "numbers": [
+    70
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 49.4257,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s12_1",
+   "type": "cta",
+   "t0": 51.270700000000005,
+   "t1": 54.601,
+   "rect": {
+    "x": 60,
+    "y": 640,
+    "w": 960,
+    "h": 650
+   },
+   "text": "// your turn | Which pixel effect would you add first? | a poison cloud",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "type",
+     "t": 51.4707
+    }
+   ],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 55,
+ "unknownBlocks": [],
+ "host": {
+  "plan": [
+   {
+    "t": 4.165,
+    "g": "thumbs",
+    "why": "free"
+   },
+   {
+    "t": 7.0489999999999995,
+    "g": "point",
+    "why": "card highlight"
+   },
+   {
+    "t": 11.8153,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 19.1327,
+    "g": "think",
+    "why": "question"
+   },
+   {
+    "t": 26.324,
+    "g": "think",
+    "why": "question"
+   },
+   {
+    "t": 35.002,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 45.152,
+    "g": "stop",
+    "why": "warning"
+   },
+   {
+    "t": 49.9857,
+    "g": "present",
+    "why": "to the viewer"
+   }
+  ],
+  "gestures_per_min": 8.971794919721127,
+  "min_gap": 2.8839999999999995,
+  "rest_frac": 0.7852389594676346,
+  "zigzag_per10s": 0,
+  "vmax": 0,
+  "lip_corr": 0.3903093264738622,
+  "lip_lag": 1,
+  "mouth_open_in_silence": 0.009584664536741214,
+  "mouth_shapes": 18,
+  "look": "leo"
+ }
+}

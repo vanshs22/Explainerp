@@ -1,0 +1,936 @@
+{
+ "style": "host",
+ "theme": "white",
+ "palette": "ocean",
+ "hostLook": "ravi",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.22
+ },
+ "music": {
+  "mixkit": 732,
+  "start": 6
+ },
+ "sections": [
+  "hook",
+  "show",
+  "setup",
+  "catch"
+ ],
+ "pronounce": {
+  "MIT": "M I T",
+  "PhoneBox": "Phone Box",
+  "OBS": "O B S",
+  "macOS": "mac O S",
+  "SmartScreen": "Smart Screen"
+ },
+ "assets": {
+  "avatar": "assets/avatar.png",
+  "hero": "assets/hero.png",
+  "home": "assets/readme0.png",
+  "ai": "assets/s_ai.png",
+  "deck": "assets/s_deck.png",
+  "editor": "assets/s_settings-editor.png"
+ },
+ "claims": [
+  11886,
+  27,
+  150,
+  31
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "label": "// 00 \u00b7 the idea",
+   "say": "An old Android phone becomes a free desk panel, and nearly twelve thousand people starred it.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      660
+     ],
+     "props": {
+      "src": "hero",
+      "tag": "example layouts with demo data",
+      "badge": "Old phone, *new* panel"
+     },
+     "ev": [
+      {
+       "at": "desk",
+       "op": "zoom",
+       "z": 1.35,
+       "fx": 0.5,
+       "fy": 0.45
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      700,
+      960,
+      180
+     ],
+     "props": {
+      "size": 54,
+      "items": [
+       {
+        "t": "free",
+        "icon": "badge-check"
+       },
+       {
+        "t": "11.9k stars",
+        "icon": "star"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "free",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "twelve",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "old",
+    "free"
+   ]
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "label": "// 01 \u00b7 the repo",
+   "say": "What is it? PhoneBox, MIT licensed, and only twenty seven days old.",
+   "blocks": [
+    {
+     "type": "repo",
+     "slot": "main",
+     "props": {
+      "avatar": "avatar",
+      "owner": "ersinkoc",
+      "name": "phonebox",
+      "desc": "Turn an old Android phone into a desk panel for your computer.",
+      "stars": 11886,
+      "forks": 1191,
+      "lang": "JavaScript",
+      "license": "MIT",
+      "age": "27 days old",
+      "rate": 440
+     },
+     "ev": [
+      {
+       "at": "PhoneBox,",
+       "op": "stars",
+       "dur": 3.0
+      },
+      {
+       "at": "licensed,",
+       "op": "ring"
+      },
+      {
+       "at": "twenty",
+       "op": "rate"
+      }
+     ]
+    }
+   ],
+   "key": [
+    "PhoneBox",
+    "MIT"
+   ]
+  },
+  {
+   "id": "s3",
+   "sec": "show",
+   "label": "// 02 \u00b7 live stats",
+   "say": "A small desktop agent feeds it live PC stats, music, weather, and a big clock.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      660
+     ],
+     "props": {
+      "src": "home",
+      "tag": "demo data",
+      "badge": "*Live* stats"
+     },
+     "ev": [
+      {
+       "at": "stats,",
+       "op": "zoom",
+       "z": 1.7,
+       "fx": 0.2,
+       "fy": 0.85
+      },
+      {
+       "at": "music,",
+       "op": "zoom",
+       "z": 1.6,
+       "fx": 0.85,
+       "fy": 0.25
+      },
+      {
+       "at": "clock.",
+       "op": "zoom",
+       "z": 1.5,
+       "fx": 0.0,
+       "fy": 0.2
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      700,
+      960,
+      180
+     ],
+     "props": {
+      "size": 48,
+      "items": [
+       {
+        "t": "PC stats",
+        "icon": "cpu"
+       },
+       {
+        "t": "music",
+        "icon": "music"
+       },
+       {
+        "t": "weather",
+        "icon": "cloud-sun"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "stats,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "music,",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "weather,",
+       "op": "pop",
+       "i": 2
+      }
+     ]
+    }
+   ],
+   "key": [
+    "stats",
+    "music"
+   ],
+   "in": "dots"
+  },
+  {
+   "id": "s4",
+   "sec": "show",
+   "label": "// 03 \u00b7 AI quotas",
+   "say": "It also tracks your Claude and Codex quotas, with reset times and burn rate forecasts.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      660
+     ],
+     "props": {
+      "src": "ai",
+      "badge": "Your *AI* quotas",
+      "tag": "demo data"
+     },
+     "ev": [
+      {
+       "at": "Claude",
+       "op": "zoom",
+       "z": 1.6,
+       "fx": 0.22,
+       "fy": 0.45
+      },
+      {
+       "at": "Codex",
+       "op": "zoom",
+       "z": 1.6,
+       "fx": 0.78,
+       "fy": 0.45
+      },
+      {
+       "at": "reset",
+       "op": "zoom",
+       "z": 1.9,
+       "fx": 0.5,
+       "fy": 0.8
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      700,
+      960,
+      180
+     ],
+     "props": {
+      "size": 52,
+      "items": [
+       {
+        "t": "reset times",
+        "icon": "clock"
+       },
+       {
+        "t": "burn rate forecast",
+        "icon": "flame"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "reset",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "burn",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "Claude",
+    "Codex"
+   ]
+  },
+  {
+   "id": "s5",
+   "sec": "show",
+   "label": "// 04 \u00b7 touch deck",
+   "say": "Touch controls turn it into a deck: app shortcuts, macros, media keys, and OBS.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      660
+     ],
+     "props": {
+      "src": "deck",
+      "tag": "demo data",
+      "badge": "A *touch* deck"
+     },
+     "ev": [
+      {
+       "at": "controls",
+       "op": "zoom",
+       "z": 1.15,
+       "fx": 0.5,
+       "fy": 0.5
+      },
+      {
+       "at": "deck:",
+       "op": "zoom",
+       "z": 1.3,
+       "fx": 0.7,
+       "fy": 0.5
+      },
+      {
+       "at": "shortcuts,",
+       "op": "zoom",
+       "z": 1.5,
+       "fx": 0.3,
+       "fy": 0.3
+      },
+      {
+       "at": "media",
+       "op": "zoom",
+       "z": 1.5,
+       "fx": 0.3,
+       "fy": 0.75
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      700,
+      960,
+      180
+     ],
+     "props": {
+      "size": 48,
+      "items": [
+       {
+        "t": "shortcuts",
+        "icon": "keyboard"
+       },
+       {
+        "t": "macros",
+        "icon": "zap"
+       },
+       {
+        "t": "OBS",
+        "icon": "video"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "shortcuts,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "macros,",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "OBS.",
+       "op": "pop",
+       "i": 2
+      }
+     ]
+    }
+   ],
+   "key": [
+    "deck",
+    "OBS"
+   ],
+   "in": "push"
+  },
+  {
+   "id": "s6",
+   "sec": "show",
+   "label": "// 05 \u00b7 the editor",
+   "say": "You build each page in a browser editor, with one hundred fifty widgets and thirty one templates.",
+   "blocks": [
+    {
+     "type": "shot",
+     "slot": [
+      0,
+      0,
+      960,
+      640
+     ],
+     "props": {
+      "src": "editor",
+      "badge": "*150* widgets",
+      "tag": "the layout editor"
+     },
+     "ev": [
+      {
+       "at": "hundred",
+       "op": "zoom",
+       "z": 1.5,
+       "fx": 0.3,
+       "fy": 0.6
+      },
+      {
+       "at": "templates.",
+       "op": "zoom",
+       "z": 1.35,
+       "fx": 0.6,
+       "fy": 0.3
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      700,
+      960,
+      180
+     ],
+     "props": {
+      "size": 50,
+      "items": [
+       {
+        "t": "browser editor",
+        "icon": "layout-dashboard"
+       },
+       {
+        "t": "31 templates",
+        "icon": "layout-template"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "browser",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "thirty",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "hundred",
+    "thirty"
+   ],
+   "in": "wipe"
+  },
+  {
+   "id": "s7",
+   "sec": "setup",
+   "label": "// 06 \u00b7 setup",
+   "say": "Setup is one line. Paste it, plug in the phone, and it can install the app for you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      200
+     ],
+     "props": {
+      "lines": [
+       "*One* line"
+      ],
+      "size": 130,
+      "badge": 1
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "slot": [
+      0,
+      250,
+      960,
+      420
+     ],
+     "props": {
+      "title": "terminal",
+      "size": 30,
+      "lines": [
+       "curl -fsSL .../phonebox/main/setup.sh | bash",
+       "# or on Windows:",
+       "irm .../phonebox/main/setup.ps1 | iex"
+      ]
+     },
+     "ev": [
+      {
+       "at": "Setup",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "Paste",
+       "op": "line",
+       "i": 1
+      },
+      {
+       "at": "install",
+       "op": "line",
+       "i": 2
+      }
+     ]
+    }
+   ],
+   "key": [
+    "line",
+    "install"
+   ],
+   "in": "dots"
+  },
+  {
+   "id": "s8",
+   "sec": "setup",
+   "label": "// 07 \u00b7 where it runs",
+   "say": "It runs on Windows, Linux and macOS, and the phone only needs Android five or newer.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      190
+     ],
+     "props": {
+      "lines": [
+       "Runs *everywhere*"
+      ],
+      "size": 104
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "tiles",
+     "slot": [
+      0,
+      230,
+      960,
+      650
+     ],
+     "props": {
+      "cols": 2,
+      "ghost": true,
+      "items": [
+       {
+        "t": "Windows",
+        "icon": "app-window"
+       },
+       {
+        "t": "Linux",
+        "logo": "linux"
+       },
+       {
+        "t": "macOS",
+        "logo": "apple"
+       },
+       {
+        "t": "Android 5+",
+        "logo": "android"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "Windows,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "Linux",
+       "op": "pop",
+       "i": 1
+      },
+      {
+       "at": "macOS,",
+       "op": "pop",
+       "i": 2
+      },
+      {
+       "at": "Android",
+       "op": "pop",
+       "i": 3
+      }
+     ]
+    }
+   ],
+   "key": [
+    "Windows",
+    "Android"
+   ]
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "label": "// 08 \u00b7 the catch",
+   "say": "The catch: Windows builds are unsigned, so SmartScreen may warn you.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      260
+     ],
+     "props": {
+      "lines": [
+       "The *catch*"
+      ],
+      "size": 130
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      300,
+      960,
+      330
+     ],
+     "props": {
+      "size": 52,
+      "items": [
+       {
+        "t": "Windows builds unsigned",
+        "icon": "shield"
+       },
+       {
+        "t": "SmartScreen may warn",
+        "icon": "triangle-alert"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "unsigned,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "warn",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "unsigned",
+    "SmartScreen"
+   ],
+   "in": "wipe"
+  },
+  {
+   "id": "s9b",
+   "sec": "catch",
+   "label": "// 09 \u00b7 and ios",
+   "say": "And the iOS app is experimental, with no releases yet.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      260
+     ],
+     "props": {
+      "lines": [
+       "And *iOS*"
+      ],
+      "size": 130
+     },
+     "ev": [
+      {
+       "at": "start",
+       "op": "line",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      300,
+      960,
+      330
+     ],
+     "props": {
+      "size": 58,
+      "items": [
+       {
+        "t": "iOS app: experimental",
+        "icon": "smartphone"
+       },
+       {
+        "t": "no releases yet",
+        "icon": "clock"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "iOS",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "releases",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "experimental",
+    "releases"
+   ]
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "label": "// 10 \u00b7 free for real",
+   "say": "No root, no account, no cloud. It's MIT, so you can fork it.",
+   "blocks": [
+    {
+     "type": "hero",
+     "slot": [
+      0,
+      0,
+      960,
+      300
+     ],
+     "props": {
+      "lines": [
+       "*No* root",
+       "*No* cloud"
+      ],
+      "size": 120
+     },
+     "ev": [
+      {
+       "at": "root,",
+       "op": "line",
+       "i": 0
+      },
+      {
+       "at": "cloud.",
+       "op": "line",
+       "i": 1
+      }
+     ]
+    },
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      380,
+      960,
+      330
+     ],
+     "props": {
+      "size": 58,
+      "items": [
+       {
+        "t": "no account needed",
+        "icon": "user"
+       },
+       {
+        "t": "MIT: fork it",
+        "icon": "git-branch"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "account,",
+       "op": "pop",
+       "i": 0
+      },
+      {
+       "at": "fork",
+       "op": "pop",
+       "i": 1
+      }
+     ]
+    }
+   ],
+   "key": [
+    "root",
+    "fork"
+   ]
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "label": "// 11 \u00b7 your turn",
+   "say": "Dig out that old phone, give it a star, and tell me what you would put on it.",
+   "blocks": [
+    {
+     "type": "chips",
+     "slot": [
+      0,
+      0,
+      960,
+      190
+     ],
+     "props": {
+      "size": 70,
+      "items": [
+       {
+        "t": "Star it",
+        "icon": "star"
+       }
+      ]
+     },
+     "ev": [
+      {
+       "at": "star,",
+       "op": "pop",
+       "i": 0
+      }
+     ]
+    },
+    {
+     "type": "cta",
+     "slot": [
+      0,
+      230,
+      960,
+      650
+     ],
+     "at": "tell",
+     "props": {
+      "kicker": "// your turn",
+      "text": "What would you put on your old phone?",
+      "type": "my build status"
+     },
+     "ev": [
+      {
+       "at": "me",
+       "op": "type"
+      }
+     ]
+    }
+   ],
+   "gap": 1.1,
+   "key": [
+    "old",
+    "star"
+   ]
+  }
+ ]
+}

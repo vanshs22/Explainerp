@@ -1,0 +1,80 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg and frames pulled from final.mp4",
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "badge headline over a real hero screenshot, two chips"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card with ringed star count, clean"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "zoomed player screenshot, badge, three chips; zoom crops a little hard"
+  },
+  "s4": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "AI quota gauges zoomed, two chips"
+  },
+  "s5": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "deck tiles, badge, chips"
+  },
+  "s6": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "editor screenshot is small text, readable only as texture; chips help"
+  },
+  "s7": {
+   "composition": 7,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "big One line, terminal below, empty space under it"
+  },
+  "s8": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "four platform tiles with logos"
+  },
+  "s9": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "title and two chips close together, lower half empty"
+  },
+  "s9b": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "short scene, title and two chips"
+  },
+  "s10": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "two-line title and two chips, a little plain"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "star chip and reply card"
+  }
+ },
+ "mute_test": {
+  "followable": true
+ }
+}

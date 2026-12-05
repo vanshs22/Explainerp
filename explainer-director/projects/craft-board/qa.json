@@ -1,0 +1,42 @@
+{
+ "events / 10 s": {
+  "value": "7.6",
+  "pass": true
+ },
+ "median gap s": {
+  "value": "1.10",
+  "pass": true
+ },
+ "max gap s": {
+  "value": "3.4",
+  "pass": true
+ },
+ "longest still s": {
+  "value": "1.23",
+  "pass": true
+ },
+ "sfx synced to a visual change": {
+  "value": "87%",
+  "pass": true
+ },
+ "words / s": {
+  "value": "3.12",
+  "pass": true
+ },
+ "loudness LUFS": {
+  "value": "-15.0",
+  "pass": true
+ },
+ "true peak dB": {
+  "value": "-1.8",
+  "pass": true
+ },
+ "longest empty stage s": {
+  "value": "0.23",
+  "pass": true
+ },
+ "frame 0 has content": {
+  "value": "31.3",
+  "pass": true
+ }
+}
