@@ -4,15 +4,22 @@ import { fileURLToPath } from 'node:url';
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fonts');
 let done = false;
-export function registerFonts() {
-  if (done) return; done = true;
+// Font pairs. Family names stay 'Display' and 'Body' so the devices never change; a pair decides which files they point at (set once, before the first frame).
+export const FONT_PAIRS = {
+  editorial:   { dw: 400, display: ['ArchivoBlack.ttf'], body: ['BricolageText.ttf'], note: 'heavy editorial display + a warm grotesque body' },
+  grotesque:   { dw: 400, display: ['Bricolage.ttf'], body: ['Inter-600.woff2'], note: 'a heavy rounded grotesque for headlines + a neutral body' },
+  documentary: { dw: 400, display: ['Serif-italic.woff2'], body: ['Inter-600.woff2'], note: 'serif italic headlines + a neutral body' },
+};
+export const FONT = { display: 'Display', body: 'Body', pair: 'editorial', dw: 400 }; // dw: the CSS weight to ask for on 'Display' (Inter is one variable file, so it needs 900; the static display fonts need 400)
+export function registerFonts(pair = 'editorial') {
+  if (done) return FONT; done = true; if (!FONT_PAIRS[pair]) pair = 'editorial'; FONT.pair = pair; FONT.dw = FONT_PAIRS[pair].dw; FONT.display = 'Display'; FONT.body = pair === 'editorial' ? 'Body' : 'Inter';
   for (const w of [400, 600, 700, 800, 900]) GlobalFonts.registerFromPath(path.join(dir, `Inter-${w}.woff2`), 'Inter');
   GlobalFonts.registerFromPath(path.join(dir, 'Serif-italic.woff2'), 'Serif');
   for (const w of [500, 700]) GlobalFonts.registerFromPath(path.join(dir, `Mono-${w}.woff2`), 'Mono');
   GlobalFonts.registerFromPath(path.join(dir, 'Hand-700.woff2'), 'Hand');
-  GlobalFonts.registerFromPath(path.join(dir, 'ArchivoBlack.ttf'), 'Display'); // headlines, numbers, highlighted words
-  GlobalFonts.registerFromPath(path.join(dir, 'BricolageText.ttf'), 'Body'); // the spoken line: static instance wght 620, opsz 40 (the variable file only renders its default, ExtraBold)
+  for (const [fam, key] of [['Display', 'display'], ['Body', 'body']]) { const f = FONT_PAIRS[pair][key][0]; if (/^Inter-/.test(f)) for (const w of [400, 600, 700, 800, 900]) GlobalFonts.registerFromPath(path.join(dir, `Inter-${w}.woff2`), fam); else GlobalFonts.registerFromPath(path.join(dir, f), fam); } // Inter ships as one variable file per weight name: register every weight so a request for 900 finds it
   GlobalFonts.registerFromPath(path.join(dir, 'Bricolage.ttf'), 'BodyHeavy');
+  return FONT;
 }
 
 // WCAG contrast. Text colours are derived from the fill colours so a new accent can never fail 4.5:1 on its board.
@@ -30,7 +37,7 @@ export function ensure(fg, bg, min = 4.5) {
 
 // One accent per film. Two boards. Everything else is derived so a new accent never breaks contrast.
 const mix = (hex, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, '0')).join('');
-export const PALETTES = { ember: ['#E8481C', '#FFB020'], ocean: ['#2F6BFF', '#38D5FF'], forest: ['#16A06B', '#C8F848'], violet: ['#6B4EFF', '#FF5ACD'], amber: ['#E89A0C', '#E8481C'], rose: ['#E5486E', '#FFB020'], teal: ['#0E9F8E', '#2F6BFF'] };
+export const PALETTES = { crimson: ['#C62839', '#F59E0B'], indigo: ['#4F46E5', '#22D3EE'], graphite: ['#3F4C63', '#F2A93B'], gold: ['#B7791F', '#2F6BFF'], ember: ['#E8481C', '#FFB020'], ocean: ['#2F6BFF', '#38D5FF'], forest: ['#16A06B', '#C8F848'], violet: ['#6B4EFF', '#FF5ACD'], amber: ['#E89A0C', '#E8481C'], rose: ['#E5486E', '#FFB020'], teal: ['#0E9F8E', '#2F6BFF'] };
 export function theme(name = 'white', accent = '#E8481C', accent2) {
   if (name === 'black') { accent = mix(accent, 0.28); if (accent2) accent2 = mix(accent2, 0.1); } // the same accent, lifted so it keeps contrast on a black board
   accent2 = accent2 || accent;

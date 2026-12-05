@@ -1,0 +1,2 @@
+{"source": "https://mixkit.co/free-stock-music/", "licence": "Mixkit Stock Music licence: free for videos and social posts, no credit needed, no redistribution of the tracks themselves. The mp3 files are NOT in this repository; fetch with tools/music.py fetch <id>, then python tools/music_index.py.",
+ "ids": [10, 36, 50, 100, 124, 152, 200, 274, 300, 330, 400, 419, 452, 517, 560, 600, 634, 700, 732, 740, 800, 834, 900, 927, 1000, 1100, 1168]}

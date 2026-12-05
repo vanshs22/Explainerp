@@ -17,6 +17,10 @@ def grade(rgb, g):
     y2 = (v * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True); v = y2 + (v - y2) * g["sat"]
     v = g["lift"] + v * (1 - g["lift"])
     return np.clip(rgb + (np.clip(v, 0, 1) - rgb) * g["k"], 0, 1)
+def write(out, name, g):
+    ax = np.linspace(0, 1, N); b, gg, r = np.meshgrid(ax, ax, ax, indexing="ij"); rgb = np.stack([r.ravel(), gg.ravel(), b.ravel()], -1); o = grade(rgb, g)
+    with open(pathlib.Path(out) / f"{name}.cube", "w") as f:
+        f.write(f'TITLE "explainer {name}"\nLUT_3D_SIZE {N}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n'); f.writelines(f"{a:.5f} {b_:.5f} {c:.5f}\n" for a, b_, c in o)
 def main(out):
     out = pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
     ax = np.linspace(0, 1, N)
@@ -26,4 +30,8 @@ def main(out):
         with open(out / f"{name}.cube", "w") as f:
             f.write(f'TITLE "explainer {name}"\nLUT_3D_SIZE {N}\nDOMAIN_MIN 0 0 0\nDOMAIN_MAX 1 1 1\n'); f.writelines(f"{a:.5f} {b_:.5f} {c:.5f}\n" for a, b_, c in o)
     print("wrote", ", ".join(GRADES), "to", out)
-if __name__ == "__main__": main(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / "grades")
+if __name__ == "__main__":
+    import json
+    out = sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent / "grades"
+    if len(sys.argv) > 2: pathlib.Path(out).mkdir(parents=True, exist_ok=True); P = json.loads(sys.argv[2]); write(out, P.pop("name"), {**GRADES["white"], **P}); print("wrote custom grade")   # V7: a per-film grade from the visual identity
+    else: main(out)
