@@ -9,7 +9,7 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | script | 100.0 | A+ | hook (100) |
 | storyboard | 95.9 | A+ | scene length (88) |
 | frames | 88.4 | B+ | host vs content (67) |
-| voice | 96.4 | A+ | loudness (80) |
+| voice | 96.7 | A+ | music under voice (67) |
 | motion | 99.3 | A+ | rhythm (98) |
 | direction | 96.4 | A+ | static character (86) |
 | render | 100.0 | A+ | opening frame (100) |
@@ -60,14 +60,14 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | captions visible | 100 | 6 | 0 scenes where OCR finds none of the spoken words |
 | visual review (LLM eyes) | 79 | 30 | 13 scenes judged, mean 79; weak: s5, s6b, s7; mute test: True |
 
-## voice  96.4
+## voice  96.7
 
 | dimension | score | weight | measured |
 |---|---|---|---|
 | intelligibility (whisper) | 100 | 22 | word error rate 2.7% (4 wrong, 0 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you' |
 | word-time agreement | 100 | 10 | whisper vs model: spread p90 168 ms (offset -53 ms, whisper runs early) |
-| loudness | 80 | 14 | -17.0 LUFS integrated, sample peak -2.0 dBFS |
-| music under voice | 100 | 8 | gaps are -14.5 dB vs speech |
+| loudness | 100 | 14 | -14.0 LUFS integrated, sample peak -2.0 dBFS |
+| music under voice | 67 | 8 | gaps are -9.4 dB vs speech |
 | pitch variety | 100 | 10 | pitch spread 3.5 semitones |
 | pace + pauses | 100 | 10 | rate CV 0.16, too fast none, too slow none, first sound at -0.01 s |
 | effects density | 100 | 6 | 6.8 sound effects per 10 s |
@@ -137,11 +137,10 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 1. **[frames/visual review (LLM eyes)] 79**: fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; Ravi only peeks in; the change rings are not visible in the sampled frame [s6b] chat grows with the conversation; the reply now arrives mid-scene [s7] hub with three linked nodes; the lower third is empty
 2. **[audio/narration clarity] 82**: deeper duck, EQ pocket, or a different bed
 3. **[frames/host vs content] 67**: move the block up or shrink it in: s8
-4. **[voice/loudness] 80**: re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.
+4. **[voice/music under voice] 67**: lower `music()` gain in mix.py or the sfx gain.
 
 ## History
 
-- 2026-12-05T17:06:49  93.5  {'script': 100.0, 'storyboard': 90.3, 'frames': 88.7, 'voice': 96.4, 'motion': 94.3, 'direction': 94.3, 'render': 86.1, 'audio': 93.5, 'engagement': 100.0}
 - 2026-12-05T17:41:12  96.5  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.3, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 100.0, 'audio': 93.5, 'engagement': 99.3}
 - 2026-12-05T17:46:21  96.5  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.3, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 100.0, 'audio': 93.6, 'engagement': 99.3}
 - 2026-12-05T18:49:59  95.2  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.3, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 86.1, 'audio': 94.5, 'engagement': 99.3}
@@ -149,3 +148,4 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 - 2026-12-05T18:55:23  95.2  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.3, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 86.1, 'audio': 94.5, 'engagement': 99.3}
 - 2026-12-05T19:15:26  96.6  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.4, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 100.0, 'audio': 94.5, 'engagement': 99.3}
 - 2026-12-05T19:30:22  96.6  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.4, 'voice': 96.4, 'motion': 99.3, 'direction': 96.4, 'render': 100.0, 'audio': 94.5, 'engagement': 99.3}
+- 2026-12-05T20:07:40  96.6  {'script': 100.0, 'storyboard': 95.9, 'frames': 88.4, 'voice': 96.7, 'motion': 99.3, 'direction': 96.4, 'render': 100.0, 'audio': 94.5, 'engagement': 99.3}

@@ -1,0 +1,115 @@
+{
+ "title": "unslop",
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "music": {
+  "mixkit": 732,
+  "start": 0
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "pronounce": {
+  "unslop": "un slop",
+  "vibecoded": "vibe coded",
+  "CC": "C C",
+  "Antigravity": "anti gravity",
+  "Sokolovsky": "Sokolovski"
+ },
+ "assets": {
+  "avatar": "assets/avatar.png",
+  "before": "assets/before.png",
+  "after": "assets/after.png",
+  "frames": "assets/frames.png"
+ },
+ "commands": [
+  "claude plugin install unslop",
+  "  --marketplace heydamir/unslop"
+ ],
+ "chat": {
+  "title": "claude code",
+  "user": "/unslop this dashboard",
+  "reply": "Audit, then a direction, then nine passes. Ready to edit?"
+ },
+ "author": "Damir Sokolovsky",
+ "assetTag": "the repo's own example",
+ "claims": [
+  25587,
+  35,
+  9,
+  25000
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps."
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called unslop, and it got there in just thirty five days."
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing."
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "say": "Then it picks a direction from your product."
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion."
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear."
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "say": "Install it with one line in Claude Code,"
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "say": "then type slash unslop and point it at your screen."
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link."
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post."
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything."
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "And the license is CC BY, so credit Damir if you remix it."
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "gap": 1.1
+  }
+ ]
+}

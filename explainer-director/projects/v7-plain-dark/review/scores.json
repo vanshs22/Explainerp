@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:22:01"
+  "at": "2026-12-05T20:08:39"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -195,7 +195,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:22:01"
+  "at": "2026-12-05T20:08:39"
  },
  "frames": {
   "stage": "frames",
@@ -292,11 +292,11 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:22:21"
+  "at": "2026-12-05T20:09:00"
  },
  "voice": {
   "stage": "voice",
-  "score": 96.4,
+  "score": 97.3,
   "dims": [
    {
     "name": "intelligibility (whisper)",
@@ -318,18 +318,18 @@
    },
    {
     "name": "loudness",
-    "score": 79.5,
+    "score": 100.0,
     "weight": 14,
-    "value": "-17.0 LUFS integrated, sample peak -2.0 dBFS",
+    "value": "-14.0 LUFS integrated, sample peak -2.0 dBFS",
     "note": "-16..-13 LUFS, peak below -1 dB",
     "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
     "blocker": false
    },
    {
     "name": "music under voice",
-    "score": 100.0,
+    "score": 72.7,
     "weight": 8,
-    "value": "gaps are -15.9 dB vs speech",
+    "value": "gaps are -9.8 dB vs speech",
     "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
     "fix": "lower `music()` gain in mix.py or the sfx gain.",
     "blocker": false
@@ -364,13 +364,13 @@
   ],
   "fixes": [
    {
-    "dim": "loudness",
-    "score": 79,
-    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."
+    "dim": "music under voice",
+    "score": 73,
+    "fix": "lower `music()` gain in mix.py or the sfx gain."
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:22:32"
+  "at": "2026-12-05T20:09:11"
  },
  "motion": {
   "stage": "motion",
@@ -421,7 +421,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:22:35"
+  "at": "2026-12-05T20:09:14"
  },
  "direction": {
   "stage": "direction",
@@ -439,7 +439,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:22:35"
+  "at": "2026-12-05T20:09:14"
  },
  "render": {
   "stage": "render",
@@ -484,7 +484,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:22:39"
+  "at": "2026-12-05T20:09:18"
  },
  "audio": {
   "stage": "audio",
@@ -565,7 +565,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:23:21"
+  "at": "2026-12-05T20:10:00"
  },
  "engagement": {
   "stage": "engagement",
@@ -634,6 +634,6 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:23:25"
+  "at": "2026-12-05T20:10:04"
  }
 }

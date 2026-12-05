@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:28:53"
+  "at": "2026-12-05T20:06:09"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -204,7 +204,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:28:53"
+  "at": "2026-12-05T20:06:09"
  },
  "frames": {
   "stage": "frames",
@@ -296,11 +296,11 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:29:16"
+  "at": "2026-12-05T20:06:32"
  },
  "voice": {
   "stage": "voice",
-  "score": 96.4,
+  "score": 96.7,
   "dims": [
    {
     "name": "intelligibility (whisper)",
@@ -322,18 +322,18 @@
    },
    {
     "name": "loudness",
-    "score": 79.6,
+    "score": 100.0,
     "weight": 14,
-    "value": "-17.0 LUFS integrated, sample peak -2.0 dBFS",
+    "value": "-14.0 LUFS integrated, sample peak -2.0 dBFS",
     "note": "-16..-13 LUFS, peak below -1 dB",
     "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
     "blocker": false
    },
    {
     "name": "music under voice",
-    "score": 100.0,
+    "score": 67.3,
     "weight": 8,
-    "value": "gaps are -14.5 dB vs speech",
+    "value": "gaps are -9.4 dB vs speech",
     "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
     "fix": "lower `music()` gain in mix.py or the sfx gain.",
     "blocker": false
@@ -368,13 +368,13 @@
   ],
   "fixes": [
    {
-    "dim": "loudness",
-    "score": 80,
-    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."
+    "dim": "music under voice",
+    "score": 67,
+    "fix": "lower `music()` gain in mix.py or the sfx gain."
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:29:27"
+  "at": "2026-12-05T20:06:44"
  },
  "motion": {
   "stage": "motion",
@@ -419,7 +419,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:29:30"
+  "at": "2026-12-05T20:06:47"
  },
  "direction": {
   "stage": "direction",
@@ -518,7 +518,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:29:30"
+  "at": "2026-12-05T20:06:47"
  },
  "render": {
   "stage": "render",
@@ -590,7 +590,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:29:34"
+  "at": "2026-12-05T20:06:51"
  },
  "audio": {
   "stage": "audio",
@@ -677,7 +677,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T19:30:18"
+  "at": "2026-12-05T20:07:36"
  },
  "engagement": {
   "stage": "engagement",
@@ -740,6 +740,6 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T19:30:22"
+  "at": "2026-12-05T20:07:40"
  }
 }

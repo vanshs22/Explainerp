@@ -5,7 +5,7 @@
  "background": "light",
  "topic": "unslop: a free skill that fixes AI-looking UI",
  "stage": "rendered",
- "version": 19,
+ "version": 20,
  "overrides": {
   "global": {
    "audio": {

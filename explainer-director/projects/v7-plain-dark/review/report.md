@@ -2,14 +2,14 @@
 
 Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and write review/approved.json {approved_by, final_sha1}**. A passing score is not an approval.
 
-**PASS**  overall 94.4 (A)  stages run: script, storyboard, frames, voice, motion, direction, render, audio, engagement  (gate: every stage >= 75, overall >= 85, no blockers)
+**PASS**  overall 94.5 (A)  stages run: script, storyboard, frames, voice, motion, direction, render, audio, engagement  (gate: every stage >= 75, overall >= 85, no blockers)
 
 | stage | score | grade | weakest dimension |
 |---|---|---|---|
 | script | 100.0 | A+ | hook (100) |
 | storyboard | 96.1 | A+ | scene length (88) |
 | frames | 78.5 | C | hierarchy (42) |
-| voice | 96.4 | A+ | loudness (80) |
+| voice | 97.3 | A+ | music under voice (73) |
 | motion | 91.5 | A | rhythm (83) |
 | direction | 100.0 | A+ | direction data (100) |
 | render | 100.0 | A+ | opening frame (100) |
@@ -59,14 +59,14 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | captions visible | 100 | 6 | 0 scenes where OCR finds none of the spoken words |
 | visual review (LLM eyes) | 79 | 30 | 13 scenes judged, mean 79; weak: s5, s6b, s7; mute test: True |
 
-## voice  96.4
+## voice  97.3
 
 | dimension | score | weight | measured |
 |---|---|---|---|
 | intelligibility (whisper) | 100 | 22 | word error rate 2.7% (4 wrong, 0 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you' |
 | word-time agreement | 100 | 10 | whisper vs model: spread p90 168 ms (offset -53 ms, whisper runs early) |
-| loudness | 80 | 14 | -17.0 LUFS integrated, sample peak -2.0 dBFS |
-| music under voice | 100 | 8 | gaps are -15.9 dB vs speech |
+| loudness | 100 | 14 | -14.0 LUFS integrated, sample peak -2.0 dBFS |
+| music under voice | 73 | 8 | gaps are -9.8 dB vs speech |
 | pitch variety | 100 | 10 | pitch spread 3.5 semitones |
 | pace + pauses | 100 | 10 | rate CV 0.16, too fast none, too slow none, first sound at -0.01 s |
 | effects density | 100 | 6 | 7.2 sound effects per 10 s |
@@ -126,11 +126,10 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 3. **[frames/hierarchy] 42**: make the key number/word 1.6x larger than its labels in the flat scenes: s1, s5, s6, s6b, s8
 4. **[engagement/visual progression] 74**: vary composition and device between neighbours
 5. **[motion/rhythm] 83**: give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 38-41s, 46-51s, 52-55s
-6. **[voice/loudness] 80**: re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.
+6. **[voice/music under voice] 73**: lower `music()` gain in mix.py or the sfx gain.
 
 ## History
 
-- 2026-12-05T16:49:49  89.9  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 75.4, 'direction': 100.0, 'render': 75.0, 'audio': 94.5, 'engagement': 93.9}
 - 2026-12-05T16:53:08  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
 - 2026-12-05T16:58:16  89.8  {'script': 100.0, 'storyboard': 96.1, 'frames': 76.6, 'voice': 96.4, 'motion': 76.2, 'direction': 100.0, 'render': 75.0, 'audio': 94.5, 'engagement': 93.8}
 - 2026-12-05T17:00:44  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
@@ -138,3 +137,4 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 - 2026-12-05T19:13:01  90.1  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 75.0, 'audio': 95.1, 'engagement': 94.1}
 - 2026-12-05T19:18:08  92.6  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 95.1, 'engagement': 94.1}
 - 2026-12-05T19:23:25  94.4  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 91.5, 'direction': 100.0, 'render': 100.0, 'audio': 95.1, 'engagement': 94.1}
+- 2026-12-05T20:10:04  94.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 97.3, 'motion': 91.5, 'direction': 100.0, 'render': 100.0, 'audio': 95.1, 'engagement': 94.1}

@@ -518,5 +518,31 @@
    "audio": 94.5,
    "engagement": 99.3
   }
+ },
+ {
+  "at": "2026-12-05T20:07:40",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 96.6,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.4,
+   "voice": 96.7,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
  }
 ]
