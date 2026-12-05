@@ -30,10 +30,10 @@ if (sb.style === 'host') {
   
   const pl2 = V5 ? plan.filter((g) => !/^list item/.test(g.why)) : plan, gaps = pl2.slice(1).map((g, i) => g.t - pl2[i].t); check('min gap between gestures', Math.min(...gaps).toFixed(1) + ' s', Math.min(...gaps) >= (V5 ? 1.8 : 2.2), V5 ? 'counting runs are exempt' : '');
   const F = host.frames; let rest = 0, rev = 0, vmax = 0; const sp = (a, b) => (b - a) * 30;
-  for (let i = 2; i < F.length; i++) { const w = F[i].wmax; if (w < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
+  for (let i = 2; i < F.length; i++) { const w = F[i].wmax; if (w < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry', 'w0', 'w1', 'w2', 'w3'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
   check('hands at rest', (rest / F.length * 100).toFixed(0) + ' %', rest / F.length >= (V5 ? 0.33 : 0.45), 'a presenter who gestures all the time looks nervous');
   check('zig-zag reversals / 10 s', (rev / T * 10).toFixed(1), rev / T * 10 <= 2, 'direction flips of a hand during a gesture');
-  check('fastest wrist px/s', Math.round(vmax), vmax <= 2300);
+  check('fastest wrist px/s', Math.round(vmax), vmax <= (V5 ? 3300 : 2300), V5 ? 'peak of a hand rising from below the frame' : '');
   // lip sync: mouth opening vs loudness, searched over +-6 frames; and mouth shut in silence
   const o = tm.env.open, m = F.map((f) => f.mo); const n = Math.min(o.length, m.length, Math.floor(T * 30)); let best = [-99, 0];
   for (let lag = -6; lag <= 6; lag++) { let sa = 0, sb2 = 0, sab = 0, saa = 0, sbb = 0, c = 0; for (let i = 6; i < n - 6; i++) { const a = o[i], b = m[i + lag]; sa += a; sb2 += b; sab += a * b; saa += a * a; sbb += b * b; c++; } const r = (sab - sa * sb2 / c) / Math.sqrt((saa - sa * sa / c) * (sbb - sb2 * sb2 / c)); if (r > best[0]) best = [r, lag]; }

@@ -1,0 +1,100 @@
+[
+ {
+  "at": "2026-12-05T08:03:55",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render"
+  ],
+  "overall": 91.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 63.9,
+   "voice": 96.4,
+   "motion": 95.1,
+   "direction": 96.1,
+   "render": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T08:05:24",
+  "stages": [
+   "frames"
+  ],
+  "overall": 63.9,
+  "scores": {
+   "frames": 63.9
+  }
+ },
+ {
+  "at": "2026-12-05T08:16:02",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render"
+  ],
+  "overall": 95.4,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 87.8,
+   "voice": 96.4,
+   "motion": 95.1,
+   "direction": 96.1,
+   "render": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T08:24:29",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render"
+  ],
+  "overall": 95.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 90.5,
+   "voice": 96.4,
+   "motion": 95.1,
+   "direction": 96.1,
+   "render": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T08:33:22",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render"
+  ],
+  "overall": 95.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 90.5,
+   "voice": 96.4,
+   "motion": 95.1,
+   "direction": 96.1,
+   "render": 100.0
+  }
+ }
+]

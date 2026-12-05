@@ -39,12 +39,13 @@ export function theme(name = 'white', accent = '#E8481C', accent2) {
     shadow: 'rgba(60,40,20,0.16)', good: '#2F9E5B', bad: '#D8432F', soft: accent + '1F', onAccent: '#FFFFFF', glow: accent + '14', code: '#16161A', codeInk: '#E9E7E1',
   };
   const black = {
-    name, accent, accent2, bg: '#0B0B0F', dot: '#1A1B22', ink: '#F4F2EC', muted: '#8E9099', card: '#15161D', border: '#262833',
+    name, accent, accent2, bg: '#0B0B0F', dot: '#1A1B22', ink: '#F4F2EC', muted: '#9A9CA6', card: '#1D1F29', border: '#34374A',
     shadow: 'rgba(0,0,0,0.55)', good: '#4ADE80', bad: '#FF5A4E', soft: accent + '26', onAccent: '#0B0B0F', glow: accent + '30', code: '#0E0F14', codeInk: '#E9E7E1',
   };
   // warm paper, like the reference reels: greige base, near-black ink, the accent used sparingly
   const cream = { ...white, bg: '#E8E4D9', dot: '#D9D4C6', muted: '#77726A', card: '#FBFAF5', border: '#D5CFC0', shadow: 'rgba(40,30,15,0.20)' };
   const T = name === 'black' ? black : name === 'cream' ? cream : white;
+  if (name !== 'black') T.onAccent = contrast('#FFFFFF', T.accent) >= 3.0 ? '#FFFFFF' : '#141413';
   T.accentText = ensure(T.accent, T.bg, 4.5); T.accentDisplay = ensure(T.accent, T.bg, 3.6); /* large display type needs 3:1; 3.6 keeps a margin and the colour */ T.accent2Text = ensure(T.accent2, T.bg, 4.5); T.muted = ensure(T.muted, T.bg, 4.5);
   return T;
 }
@@ -59,6 +60,15 @@ export const COMPS = {
   full:      { stage: { x: 60, y: 430, w: 960, h: 1240 }, host: { x: 890, y: 1925, scale: 0.55 }, furn: false },
   statement: { stage: { x: 60, y: 430, w: 960, h: 1000 }, host: { x: 880, y: 1750, scale: 0.62 }, furn: false, color: true },
 };
+
+// Plain (board) films have no host: the stage runs from under the eyebrow to above the captions, which sit low (see layout()). Same names as the host comps where they make sense.
+export const COMPS_BOARD = {
+  stack:     { stage: { x: 60, y: 330, w: 960, h: 1130 }, furn: false },
+  hero:      { stage: { x: 60, y: 300, w: 960, h: 1180 }, furn: false },
+  full:      { stage: { x: 60, y: 260, w: 960, h: 1220 }, furn: false },
+  statement: { stage: { x: 60, y: 330, w: 960, h: 1130 }, furn: false, color: true },
+};
+export const compsFor = (style) => (style === 'host' ? COMPS : COMPS_BOARD);
 
 // Layout slots (1080x1920). Host style leaves the lower 30% to the host; board style gives the stage the room.
 export function layout(style) {

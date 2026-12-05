@@ -46,6 +46,7 @@ def run(proj, render=True):
         for i_ in range(len(loose)):
             for j_ in range(i_ + 1, len(loose)):
                 p_, q_ = loose[i_], loose[j_]; ix = min(p_["x1"], q_["x1"]) - max(p_["x0"], q_["x0"]); iy = min(p_["y1"], q_["y1"]) - max(p_["y0"], q_["y0"])
+                if ix > 0 and iy > 0 and iy > 0.8 * min(p_['y1'] - p_['y0'], q_['y1'] - q_['y0']) and ix < 0.4 * min(p_['x1'] - p_['x0'], q_['x1'] - q_['x0']): continue  # two words side by side on one line
                 if ix > 0 and iy > 0 and ix * iy > 0.25 * min((p_["x1"] - p_["x0"]) * (p_["y1"] - p_["y0"]), (q_["x1"] - q_["x0"]) * (q_["y1"] - q_["y0"])): ov.append(f"{p_['t'][:14]} / {q_['t'][:14]}")
         hat = s.get("hostAt"); zone = host_zone
         if style == "host" and hat:  # V5: the host moves with the composition; his zone is his own bust, not a fixed corner

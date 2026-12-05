@@ -8,7 +8,7 @@ Writes <project>/review/report.md (scores, ranked fixes, history) and review/sco
 """
 import datetime, json, os, pathlib, subprocess, sys, time
 HERE = pathlib.Path(__file__).parent; sys.path.insert(0, str(HERE))
-W = {"script": 20, "storyboard": 25, "frames": 20, "voice": 15, "motion": 20, "direction": 18}; MIN_STAGE, MIN_ALL = 75, 85
+W = {"script": 20, "storyboard": 25, "frames": 20, "voice": 15, "motion": 20, "direction": 18, "render": 16}; MIN_STAGE, MIN_ALL = 75, 85
 
 def grade(x): return "A+" if x >= 95 else "A" if x >= 90 else "B+" if x >= 85 else "B" if x >= 80 else "C" if x >= 70 else "D" if x >= 60 else "F"
 
@@ -19,15 +19,17 @@ def run_stage(name, proj, render):
     if name == "voice": import voice_critic as m; return m.run(proj)
     if name == "motion": import motion_critic as m; return m.run(proj)
     if name == "direction": import direction_critic as m; return m.run(proj)
+    if name == "render": import render_critic as m; return m.run(proj)
 
 def main():
     a = sys.argv[1:]; proj = pathlib.Path(a[0]); flags = a[1:]; render = "--no-render" not in flags
     stages = [f for f in flags if f in W]
     if "--pre" in flags: stages += ["script", "storyboard"]
-    if "--post" in flags: stages += ["frames", "voice", "motion"]
+    if "--post" in flags: stages += ["frames", "voice", "motion", "render"]
     if "--pre" in flags and json.load(open(proj / "storyboard.json")).get("direct"): stages += ["direction"]
     if "--all" in flags or not stages: stages = list(W)
-    if not json.load(open(proj / "storyboard.json")).get("direct"): stages = [s for s in stages if s != "direction"]
+    if not json.load(open(proj / "storyboard.json")).get("direct"): stages = [s for s in stages if s not in ("direction", "render")]
+    if "--pre" in flags and "--post" not in flags and "--all" not in flags: stages = [s for s in stages if s != "render"]
     stages = [s for s in W if s in stages]; rev = proj / "review"; rev.mkdir(exist_ok=True)
     env = dict(os.environ); subprocess.run(["node", str(HERE / "export.mjs"), str(proj)], check=True, stdout=subprocess.DEVNULL, env=env)
     sf = rev / "scores.json"; allres = json.load(open(sf)) if sf.exists() else {}
@@ -50,7 +52,11 @@ def main():
     for i, (s, dm) in enumerate(fx, 1): L.append(f"{i}. **[{s}/{dm['name']}] {dm['score']:.0f}**: {dm['fix']}")
     if not fx: L.append("Nothing below 85.")
     if len(hist) > 1: L += ["", "## History", ""] + [f"- {h['at']}  {h['overall']}  {h['scores']}" for h in hist[-8:]]
+    import hashlib; ap = rev / "approved.json"; fin = proj / "final.mp4"; apv = json.load(open(ap)) if ap.exists() else None
+    status = "NOT HUMAN-APPROVED: a person must look at final.mp4 and write review/approved.json {approved_by, final_sha1}" if not apv else ("HUMAN-APPROVED" if fin.exists() and apv.get("final_sha1") == hashlib.sha1(open(fin, "rb").read()).hexdigest() else "APPROVAL IS STALE (final.mp4 changed since it was approved)")
+    L.insert(2, f"Production status: **{status}**. A passing score is not an approval."); L.insert(3, "")
     (rev / "report.md").write_text("\n".join(L) + "\n")
+    print(f"\nstatus: {status}")
     print(f"\n{'PASS' if ok else 'FAIL'}  overall {overall:.1f} ({grade(overall)})   report: {rev/'report.md'}")
     for i, (s, dm) in enumerate(fx[:6], 1): print(f"  {i}. [{s}/{dm['name']} {dm['score']:.0f}] {dm['fix'][:170]}")
     sys.exit(0 if ok else 1)

@@ -1,0 +1,1983 @@
+{
+ "style": "host",
+ "theme": "cream",
+ "accent": "#E8481C",
+ "palette": "ember",
+ "duration": 60.007,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+   "t0": 0,
+   "t1": 6.035,
+   "speech_t1": 5.895,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "twenty",
+    "free",
+    "skill"
+   ],
+   "host": null,
+   "label": "// 00 · hook",
+   "hostAt": {
+    "x": 770,
+    "y": 1566,
+    "scale": 0.72
+   },
+   "comp": "stack",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called unslop, and it got there in just thirty five days.",
+   "t0": 6.035,
+   "t1": 9.631,
+   "speech_t1": 9.491,
+   "nwords": 12,
+   "in": "whip",
+   "tone": null,
+   "key": [
+    "thirty",
+    "called",
+    "unslop"
+   ],
+   "host": null,
+   "label": "// 01 · introduction",
+   "hostAt": {
+    "x": 810,
+    "y": 1690,
+    "scale": 0.6
+   },
+   "comp": "hero",
+   "stageBottom": 1490,
+   "color": false
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing.",
+   "t0": 9.631,
+   "t1": 16.707,
+   "speech_t1": 16.407,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "uneven"
+   ],
+   "host": null,
+   "label": "// 02 · discovery",
+   "hostAt": {
+    "x": 770,
+    "y": 1566,
+    "scale": 0.72
+   },
+   "comp": "stack",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "say": "Then it picks a direction from your product.",
+   "t0": 16.707,
+   "t1": 19.045,
+   "speech_t1": 18.745,
+   "nwords": 8,
+   "in": null,
+   "tone": null,
+   "key": [
+    "picks",
+    "direction"
+   ],
+   "host": null,
+   "label": "// 03 · discovery",
+   "hostAt": {
+    "x": 880,
+    "y": 1750,
+    "scale": 0.62
+   },
+   "comp": "statement",
+   "stageBottom": 1430,
+   "color": true
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.",
+   "t0": 19.045,
+   "t1": 25.039,
+   "speech_t1": 24.899,
+   "nwords": 13,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "nine",
+    "spacing",
+    "color",
+    "icons",
+    "copy"
+   ],
+   "host": null,
+   "label": "// 04 · explanation",
+   "hostAt": {
+    "x": 810,
+    "y": 1690,
+    "scale": 0.6
+   },
+   "comp": "hero",
+   "stageBottom": 1490,
+   "color": false
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear.",
+   "t0": 25.039,
+   "t1": 30.378,
+   "speech_t1": 30.078,
+   "nwords": 14,
+   "in": "iris",
+   "tone": null,
+   "key": [
+    "same",
+    "dashboard"
+   ],
+   "host": null,
+   "label": "// 05 · transformation",
+   "hostAt": {
+    "x": 890,
+    "y": 1925,
+    "scale": 0.55
+   },
+   "comp": "full",
+   "stageBottom": 1670,
+   "color": false
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "say": "Install it with one line in Claude Code,",
+   "t0": 30.378,
+   "t1": 32.886,
+   "speech_t1": 32.586,
+   "nwords": 8,
+   "in": "zoom",
+   "tone": null,
+   "key": [
+    "one",
+    "install"
+   ],
+   "host": null,
+   "label": "// 06 · demonstration",
+   "hostAt": {
+    "x": 770,
+    "y": 1566,
+    "scale": 0.72
+   },
+   "comp": "stack",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "say": "then type slash unslop and point it at your screen.",
+   "t0": 32.886,
+   "t1": 35.683,
+   "speech_t1": 35.543,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [
+    "type",
+    "slash"
+   ],
+   "host": null,
+   "label": "// 07 · demonstration",
+   "hostAt": {
+    "x": 300,
+    "y": 1566,
+    "scale": 0.72,
+    "flip": true
+   },
+   "comp": "left",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link.",
+   "t0": 35.683,
+   "t1": 41.058,
+   "speech_t1": 40.918,
+   "nwords": 20,
+   "in": "whip",
+   "tone": null,
+   "key": [
+    "works",
+    "codex"
+   ],
+   "host": null,
+   "label": "// 08 · resolution",
+   "hostAt": {
+    "x": 810,
+    "y": 1690,
+    "scale": 0.6
+   },
+   "comp": "hero",
+   "stageBottom": 1490,
+   "color": false
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post.",
+   "t0": 41.058,
+   "t1": 45.604,
+   "speech_t1": 45.464,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "make",
+    "short"
+   ],
+   "host": null,
+   "label": "// 09 · resolution",
+   "hostAt": {
+    "x": 770,
+    "y": 1566,
+    "scale": 0.72
+   },
+   "comp": "stack",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything.",
+   "t0": 45.604,
+   "t1": 51.156,
+   "speech_t1": 50.856,
+   "nwords": 19,
+   "in": "iris",
+   "tone": null,
+   "key": [
+    "catch",
+    "fixes"
+   ],
+   "host": null,
+   "label": "// 10 · conflict",
+   "hostAt": {
+    "x": 810,
+    "y": 1690,
+    "scale": 0.6
+   },
+   "comp": "hero",
+   "stageBottom": 1490,
+   "color": false
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "And the license is CC BY, so credit Damir if you remix it.",
+   "t0": 51.156,
+   "t1": 55.009,
+   "speech_t1": 54.709,
+   "nwords": 13,
+   "in": "zoom",
+   "tone": null,
+   "key": [
+    "license",
+    "credit"
+   ],
+   "host": null,
+   "label": "// 11 · resolution",
+   "hostAt": {
+    "x": 770,
+    "y": 1566,
+    "scale": 0.72
+   },
+   "comp": "stack",
+   "stageBottom": 1310,
+   "color": false
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "t0": 55.009,
+   "t1": 61.107,
+   "speech_t1": 60.007,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "star",
+    "run"
+   ],
+   "host": null,
+   "label": "// 12 · cta",
+   "hostAt": {
+    "x": 540,
+    "y": 1520,
+    "scale": 1.04
+   },
+   "comp": "close",
+   "stageBottom": 1130,
+   "color": false
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "collage",
+   "t0": 0,
+   "t1": 6.035,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 710
+   },
+   "text": "before | before | #D8432F | swing | after | after | #2F9E5B | drop",
+   "numbers": [
+    0,
+    0.03,
+    0.78,
+    0.94,
+    -3,
+    1,
+    0.05,
+    0.2,
+    0.3,
+    0.22,
+    0,
+    0.78,
+    0.94,
+    4,
+    0,
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "item",
+     "t": 2.56,
+     "i": 1
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s1_1",
+   "type": "kinetic",
+   "t0": 0,
+   "t1": 6.035,
+   "rect": {
+    "x": 60,
+    "y": 1160,
+    "w": 960,
+    "h": 150
+   },
+   "text": "25000 | number",
+   "numbers": [
+    130,
+    1.5
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 0.8350000000000001,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 6.035,
+   "t1": 9.631,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 720
+   },
+   "text": "avatar | heydamir | unslop | A Claude skill that turns vibecoded, AI-looking UI into a designed interface. | JavaScript | CC BY | 35 days old",
+   "numbers": [
+    25587,
+    1648,
+    731
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 5.9453
+    },
+    {
+     "op": "ring",
+     "t": 7.4703
+    },
+    {
+     "op": "rate",
+     "t": 8.1703
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s2_1",
+   "type": "timeline",
+   "t0": 5.9453,
+   "t1": 9.631,
+   "rect": {
+    "x": 60,
+    "y": 1190,
+    "w": 960,
+    "h": 290
+   },
+   "text": "day 0 | repo created | day 35 | today |  days",
+   "numbers": [
+    2.2,
+    0.06,
+    0.94,
+    0,
+    35
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "node",
+     "t": 5.9453,
+     "i": 0
+    },
+    {
+     "op": "run",
+     "t": 7.6953
+    },
+    {
+     "op": "node",
+     "t": 8.7703,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s3_0",
+   "type": "magnify",
+   "t0": 9.631,
+   "t1": 16.707,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 710
+   },
+   "text": "before | purple gradients | glows | emoji icons | shouty copy | uneven spacing",
+   "numbers": [
+    150,
+    2.3
+   ],
+   "assets": [
+    "before"
+   ],
+   "ev": [
+    {
+     "op": "look",
+     "t": 11.8913
+    },
+    {
+     "op": "look",
+     "t": 12.8363
+    },
+    {
+     "op": "look",
+     "t": 13.3113
+    },
+    {
+     "op": "look",
+     "t": 14.4363
+    },
+    {
+     "op": "look",
+     "t": 15.3113
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_1",
+   "type": "kinetic",
+   "t0": 9.631,
+   "t1": 16.707,
+   "rect": {
+    "x": 60,
+    "y": 1160,
+    "w": 960,
+    "h": 150
+   },
+   "text": "The audit | keyword",
+   "numbers": [
+    100
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 9.9163,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_0",
+   "type": "kinetic",
+   "t0": 16.707,
+   "t1": 19.045,
+   "rect": {
+    "x": 60,
+    "y": 650,
+    "w": 960,
+    "h": 560
+   },
+   "text": "A direction | headline | Then it picks from your product | support",
+   "numbers": [
+    167,
+    80
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 16.6173,
+     "i": 1
+    },
+    {
+     "op": "part",
+     "t": 17.2423,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_0",
+   "type": "kinetic",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 200
+   },
+   "text": "Nine Passes | keyword",
+   "numbers": [
+    96
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 18.9553,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_1",
+   "type": "tiles",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 660,
+    "w": 960,
+    "h": 600
+   },
+   "text": "Spacing | ruler | Color | palette | Icons | shapes | Copy | message-square | Type | type | Layout | layout-dashboard | Details | zoom-in | Visuals | image | Motion | play",
+   "numbers": [
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 20.480300000000003,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 21.0503,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 21.485300000000002,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 22.0853,
+     "i": 3
+    },
+    {
+     "op": "pop",
+     "t": 22.4953,
+     "i": 4
+    },
+    {
+     "op": "pop",
+     "t": 22.875300000000003,
+     "i": 5
+    },
+    {
+     "op": "pop",
+     "t": 23.355300000000003,
+     "i": 6
+    },
+    {
+     "op": "pop",
+     "t": 23.855300000000003,
+     "i": 7
+    },
+    {
+     "op": "pop",
+     "t": 24.255300000000002,
+     "i": 8
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_2",
+   "type": "progress",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 1290,
+    "w": 960,
+    "h": 200
+   },
+   "text": "items",
+   "numbers": [
+    9
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "tick",
+     "t": 20.480300000000003,
+     "i": 0
+    },
+    {
+     "op": "tick",
+     "t": 21.0503,
+     "i": 1
+    },
+    {
+     "op": "tick",
+     "t": 21.485300000000002,
+     "i": 2
+    },
+    {
+     "op": "tick",
+     "t": 22.0853,
+     "i": 3
+    },
+    {
+     "op": "tick",
+     "t": 22.4953,
+     "i": 4
+    },
+    {
+     "op": "tick",
+     "t": 22.875300000000003,
+     "i": 5
+    },
+    {
+     "op": "tick",
+     "t": 23.355300000000003,
+     "i": 6
+    },
+    {
+     "op": "tick",
+     "t": 23.855300000000003,
+     "i": 7
+    },
+    {
+     "op": "tick",
+     "t": 24.255300000000002,
+     "i": 8
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s5_0",
+   "type": "slider",
+   "t0": 25.039,
+   "t1": 30.378,
+   "rect": {
+    "x": 60,
+    "y": 500,
+    "w": 960,
+    "h": 1100
+   },
+   "text": "before | after | before | after | the repo's own example",
+   "numbers": [
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "reveal",
+     "t": 26.799300000000002
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s6_0",
+   "type": "kinetic",
+   "t0": 30.378,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 490,
+    "w": 960,
+    "h": 270
+   },
+   "text": "ONE LINE | keyword",
+   "numbers": [
+    130
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 30.937600000000003,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_1",
+   "type": "code",
+   "t0": 30.2876,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 780,
+    "w": 960,
+    "h": 470
+   },
+   "text": "terminal | claude plugin install unslop |   --marketplace heydamir/unslop",
+   "numbers": [
+    38
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 30.2876,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 31.1626,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6b_0",
+   "type": "chat",
+   "t0": 32.886,
+   "t1": 35.683,
+   "rect": {
+    "x": 60,
+    "y": 520,
+    "w": 960,
+    "h": 700
+   },
+   "text": "claude code | user | /unslop this dashboard | ai | Audit, then a direction, then nine passes. Ready to edit?",
+   "numbers": [
+    660
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "msg",
+     "t": 32.9463,
+     "i": 0
+    },
+    {
+     "op": "msg",
+     "t": 34.8213,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_0",
+   "type": "kinetic",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 260
+   },
+   "text": "Works | support | with | keyword",
+   "numbers": [
+    70,
+    112
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 36.068000000000005,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_1",
+   "type": "tiles",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 720,
+    "w": 960,
+    "h": 770
+   },
+   "text": "Codex | sparkles | Antigravity | sparkles | Site link | globe",
+   "numbers": [
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 36.493,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 37.068000000000005,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 39.233000000000004,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_0",
+   "type": "phone",
+   "t0": 41.058,
+   "t1": 45.604,
+   "rect": {
+    "x": 80,
+    "y": 430,
+    "w": 420,
+    "h": 880
+   },
+   "text": "frames | preview",
+   "numbers": [],
+   "assets": [
+    "frames"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s8_1",
+   "type": "notify",
+   "t0": 42.6682,
+   "t1": 45.604,
+   "rect": {
+    "x": 510,
+    "y": 580,
+    "w": 510,
+    "h": 420
+   },
+   "text": "send | Screen cleaning itself up |  | send | Ready to post | ",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 42.6682,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 44.6433,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "kinetic",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 200
+   },
+   "text": "The Catch | headline",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 45.5143,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "table",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 654,
+    "w": 960,
+    "h": 836
+   },
+   "text": " | result | How your product looks | yes | What it does | no | Asks before it edits anything | yes",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "row",
+     "t": 46.3392,
+     "i": 0
+    },
+    {
+     "op": "row",
+     "t": 47.8492,
+     "i": 1
+    },
+    {
+     "op": "row",
+     "t": 49.074200000000005,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_0",
+   "type": "kinetic",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 500,
+    "w": 960,
+    "h": 400
+   },
+   "text": "CC BY 4.0 | headline | free to remix, with credit | note",
+   "numbers": [
+    150
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 51.6909,
+     "i": 0
+    },
+    {
+     "op": "part",
+     "t": 53.9159,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_1",
+   "type": "profile",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 940,
+    "w": 960,
+    "h": 300
+   },
+   "text": "avatar | Damir Sokolovsky | @heydamir",
+   "numbers": [],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "credit",
+     "t": 52.965900000000005
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s11_0",
+   "type": "kinetic",
+   "t0": 55.009,
+   "t1": 61.107,
+   "rect": {
+    "x": 60,
+    "y": 430,
+    "w": 960,
+    "h": 690
+   },
+   "text": "Star it. | keyword | Run it. | headline | Tell me. | keyword | which slop sign you hate most | note",
+   "numbers": [
+    104,
+    104,
+    104,
+    34,
+    18
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 54.9185,
+     "i": 0
+    },
+    {
+     "op": "part",
+     "t": 55.3935,
+     "i": 1
+    },
+    {
+     "op": "part",
+     "t": 57.8735,
+     "i": 2
+    },
+    {
+     "op": "part",
+     "t": 58.1985,
+     "i": 3
+    }
+   ],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 41,
+ "unknownBlocks": [],
+ "host": {
+  "plan": [
+   {
+    "t": 1.49,
+    "g": "point",
+    "why": "bignum"
+   },
+   {
+    "t": 6.7253,
+    "g": "surprised",
+    "why": "bignum"
+   },
+   {
+    "t": 11.2713,
+    "g": "stop",
+    "why": "frustration"
+   },
+   {
+    "t": 11.921299999999999,
+    "g": "count1",
+    "why": "list item 1/5"
+   },
+   {
+    "t": 12.866299999999999,
+    "g": "count2",
+    "why": "list item 2/5"
+   },
+   {
+    "t": 13.341299999999999,
+    "g": "count3",
+    "why": "list item 3/5"
+   },
+   {
+    "t": 14.466299999999999,
+    "g": "count4",
+    "why": "list item 4/5"
+   },
+   {
+    "t": 15.341299999999999,
+    "g": "count5",
+    "why": "list item 5/5"
+   },
+   {
+    "t": 16.6973,
+    "g": "explainR",
+    "why": "explain"
+   },
+   {
+    "t": 19.0353,
+    "g": "together",
+    "why": "explain"
+   },
+   {
+    "t": 20.5103,
+    "g": "explainBoth",
+    "why": "list item (long list)"
+   },
+   {
+    "t": 22.525299999999998,
+    "g": "point",
+    "why": "list item (long list)"
+   },
+   {
+    "t": 24.2853,
+    "g": "spread",
+    "why": "list item (long list)"
+   },
+   {
+    "t": 28.2293,
+    "g": "explain",
+    "why": "explain"
+   },
+   {
+    "t": 34.2013,
+    "g": "confident",
+    "why": "instruction"
+   },
+   {
+    "t": 37.523,
+    "g": "explainR",
+    "why": "explain"
+   },
+   {
+    "t": 41.0483,
+    "g": "spread",
+    "why": "positive"
+   },
+   {
+    "t": 44.4982,
+    "g": "thumbs",
+    "why": "positive"
+   },
+   {
+    "t": 47.9292,
+    "g": "together",
+    "why": "negation"
+   },
+   {
+    "t": 51.1459,
+    "g": "confident",
+    "why": "explain"
+   },
+   {
+    "t": 55.4735,
+    "g": "explainBoth",
+    "why": "fun"
+   },
+   {
+    "t": 58.4035,
+    "g": "shrug",
+    "why": "frustration"
+   }
+  ],
+  "gestures_per_min": 21.997433632742847,
+  "min_gap": 0.47499999999999964,
+  "rest_frac": 0.42207792207792205,
+  "zigzag_per10s": 0.16664722449047611,
+  "vmax": 2912.1485855659594,
+  "lip_corr": 0.36722905974970366,
+  "lip_lag": 0,
+  "mouth_open_in_silence": 0.0830860534124629,
+  "mouth_shapes": 23,
+  "look": "ravi"
+ },
+ "v5": {
+  "gestures": [
+   {
+    "t": 1.49,
+    "g": "point",
+    "why": "bignum",
+    "anchored": true
+   },
+   {
+    "t": 6.73,
+    "g": "surprised",
+    "why": "bignum",
+    "anchored": false
+   },
+   {
+    "t": 11.27,
+    "g": "stop",
+    "why": "frustration",
+    "anchored": false
+   },
+   {
+    "t": 11.92,
+    "g": "count1",
+    "why": "list item 1/5",
+    "anchored": false
+   },
+   {
+    "t": 12.87,
+    "g": "count2",
+    "why": "list item 2/5",
+    "anchored": false
+   },
+   {
+    "t": 13.34,
+    "g": "count3",
+    "why": "list item 3/5",
+    "anchored": false
+   },
+   {
+    "t": 14.47,
+    "g": "count4",
+    "why": "list item 4/5",
+    "anchored": false
+   },
+   {
+    "t": 15.34,
+    "g": "count5",
+    "why": "list item 5/5",
+    "anchored": false
+   },
+   {
+    "t": 16.7,
+    "g": "explainR",
+    "why": "explain",
+    "anchored": false
+   },
+   {
+    "t": 19.04,
+    "g": "together",
+    "why": "explain",
+    "anchored": false
+   },
+   {
+    "t": 20.51,
+    "g": "explainBoth",
+    "why": "list item (long list)",
+    "anchored": false
+   },
+   {
+    "t": 22.53,
+    "g": "point",
+    "why": "list item (long list)",
+    "anchored": true
+   },
+   {
+    "t": 24.29,
+    "g": "spread",
+    "why": "list item (long list)",
+    "anchored": false
+   },
+   {
+    "t": 28.23,
+    "g": "explain",
+    "why": "explain",
+    "anchored": false
+   },
+   {
+    "t": 34.2,
+    "g": "confident",
+    "why": "instruction",
+    "anchored": false
+   },
+   {
+    "t": 37.52,
+    "g": "explainR",
+    "why": "explain",
+    "anchored": false
+   },
+   {
+    "t": 41.05,
+    "g": "spread",
+    "why": "positive",
+    "anchored": false
+   },
+   {
+    "t": 44.5,
+    "g": "thumbs",
+    "why": "positive",
+    "anchored": false
+   },
+   {
+    "t": 47.93,
+    "g": "together",
+    "why": "negation",
+    "anchored": false
+   },
+   {
+    "t": 51.15,
+    "g": "confident",
+    "why": "explain",
+    "anchored": false
+   },
+   {
+    "t": 55.47,
+    "g": "explainBoth",
+    "why": "fun",
+    "anchored": false
+   },
+   {
+    "t": 58.4,
+    "g": "shrug",
+    "why": "frustration",
+    "anchored": false
+   }
+  ],
+  "expr": [
+   {
+    "t": 0,
+    "e": "surprised"
+   },
+   {
+    "t": 5.9052999999999995,
+    "e": "neutral"
+   },
+   {
+    "t": 9.5013,
+    "e": "curious"
+   },
+   {
+    "t": 11.8513,
+    "e": "neutral"
+   },
+   {
+    "t": 13.2713,
+    "e": "happy"
+   },
+   {
+    "t": 14.3963,
+    "e": "smiling"
+   },
+   {
+    "t": 16.577299999999997,
+    "e": "neutral"
+   },
+   {
+    "t": 18.9153,
+    "e": "happy"
+   },
+   {
+    "t": 21.010299999999997,
+    "e": "smiling"
+   },
+   {
+    "t": 22.045299999999997,
+    "e": "happy"
+   },
+   {
+    "t": 23.8153,
+    "e": "smiling"
+   },
+   {
+    "t": 24.909299999999998,
+    "e": "happy"
+   },
+   {
+    "t": 26.7593,
+    "e": "thinking"
+   },
+   {
+    "t": 28.109299999999998,
+    "e": "smiling"
+   },
+   {
+    "t": 30.2476,
+    "e": "happy"
+   },
+   {
+    "t": 32.7563,
+    "e": "smiling"
+   },
+   {
+    "t": 33.731300000000005,
+    "e": "happy"
+   },
+   {
+    "t": 35.553000000000004,
+    "e": "excited"
+   },
+   {
+    "t": 36.903000000000006,
+    "e": "smiling"
+   },
+   {
+    "t": 40.9283,
+    "e": "excited"
+   },
+   {
+    "t": 44.3782,
+    "e": "happy"
+   },
+   {
+    "t": 45.4743,
+    "e": "serious"
+   },
+   {
+    "t": 47.809200000000004,
+    "e": "skeptical"
+   },
+   {
+    "t": 48.809200000000004,
+    "e": "neutral"
+   },
+   {
+    "t": 51.0259,
+    "e": "happy"
+   },
+   {
+    "t": 52.7759,
+    "e": "smiling"
+   },
+   {
+    "t": 54.8785,
+    "e": "happy"
+   },
+   {
+    "t": 57.7085,
+    "e": "frustrated"
+   }
+  ],
+  "gaze": 3,
+  "comps": [
+   "stack",
+   "hero",
+   "stack",
+   "statement",
+   "hero",
+   "full",
+   "stack",
+   "left",
+   "hero",
+   "stack",
+   "hero",
+   "stack",
+   "close"
+  ],
+  "enters": [
+   {
+    "id": "s1_0",
+    "type": "collage",
+    "enter": "swing"
+   },
+   {
+    "id": "s1_1",
+    "type": "kinetic",
+    "enter": "rise"
+   },
+   {
+    "id": "s2_0",
+    "type": "repo",
+    "enter": "whipIn"
+   },
+   {
+    "id": "s2_1",
+    "type": "timeline",
+    "enter": "wipe"
+   },
+   {
+    "id": "s3_0",
+    "type": "magnify",
+    "enter": "float"
+   },
+   {
+    "id": "s3_1",
+    "type": "kinetic",
+    "enter": "rise"
+   },
+   {
+    "id": "s4_0",
+    "type": "kinetic",
+    "enter": "zoom"
+   },
+   {
+    "id": "s4b_0",
+    "type": "kinetic",
+    "enter": "float"
+   },
+   {
+    "id": "s4b_1",
+    "type": "tiles",
+    "enter": "pop"
+   },
+   {
+    "id": "s4b_2",
+    "type": "progress",
+    "enter": "wipe"
+   },
+   {
+    "id": "s5_0",
+    "type": "slider",
+    "enter": "swing"
+   },
+   {
+    "id": "s6_0",
+    "type": "kinetic",
+    "enter": "zoomIn"
+   },
+   {
+    "id": "s6_1",
+    "type": "code",
+    "enter": "wipe"
+   },
+   {
+    "id": "s6b_0",
+    "type": "chat",
+    "enter": "float"
+   },
+   {
+    "id": "s7_0",
+    "type": "kinetic",
+    "enter": "whipIn"
+   },
+   {
+    "id": "s7_1",
+    "type": "tiles",
+    "enter": "pop"
+   },
+   {
+    "id": "s8_0",
+    "type": "phone",
+    "enter": "drop"
+   },
+   {
+    "id": "s8_1",
+    "type": "notify",
+    "enter": "float"
+   },
+   {
+    "id": "s9_0",
+    "type": "kinetic",
+    "enter": "rise"
+   },
+   {
+    "id": "s9_1",
+    "type": "table",
+    "enter": "wipe"
+   },
+   {
+    "id": "s10_0",
+    "type": "kinetic",
+    "enter": "zoomIn"
+   },
+   {
+    "id": "s10_1",
+    "type": "profile",
+    "enter": "float"
+   },
+   {
+    "id": "s11_0",
+    "type": "kinetic",
+    "enter": "rise"
+   }
+  ],
+  "transitions": [
+   null,
+   "whip",
+   null,
+   null,
+   "wipe",
+   "iris",
+   "zoom",
+   null,
+   "whip",
+   null,
+   "iris",
+   "zoom",
+   null
+  ],
+  "cams": [
+   [
+    1,
+    1.05
+   ],
+   [
+    1.045,
+    1
+   ],
+   [
+    1,
+    1.03
+   ],
+   [
+    1,
+    1.05
+   ],
+   [
+    1.045,
+    1
+   ],
+   [
+    1,
+    1.03
+   ],
+   [
+    1,
+    1.05
+   ],
+   [
+    1.045,
+    1
+   ],
+   [
+    1,
+    1.03
+   ],
+   [
+    1,
+    1.05
+   ],
+   [
+    1.045,
+    1
+   ],
+   [
+    1,
+    1.03
+   ],
+   [
+    1,
+    1.05
+   ]
+  ],
+  "longestEventGap": 4.42,
+  "longestEventGapAt": 1.5,
+  "armsVisibleFrac": 0.52,
+  "energyPerSec": [
+   3.6,
+   722.9,
+   138.3,
+   535.6,
+   1.1,
+   1.7,
+   1583,
+   687,
+   781,
+   3.8,
+   41.1,
+   1388.1,
+   734.5,
+   20.5,
+   3.2,
+   3.5,
+   99.1,
+   90.6,
+   1538.3,
+   744.9,
+   665.3,
+   205.2,
+   1315,
+   115.3,
+   1150.2,
+   1308.9,
+   31.7,
+   78.4,
+   541.4,
+   653.3,
+   68.9,
+   42.5,
+   3.4,
+   110.6,
+   449.1,
+   607.3,
+   4.2,
+   646.3,
+   335.4,
+   252,
+   1102.8,
+   671.5,
+   1316.7,
+   8.1,
+   698.7,
+   547.4,
+   107.5,
+   1251.7,
+   611.9,
+   1480.3,
+   203.8,
+   344.3,
+   608.4,
+   5.5,
+   2.7,
+   1265.2,
+   296.3,
+   870.3,
+   1168.4,
+   1158.1
+  ],
+  "keyTimes": [
+   0.12,
+   0.34,
+   0.92,
+   2.64,
+   6.03,
+   6.2,
+   6.5,
+   7.55,
+   7.78,
+   8.25,
+   8.85,
+   10,
+   11.97,
+   12.92,
+   13.39,
+   14.52,
+   15.39,
+   16.7,
+   16.97,
+   17.32,
+   19.04,
+   19.49,
+   20.56,
+   21.13,
+   21.57,
+   22.17,
+   22.58,
+   22.96,
+   23.44,
+   23.94,
+   24.34,
+   25.03,
+   25.33,
+   25.9,
+   26.88,
+   30.37,
+   31.02,
+   31.24,
+   33.03,
+   33.33,
+   34.9,
+   36.15,
+   36.57,
+   37.15,
+   39.31,
+   41.47,
+   41.8,
+   42.75,
+   44.72,
+   45.59,
+   45.69,
+   46.42,
+   47.93,
+   49.15,
+   51.77,
+   53.05,
+   54,
+   55,
+   55.47,
+   57.95,
+   58.28
+  ],
+  "eventTimes": [
+   2.56,
+   0.84,
+   5.95,
+   7.47,
+   8.17,
+   5.95,
+   7.7,
+   8.77,
+   11.89,
+   12.84,
+   13.31,
+   14.44,
+   15.31,
+   9.92,
+   16.62,
+   17.24,
+   18.96,
+   20.48,
+   21.05,
+   21.49,
+   22.09,
+   22.5,
+   22.88,
+   23.36,
+   23.86,
+   24.26,
+   20.48,
+   21.05,
+   21.49,
+   22.09,
+   22.5,
+   22.88,
+   23.36,
+   23.86,
+   24.26,
+   26.8,
+   30.94,
+   30.29,
+   31.16,
+   32.95,
+   34.82,
+   36.07,
+   36.49,
+   37.07,
+   39.23,
+   42.67,
+   44.64,
+   45.51,
+   46.34,
+   47.85,
+   49.07,
+   51.69,
+   53.92,
+   52.97,
+   54.92,
+   55.39,
+   57.87,
+   58.2
+  ],
+  "maxBlocks": 3,
+  "kineticRoles": [
+   "number",
+   "keyword",
+   "headline",
+   "support",
+   "note"
+  ],
+  "types": [
+   "collage+kinetic",
+   "repo+timeline",
+   "kinetic+magnify",
+   "kinetic",
+   "kinetic+progress+tiles",
+   "slider",
+   "code+kinetic",
+   "chat",
+   "kinetic+tiles",
+   "notify+phone",
+   "kinetic+table",
+   "kinetic+profile",
+   "kinetic"
+  ],
+  "colorScenes": 1,
+  "tones": [
+   "cream"
+  ],
+  "beats": [
+   [
+    "bignum"
+   ],
+   [
+    "explain",
+    "bignum"
+   ],
+   [
+    "look",
+    "frustration",
+    "explain",
+    "explain",
+    "explain",
+    "explain"
+   ],
+   [
+    "explain"
+   ],
+   [
+    "explain",
+    "explain",
+    "instruction",
+    "explain",
+    "explain"
+   ],
+   [
+    "explain",
+    "explain",
+    "look",
+    "explain",
+    "explain"
+   ],
+   [
+    "instruction"
+   ],
+   [
+    "instruction",
+    "instruction"
+   ],
+   [
+    "positive",
+    "explain",
+    "explain"
+   ],
+   [
+    "positive",
+    "positive"
+   ],
+   [
+    "negation",
+    "positive",
+    "negation",
+    "explain"
+   ],
+   [
+    "explain",
+    "cta"
+   ],
+   [
+    "cta",
+    "fun",
+    "frustration"
+   ]
+  ]
+ }
+}

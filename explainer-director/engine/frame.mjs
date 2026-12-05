@@ -123,7 +123,7 @@ export function makeFrame(tl, sb, A, hostDraw) {
         const { r: R, rot: br } = rectAt(b, t), id = idle(t, b.z + (b.id.length || 0)), sw = (b.float || ['collage', 'window', 'phone', 'shot'].includes(b.type)) && V5 ? id : { dy: 0, rot: 0 };
         ctx.save(); const cx = R.x + R.w / 2, cy = R.y + R.h / 2; ctx.translate(cx + tf.dx, cy + tf.dy + sw.dy); ctx.rotate(br + tf.rot + sw.rot); ctx.scale(tf.s, tf.s); ctx.translate(-cx, -cy); ctx.globalAlpha = alpha;
         if (tf.clip < 1) { ctx.beginPath(); if (tf.mask === 'left') ctx.rect(R.x - 60, R.y - 80, (R.w + 120) * tf.clip, R.h + 160); else ctx.rect(R.x - 60, R.y - 60, R.w + 120, R.h + 120); ctx.clip(); }
-        DEV[b.type](ctx, { lt, ltf: (fi ?? t * 30) / 30 - b.t0, R, th: bth, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A, t, b });
+        DEV[b.type](ctx, { pre: e0, lt, ltf: (fi ?? t * 30) / 30 - b.t0, R, th: bth, p: b.props, ev: b.ev.map((e) => ({ ...e, t: e.t - b.t0 })), A, t, b });
         ctx.restore();
       }
       ctx.restore();
@@ -132,7 +132,7 @@ export function makeFrame(tl, sb, A, hostDraw) {
     finish(ctx, base, W, H);
     captions(ctx, s, t, th, L, sb.style);
     furniture(ctx, s, t, th, sb, W);
-    if (V5 && s.compD && s.compD.furn && sb.clock !== false) clockCard(ctx, th, t, 1 - ck);
+    if (V5 && sb.style === 'host' && s.compD && s.compD.furn && sb.clock !== false) clockCard(ctx, th, t, 1 - ck);
     for (const sc of scenes) if (sc.in === 'wipe' && Math.abs(t - sc.t0) < 0.25) { const p = ease.whip(clamp((t - (sc.t0 - 0.25)) / 0.5)), x0 = -W * 1.2 + p * W * 2.4; ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x0 + 140, 0); ctx.lineTo(x0 + W * 1.2 + 140, 0); ctx.lineTo(x0 + W * 1.2, H); ctx.lineTo(x0, H); ctx.closePath(); ctx.fill(); }
     // transitions: dots wipe is centred on the scene boundary; flash is a white blink; iris is an accent circle that closes over the old scene and opens on the new one
     for (const sc of scenes) {

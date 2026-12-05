@@ -26,3 +26,15 @@ question (curious, think), fun (laughing), big number (surprised, wow, point at 
 
 ## Rules the code keeps
 Hands rest at least a third of the time; counting runs excepted, two gestures never start closer than 1.8 s; the body, head, face and gaze move continuously (idle sway, breathing, blinks, weight shift), so a still hand is not a frozen character.
+
+## V6: from a script to a film (both styles)
+`projects/<n>/script.json` holds the spoken lines and the choices: `style` ("host" or "board"), `preset` ("auto" or a name in `engine/style.mjs`), assets, `commands`, `chat`, research. Then:
+```
+node tools/autoboard.mjs projects/<n>     # -> storyboard.json + direction.v1.json (what each scene is, which concept won, the alternatives)
+python tools/voice.py projects/<n>        # -> narration + timing.json (or reuse a timing.json for the same lines)
+node tools/lint.mjs projects/<n>
+tools/build.sh projects/<n> --skip-voice --force --no-critic   # render, mix, mux
+python tools/critic/critic.py projects/<n> --all               # includes the direction and render stages for sb.direct films
+```
+A plain (board) film uses the same planner, devices and motion; only the stage rectangles (`COMPS_BOARD`), the caption zone (bottom) and the missing host differ. Style presets: cream_editorial, dark_editorial, colourful_host, minimal_product; `auditStyle` checks every text/fill pair the engine draws. To force a concept for a scene, set `"pattern": "<id>"` on it in `script.json` (ids are the keys of `PATTERNS` in `engine/concepts.mjs`).
+Approval: a passing score is not an approval. A person watches `final.mp4`, then writes `review/approved.json` with `approved_by` and the sha1 of `final.mp4`; the report says NOT HUMAN-APPROVED until then, and goes stale if the video changes.

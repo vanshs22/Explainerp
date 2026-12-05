@@ -1,0 +1,87 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg and stills after the final fixes (not yet a human approval)",
+ "storyboard_sha1": "b57ad20d2ec66151fd06c7888e25603e6b7843d3",
+ "mute_test": {
+  "followable": true
+ },
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tilted before/after pile, big counter, host close below"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "repo card plus timeline; the red ring crosses the 'stars on GitHub' label"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "lens over the real screenshot names the sign; box title under it"
+  },
+  "s4": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "colour-block statement: headline and support line fill the width, host tiny in the corner, upper third bare"
+  },
+  "s4b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "nine tiles and a segmented counter"
+  },
+  "s5": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "full-bleed after image, host only peeks; after state shown at the settled moment"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "ONE LINE box above the terminal"
+  },
+  "s6b": {
+   "composition": 6,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "chat window is half empty and the reply has not arrived at the settled moment"
+  },
+  "s7": {
+   "composition": 6,
+   "hierarchy": 6,
+   "polish": 7,
+   "notes": "'Works with' and three tiles, two with a generic sparkle icon; thin"
+  },
+  "s8": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "phone with one notification; right column sparse"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "table of three rows with marks, readable"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "licence line, note and a profile card with the credit pill"
+  },
+  "s11": {
+   "composition": 9,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "host close-up with three call-to-action lines"
+  }
+ }
+}

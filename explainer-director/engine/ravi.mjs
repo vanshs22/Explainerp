@@ -285,7 +285,7 @@ export function buildRavi(sb, tl, timing, FPS) {
     const up = sp.brow.x * 11 + clamp(sp.surprise.x) * 16;
     frames.push({ arms: A, front, expr: name, at, wmax: Math.max(0, ...ws), lean: ctl.lean.x, shrug: ctl.shrug.x, turn: ctl.turn.x, bl: up, br: up + sp.asym.x * 14,
       brow: sp.brow.x, smile: sp.smile.x, worry: sp.worry.x, frown: sp.frown.x, surprise: clamp(sp.surprise.x), squint: clamp(sp.squint.x), droop: clamp(sp.droop.x), think: 0, gx: ctl.gx.x, gy: ctl.gy.x, tilt, nod: ctl.nod.x,
-      mo: clamp(m.o + mo0), mw: m.w - mo0 * 0.9, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5, sway: Math.sin(t * 0.7) * 3 + ctl.wx.x, wrist: [A.L.x, A.L.y, A.R.x, A.R.y] });
+      mo: clamp(m.o + mo0), mw: m.w - mo0 * 0.9, mt: m.t, blink: bl, breathe: Math.sin(t * 1.5) * 0.5, sway: Math.sin(t * 0.7) * 3 + ctl.wx.x, wrist: [A.L.x, A.L.y, A.R.x, A.R.y], w0: A.L.x, w1: A.L.y, w2: A.R.x, w3: A.R.y });
   }
   return { plan, frames, draw: (ctx, f, th) => { const F = frames[Math.min(f, frames.length - 1)]; drawRavi(ctx, th, F, F.at); } };
 }

@@ -15,7 +15,7 @@ export const NEW = {
   collage(ctx, S) {
     const { R, th, p, lt, A } = S; const ST = ['swing', 'drop', 'pop', 'float'];
     [...p.items.map((it, i) => ({ ...it, i }))].sort((a, b) => (a.z || 0) - (b.z || 0)).forEach((it) => {
-      const t0 = isFinite(evT(S, 'item', it.i)) ? evT(S, 'item', it.i) : it.delay ?? 0.05 + it.i * 0.25; if (lt < t0) return; const st = enterState(it.enter || ST[it.i % ST.length], lt - t0);
+      const evd = isFinite(evT(S, 'item', it.i)), t0 = evd ? evT(S, 'item', it.i) : it.delay ?? 0.05 + it.i * 0.25, ll = evd ? lt : lt + (S.pre || 0); if (ll < t0) return; const st = enterState(it.enter || ST[it.i % ST.length], ll - t0);
       const w = R.w * it.w, h = R.h * it.h, x = R.x + R.w * it.x, y = R.y + R.h * it.y, cx = x + w / 2, cy = y + h / 2;
       ctx.save(); ctx.translate(cx, cy); ctx.rotate((it.rot || 0) * Math.PI / 180); ctx.translate(-cx, -cy); place(ctx, S, cx, cy, st);
       card(ctx, x, y, w, h, th, 30, '#fff'); drawCover(ctx, A[it.src], x + 12, y + 12, w - 24, h - 24, 20, it.focus || [0.5, 0.5], it.zoom || 1);
@@ -61,7 +61,7 @@ export const NEW = {
   // part: { t, role: headline|support|keyword|note|number, style?: slam|mask|box|type|under|count, size?, swap?: [..] }
   kinetic(ctx, S) {
     const { R, th, p, lt } = S; const ROLE = { headline: { size: 124, font: DISP, style: 'slam' }, support: { size: 64, font: BODY, style: 'mask' }, keyword: { size: 112, font: DISP, style: 'box' }, note: { size: 34, font: MONO, style: 'type' }, number: { size: 230, font: DISP, style: 'count' } };
-    const parts = p.parts.map((q, i) => { const r = { ...ROLE[q.role || 'headline'], ...q }; r.size = q.size || r.size; r.t0 = isFinite(evT(S, 'part', i)) ? evT(S, 'part', i) : 0.1 + i * 0.22; return r; });
+    const parts = p.parts.map((q, i) => { const r = { ...ROLE[q.role || 'headline'], ...q }; r.size = q.size || r.size; r.t0 = isFinite(evT(S, 'part', i)) ? evT(S, 'part', i) : 0.1 + i * 0.22 - (S.pre || 0); return r; });
     const lhs = parts.map((q) => q.size * 1.18), total = lhs.reduce((a, b) => a + b, 0) + (parts.length - 1) * (p.gap ?? 14); let y = R.y + (R.h - total) / 2; const cx = R.x + R.w / 2;
     parts.forEach((q, i) => {
       const base = y + q.size * 0.9; y += lhs[i] + (p.gap ?? 14); const lt0 = lt - q.t0; if (lt0 < 0) return; let txt = q.swap ? q.swap[Math.min(q.swap.length - 1, evs(S, 'swap').filter((e) => e.t <= lt && (e.i ?? 0) === i).length)] : q.t;

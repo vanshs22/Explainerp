@@ -16,7 +16,7 @@ const model = {
 };
 if (sb.style === 'host') {
   const host = hostFor(sb)(sb, tl, tm, 30); const F = host.frames; let rest = 0, rev = 0, vmax = 0; const sp = (a, b) => (b - a) * 30;
-  for (let i = 2; i < F.length; i++) { if (F[i].wmax < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
+  for (let i = 2; i < F.length; i++) { if (F[i].wmax < 0.02) rest++; for (const k of ['lx', 'ly', 'rx', 'ry', 'w0', 'w1', 'w2', 'w3'].filter((k) => F[i][k] !== undefined)) { const v1 = sp(F[i - 1][k], F[i][k]), v0 = sp(F[i - 2][k], F[i - 1][k]); vmax = Math.max(vmax, Math.abs(v1)); if (Math.abs(v1) > 60 && Math.abs(v0) > 60 && Math.sign(v1) !== Math.sign(v0)) rev++; } }
   const o = tm.env.open, m = F.map((f) => f.mo); const n = Math.min(o.length, m.length, Math.floor(T * 30)); let best = [-9, 0];
   for (let lag = -6; lag <= 6; lag++) { let sa = 0, sb2 = 0, sab = 0, saa = 0, sbb = 0, c = 0; for (let i = 6; i < n - 6; i++) { const a = o[i], b = m[i + lag]; sa += a; sb2 += b; sab += a * b; saa += a * a; sbb += b * b; c++; } const r = (sab - sa * sb2 / c) / Math.sqrt((saa - sa * sa / c) * (sbb - sb2 * sb2 / c)); if (r > best[0]) best = [r, lag]; }
   let sil = 0, open = 0; for (let i = 0; i < n; i++) if (o[i] < 0.02) { sil++; if (m[i] > 0.2) open++; }

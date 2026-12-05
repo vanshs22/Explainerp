@@ -1,0 +1,87 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg and stills after the final fixes (not yet a human approval)",
+ "storyboard_sha1": "b0a1734de18f0faabd3e0dfc92e037baa6f3226b",
+ "mute_test": {
+  "followable": true
+ },
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tilted pile and counter on dark"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card and timeline, readable on dark"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "lens and title"
+  },
+  "s4": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "purple statement: large text, bare stage"
+  },
+  "s4b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tiles and counter"
+  },
+  "s5": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "full-bleed after image"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "ONE LINE box and terminal, centred"
+  },
+  "s6b": {
+   "composition": 6,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "large mostly empty chat window"
+  },
+  "s7": {
+   "composition": 6,
+   "hierarchy": 6,
+   "polish": 7,
+   "notes": "three tiles in one short row, much empty space"
+  },
+  "s8": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "phone and notification"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "table on dark"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "licence and profile"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "purple call-to-action statement"
+  }
+ }
+}

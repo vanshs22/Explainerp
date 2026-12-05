@@ -74,3 +74,6 @@ Files: `docs/PLAN-V3.md` (gap analysis + tools adopted), `docs/CRITICS.md`, `eng
 
 ## V5 direction layer
 `"direct": true` in the storyboard turns on `engine/direct.mjs` (transitions, entrances, camera, acting) and the `comp` presets; see `docs/DIRECTOR.md`. The `direction` critic stage (`tools/critic/direction_critic.py`) gates it.
+
+## V6: two film styles from one script
+`script.json` + `tools/autoboard.mjs` (see docs/DIRECTOR.md). `"style": "host"` gives Ravi and the host compositions; `"style": "board"` gives a plain explainer with the same overlays, motion and director. `"preset": "auto"` picks cream, dark, colourful or product colours for the topic and checks contrast. Run `node tests/run.mjs` before and after engine changes. A score is not an approval: a human watches the film and writes `review/approved.json`.

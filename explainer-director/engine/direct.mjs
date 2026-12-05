@@ -35,7 +35,7 @@ export function planScenes(sb, scenes) {
       else if (used.slice(-2).includes(st)) st = (ALT[st] || []).find((x) => !used.slice(-2).includes(x)) || st; // never the same entrance three times in a row
       b.enter = st; b._auto = true; used.push(st);
     });
-    if (!s.cam) s.cam = [[1, 1.05], [1.045, 1], [1, 1.03]][i % 3]; // push in, pull out, gentle drift
+    if (!s.cam) s.cam = (sb.style === 'host' ? [[1, 1.05], [1.045, 1], [1, 1.03]] : [[1, 1.08], [1.07, 1], [1, 1.05]])[i % 3]; // a plain film has no host to carry movement: the camera moves a little more // push in, pull out, gentle drift
   });
 }
 
@@ -121,6 +121,7 @@ export function direct(sb, tl, timing) {
     bl.filter((b) => b.t1 < s.t1 - 0.4 && b.t1 > s.t0 + 0.4 && !/^(hero|kinetic)$/.test(b.type)).forEach((b) => { expr.push({ t: b.t1, e: 'surprised' }); expr.push({ t: b.t1 + 0.6, e: lastE }); });
     const fb = anchorFor(bl, (s.t0 + s.t1) / 2, null); info.focus = fb ? { x: Math.round(fb.x), y: Math.round(fb.y) } : null; scenes.push(info);
   });
+  if (sb.style !== 'host') { cues.length = 0; expr.length = 0; gaze.length = 0; } // a plain film has nobody to act
   expr.sort((a, b) => a.t - b.t); gaze.sort((a, b) => a.t0 - b.t0); cues.sort((a, b) => a.t - b.t);
   return { cues, expr, gaze, scenes, stats: { cues: cues.length, expressions: new Set(expr.map((x) => x.e)).size, gestures: new Set(cues.map((c) => c.g)).size } };
 }
