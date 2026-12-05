@@ -3,10 +3,11 @@
 import { createCanvas } from '@napi-rs/canvas';
 import { clamp, lerp, ease, P, rr, drawCover, wrap, pen, ellipsePts, fmt, compact, rng, dotShadow } from './core.mjs';
 import { icon, logo, brandHex, lum } from './icons.mjs';
+import { FONT } from './theme.mjs';
 
 const F = (w, s) => `${w} ${s}px Inter`;
 const SERIF = (s) => `italic ${s}px Serif`;
-const DISP = (s) => `400 ${s}px Display`;
+const DISP = (s) => `${FONT.dw} ${s}px ${FONT.display}`;
 const MONO = (s) => `500 ${s}px Mono`;
 const evs = (S, op) => S.ev.filter((e) => e.op === op);
 const when = (S, op, i = 0) => { const e = evs(S, op)[i]; return e ? e.t : Infinity; };
@@ -35,6 +36,7 @@ export function shadowBox(ctx, th, x, y, w, h, r, fill) {
 export function card(ctx, x, y, w, h, th, r = 40, fill) {
   shadowBox(ctx, th, x, y, w, h, r, fill);
   ctx.save(); ctx.strokeStyle = th.border; ctx.lineWidth = 2; rr(ctx, x, y, w, h, r); ctx.stroke(); ctx.restore();
+  if (th.name === 'black') { const g = ctx.createLinearGradient(x, y, x, y + h * 0.5); g.addColorStop(0, 'rgba(255,255,255,0.075)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip(); ctx.fillStyle = g; ctx.fillRect(x, y, w, h * 0.5); ctx.restore(); } // key light on the top edge of a dark card
 }
 function pill(ctx, text, x, y, th, { bg, fg, size = 34, padX = 26, h = 66, font } = {}) {
   ctx.font = font || F(800, size); const w = ctx.measureText(text).width + padX * 2;
@@ -278,7 +280,7 @@ export const blocks = {
     const { R, th, p, lt } = S; const n = p.items.length, cols = p.cols || 3, rows = Math.ceil(n / cols), g = 24, tw = (R.w - g * (cols - 1)) / cols, th2 = Math.min(250, (R.h - g * (rows - 1)) / rows); const y0 = R.y + (R.h - (rows * th2 + (rows - 1) * g)) / 2;
     p.items.forEach((it, i) => { const e = evs(S, 'pop').find((e) => e.i === i); const t0 = e ? e.t : 0.1 + i * 0.12; const k0 = ease.out(clamp((lt - t0) / 0.28)), k = p.ghost ? Math.max(0.22, k0) : k0; if (k <= 0) return; const x = R.x + (i % cols) * (tw + g), y = y0 + Math.floor(i / cols) * (th2 + g);
       ctx.save(); ctx.globalAlpha = k; ctx.translate(x + tw / 2, y + th2 / 2 + (1 - k0) * 14); ctx.translate(-tw / 2, -th2 / 2); card(ctx, 0, 0, tw, th2, th, 34); { const fl = clamp(1 - (lt - t0) / 0.7); if (lt >= t0 && fl > 0) { ctx.strokeStyle = th.accent; ctx.lineWidth = 3 + 7 * fl; ctx.globalAlpha = k * fl; rr(ctx, 0, 0, tw, th2, 34); ctx.stroke(); ctx.globalAlpha = k; } } // the tile that just lit gets an accent outline that fades: visible on dark boards too
-      if (it.logo) logo(ctx, it.logo, tw / 2, th2 * 0.38, th2 * 0.34, brandHex(it.logo) && lum(brandHex(it.logo)) < 0.18 && th.name === 'black' ? th.ink : undefined); else icon(ctx, it.icon, tw / 2, th2 * 0.38, th2 * 0.17, th.accent, 7);
+      if (it.logo) logo(ctx, it.logo, tw / 2, th2 * 0.38, th2 * 0.34, brandHex(it.logo) && lum(brandHex(it.logo)) < 0.18 && th.name === 'black' ? th.ink : undefined); else if (it.mono) { const ms = th2 * 0.34; ctx.fillStyle = th.accent; rr(ctx, tw / 2 - ms / 2, th2 * 0.38 - ms / 2, ms, ms, ms * 0.28); ctx.fill(); ctx.fillStyle = th.onAccent; ctx.font = DISP(ms * 0.62); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(it.mono, tw / 2, th2 * 0.38 + ms * 0.04); ctx.textBaseline = 'alphabetic'; } else icon(ctx, it.icon, tw / 2, th2 * 0.38, th2 * 0.17, th.accent, 7);
       ctx.fillStyle = th.ink; ctx.font = F(800, 38); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(it.t, tw / 2, th2 * 0.74); if (it.n != null) { ctx.fillStyle = th.muted; ctx.font = MONO(30); ctx.fillText(String(it.n), tw / 2, th2 * 0.74 + 40); } ctx.restore(); });
     ctx.textAlign = 'left';
   },

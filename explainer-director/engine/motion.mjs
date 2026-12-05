@@ -18,6 +18,8 @@ export const ENTER = {
   zoom:   { d: 0.55, f: (t) => { const k = ease.expo(q(t, 0.55)); return { a: clamp(t / 0.12), s: 1.4 - 0.4 * k }; } },                                                // number / object arrives from the camera
   wipe:   { d: 0.6,  f: (t) => { const k = ease.snap(q(t, 0.55)); return { a: 1, dx: (1 - k) * -30, clip: k, mask: 'left' }; } },                                      // terminal / table: revealed left to right
   float:  { d: 0.9,  f: (t) => { const k = ease.soft(q(t, 0.9)); return { a: clamp(t / 0.35), dy: (1 - k) * 44, s: 0.96 + 0.04 * k }; } },                              // calm
+  unfold: { d: 0.7,  f: (t) => { const k = ease.expo(q(t, 0.65)); return { a: clamp(t / 0.1), s: 0.93 + 0.07 * k, dy: (1 - k) * 36, clip: k, mask: 'top' }; } },                                      // a panel opens downward from its top edge
+  slide:  { d: 0.7,  f: (t) => { const k = ease.expo(q(t, 0.6)), r = spr(t, 2.2, 0.62); return { a: clamp(t / 0.08), dx: (1 - k) * -330, rot: (1 - r) * -0.03 }; } },                      // slides in from the left and settles with a small turn
   zoomIn: { d: 0.5,  f: (t) => { const k = ease.expo(q(t, 0.5)); return { a: clamp(t / 0.1), s: 1.35 - 0.35 * k }; } },                                               // transition: push through
   whipIn: { d: 0.5,  f: (t) => { const k = ease.expo(q(t, 0.5)); return { a: clamp(t / 0.06), dx: (1 - k) * 760 }; } },                                               // transition: whip pan
 };

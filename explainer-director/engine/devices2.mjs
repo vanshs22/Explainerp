@@ -3,9 +3,10 @@
 import { clamp, lerp, ease, rr, drawCover, wrap, pen, ellipsePts, dotShadow, rng } from './core.mjs';
 import { icon } from './icons.mjs';
 import { spr, enterState } from './motion.mjs';
+import { FONT } from './theme.mjs';
 import { card, shadowBox, pill, mark, ring, evs, when, F, DISP, MONO } from './devices.mjs';
 
-const BODY = (s) => `600 ${s}px Body`, HAND = (s) => `700 ${s}px Hand`;
+const BODY = (s) => `600 ${s}px ${FONT.body}`, HAND = (s) => `700 ${s}px Hand`;
 const evT = (S, op, i) => { const e = evs(S, op).find((x) => (i === undefined ? true : x.i === i)); return e ? e.t : Infinity; };
 const P = (lt, t0, d, e = ease.out) => e(clamp((lt - t0) / d));
 const place = (ctx, S, cx, cy, st) => { ctx.translate(cx + st.dx, cy + st.dy); ctx.rotate(st.rot); ctx.scale(st.s, st.s); ctx.translate(-cx, -cy); ctx.globalAlpha *= st.a; };
@@ -16,7 +17,7 @@ export const NEW = {
     const { R, th, p, lt, A } = S; const ST = ['swing', 'drop', 'pop', 'float'];
     [...p.items.map((it, i) => ({ ...it, i }))].sort((a, b) => (a.z || 0) - (b.z || 0)).forEach((it) => {
       const evd = isFinite(evT(S, 'item', it.i)), t0 = evd ? evT(S, 'item', it.i) : it.delay ?? 0.05 + it.i * 0.25, ll = evd ? lt : lt + (S.pre || 0); if (ll < t0) return; const st = enterState(it.enter || ST[it.i % ST.length], ll - t0);
-      const w = R.w * it.w, h = R.h * it.h, x = R.x + R.w * it.x, y = R.y + R.h * it.y, cx = x + w / 2, cy = y + h / 2;
+      const pz = ((it.z ?? 0) - 0.5) * 2, w = R.w * it.w, h = R.h * it.h, x = R.x + R.w * it.x + (S.par ? S.par[0] * pz * 0.6 : 0), y = R.y + R.h * it.y + (S.par ? S.par[1] * pz * 0.6 : 0), cx = x + w / 2, cy = y + h / 2;
       ctx.save(); ctx.translate(cx, cy); ctx.rotate((it.rot || 0) * Math.PI / 180); ctx.translate(-cx, -cy); place(ctx, S, cx, cy, st);
       card(ctx, x, y, w, h, th, 30, '#fff'); drawCover(ctx, A[it.src], x + 12, y + 12, w - 24, h - 24, 20, it.focus || [0.5, 0.5], it.zoom || 1);
       if (it.label) { ctx.save(); ctx.translate(x + w - 18, y + 8); ctx.rotate(0.05); ctx.font = F(800, 30); const lw = ctx.measureText(it.label).width + 44; pill(ctx, it.label, -lw, 0, th, { bg: it.bg || th.accent, fg: th.onAccent, size: 30, h: 56, padX: 22 }); ctx.restore(); }
@@ -78,15 +79,16 @@ export const NEW = {
 
   // ---- chat window: typed user lines, AI lines with typing dots ----------------------------------------------------------------------------
   chat(ctx, S) {
-    const { R, th, p, lt } = S; const h = Math.min(R.h, p.h || 620); const x = R.x, y = R.y + (R.h - h) / 2, w = R.w; card(ctx, x, y, w, h, th, 36);
+    const { R, th, p, lt } = S; const w = R.w; ctx.save(); let need = 118 + 36; p.messages.forEach((m, i) => { const t0 = isFinite(evT(S, 'msg', i)) ? evT(S, 'msg', i) : 0.2 + i * 0.8; if (lt < t0) return; ctx.font = m.from === 'user' ? MONO(42) : BODY(46); const n = wrap(ctx, m.text, w - 200).length, k = ease.out(clamp((lt - t0) / 0.4)); need += (n * 62 + 44 + 26) * k; }); ctx.restore();
+    const h = Math.min(R.h, Math.max(440, need)); const x = R.x, y = R.y + (R.h - h) / 2; card(ctx, x, y, w, h, th, 36); // the window grows with the conversation, so it is never an empty box
     ctx.fillStyle = th.border; ctx.fillRect(x + 2, y + 84, w - 4, 2); for (const [i, c] of ['#FF5F57', '#FEBC2E', '#28C840'].entries()) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + 40 + i * 30, y + 42, 9, 0, 7); ctx.fill(); } ctx.fillStyle = th.muted; ctx.font = MONO(28); ctx.fillText(p.title || 'chat', x + 150, y + 51);
     let cy = y + 118; p.messages.forEach((m, i) => {
-      const t0 = isFinite(evT(S, 'msg', i)) ? evT(S, 'msg', i) : 0.2 + i * 0.8; if (lt < t0) return; const user = m.from === 'user'; const sz = 38; ctx.font = user ? MONO(sz - 4) : BODY(sz);
+      const t0 = isFinite(evT(S, 'msg', i)) ? evT(S, 'msg', i) : 0.2 + i * 0.8; if (lt < t0) return; const user = m.from === 'user'; const sz = 46; ctx.font = user ? MONO(sz - 4) : BODY(sz);
       const typed = user ? clamp((lt - t0) / Math.max(0.5, m.text.length * 0.04)) : 1, thinking = !user && lt - t0 < 0.55, text = user ? m.text.slice(0, Math.ceil(m.text.length * typed)) : m.text;
-      const lines = wrap(ctx, thinking ? '...' : m.text, w - 200), bh = lines.length * 52 + 36, bw = thinking ? 120 : Math.min(w - 120, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 56); const k = ease.back(clamp((lt - t0) / 0.25)); const bx = user ? x + w - 40 - bw : x + 40;
+      const lines = wrap(ctx, thinking ? '...' : m.text, w - 200), bh = lines.length * 62 + 44, bw = thinking ? 120 : Math.min(w - 120, Math.max(...lines.map((l) => ctx.measureText(l).width)) + 56); const k = ease.back(clamp((lt - t0) / 0.25)); const bx = user ? x + w - 40 - bw : x + 40;
       ctx.save(); ctx.translate(bx + (user ? bw : 0), cy + bh / 2); ctx.scale(k, k); ctx.translate(-(bx + (user ? bw : 0)), -(cy + bh / 2)); ctx.fillStyle = user ? th.accent : th.bg; rr(ctx, bx, cy, bw, bh, 28); ctx.fill();
-      ctx.fillStyle = user ? th.onAccent : th.ink; if (thinking) { for (let d = 0; d < 3; d++) { ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(lt * 9 - d * 1.1)); ctx.beginPath(); ctx.arc(bx + 36 + d * 24, cy + bh / 2, 7, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; } else (user ? wrap(ctx, text || ' ', w - 200) : lines).forEach((l, j) => ctx.fillText(l, bx + 28, cy + 56 + j * 52 - 8));
-      ctx.restore(); cy += bh + 22;
+      ctx.fillStyle = user ? th.onAccent : th.ink; if (thinking) { for (let d = 0; d < 3; d++) { ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(lt * 9 - d * 1.1)); ctx.beginPath(); ctx.arc(bx + 36 + d * 24, cy + bh / 2, 7, 0, 7); ctx.fill(); } ctx.globalAlpha = 1; } else (user ? wrap(ctx, text || ' ', w - 200) : lines).forEach((l, j) => ctx.fillText(l, bx + 28, cy + 62 + j * 62 - 8));
+      ctx.restore(); cy += bh + 26;
     });
   },
 

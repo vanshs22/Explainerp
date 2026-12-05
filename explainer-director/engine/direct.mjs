@@ -6,7 +6,7 @@ import { clamp } from './core.mjs';
 import { ENTER_BY_TYPE } from './motion.mjs';
 import { G } from './rig.mjs';
 
-const ALT = { swing: ['drop', 'float'], drop: ['swing', 'float'], pop: ['float', 'swing'], float: ['pop', 'wipe'], wipe: ['float', 'swing'], rise: ['zoom', 'float'], zoom: ['rise', 'drop'] };
+const ALT = { swing: ['drop', 'float', 'unfold'], unfold: ['slide', 'float'], slide: ['unfold', 'float'], drop: ['swing', 'float'], pop: ['float', 'swing'], float: ['pop', 'wipe'], wipe: ['float', 'swing'], rise: ['zoom', 'float'], zoom: ['rise', 'drop'] };
 const PAIR = { zoom: 'zoomIn', whip: 'whipIn' };
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9']/g, '');
 
@@ -35,6 +35,7 @@ export function planScenes(sb, scenes) {
       else if (used.slice(-2).includes(st)) st = (ALT[st] || []).find((x) => !used.slice(-2).includes(x)) || st; // never the same entrance three times in a row
       b.enter = st; b._auto = true; used.push(st);
     });
+    const together = (s.blocks || []).filter((b) => b.at === undefined); if (together.length >= 2) together.forEach((b, k) => { if (b.delay === undefined) b.delay = Math.min(0.45, k * 0.14); }); // choreography: blocks that arrive together arrive one after another
     if (!s.cam) s.cam = (sb.style === 'host' ? [[1, 1.05], [1.045, 1], [1, 1.03]] : [[1, 1.08], [1.07, 1], [1, 1.05]])[i % 3]; // a plain film has no host to carry movement: the camera moves a little more // push in, pull out, gentle drift
   });
 }
@@ -119,8 +120,12 @@ export function direct(sb, tl, timing) {
     // reactions: a card that arrives mid-scene draws his eyes; one that leaves mid-scene gets a small surprise
     bl.filter((b) => b.t0 > s.t0 + 0.35 && !/^(hero|kinetic|chips)$/.test(b.type)).forEach((b) => { const R = b.rect; gaze.push({ t0: b.t0 + 0.05, t1: b.t0 + 1.1, x: R.x + R.w / 2, y: R.y + R.h / 2, why: 'looks at ' + b.type }); });
     bl.filter((b) => b.t1 < s.t1 - 0.4 && b.t1 > s.t0 + 0.4 && !/^(hero|kinetic)$/.test(b.type)).forEach((b) => { expr.push({ t: b.t1, e: 'surprised' }); expr.push({ t: b.t1 + 0.6, e: lastE }); });
-    const fb = anchorFor(bl, (s.t0 + s.t1) / 2, null); info.focus = fb ? { x: Math.round(fb.x), y: Math.round(fb.y) } : null; scenes.push(info);
+    const fb = anchorFor(bl, (s.t0 + s.t1) / 2, null); info.focus = fb ? { x: Math.round(fb.x), y: Math.round(fb.y) } : null;
+    // camera path: the points the scene's own events are about, in time order (the camera arrives at each on its word)
+    const pts = [[s.t0, info.focus ? info.focus.x : 540, info.focus ? info.focus.y : 860]]; bl.flatMap((b) => b.ev.filter((e) => /^(zoom|ring|look|node|row|pop|msg|tap)$/.test(e.op) && e.t > s.t0 + 0.3 && e.t < s.t1 - 0.2).map((e) => e.t)).sort((a, b) => a - b).forEach((et) => { const a = anchorFor(bl, et, null); const l = pts[pts.length - 1]; if (a && et - l[0] > 0.9 && Math.hypot(a.x - l[1], a.y - l[2]) > 90) pts.push([et, Math.round(a.x), Math.round(a.y)]); });
+    info.path = pts.length > 1 ? pts : null; scenes.push(info);
   });
+  for (const o of sb.actingOverrides || []) { if (o.g) cues.push({ t: o.t, g: o.g, why: 'edit' }); if (o.e) expr.push({ t: o.t, e: o.e }); } // edits: 'make Ravi look surprised at 00:18'
   if (sb.style !== 'host') { cues.length = 0; expr.length = 0; gaze.length = 0; } // a plain film has nobody to act
   expr.sort((a, b) => a.t - b.t); gaze.sort((a, b) => a.t0 - b.t0); cues.sort((a, b) => a.t - b.t);
   return { cues, expr, gaze, scenes, stats: { cues: cues.length, expressions: new Set(expr.map((x) => x.e)).size, gestures: new Set(cues.map((c) => c.g)).size } };
