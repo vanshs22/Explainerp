@@ -11,7 +11,7 @@ def luminance(rgb):
     c = np.asarray(rgb, float) / 255; c = np.where(c <= 0.03928, c / 12.92, ((c + 0.055) / 1.055) ** 2.4); return 0.2126 * c[..., 0] + 0.7152 * c[..., 1] + 0.0722 * c[..., 2]
 
 def run(proj, render=True):
-    d = load(proj); P = d["p"]; M = d["model"]; sc = M["scenes"]; style = M["style"]; times = []
+    d = load(proj); P = d["p"]; M = d["model"]; sb_depth = bool((d["sb"] or {}).get("depth")); sc = M["scenes"]; style = M["style"]; times = []
     for s in sc: times.append(round(s["t0"] + 0.88 * (s["t1"] - s["t0"]), 2))  # the settled state of the scene
     st_dir = P / "stills"
     if render:
@@ -25,7 +25,7 @@ def run(proj, render=True):
         for b, txt, conf in res:
             xs = [p[0] for p in b]; ys = [p[1] for p in b]; x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); boxes.append({"t": txt, "c": float(conf), "x0": x0, "x1": x1, "y0": y0, "y1": y1, "h": y1 - y0})
         shots_ = [bk for bk in M['blocks'] if bk['type'] in ('shot', 'clip', 'code', 'slider', 'collage', 'magnify', 'phone') and bk['t0'] <= t < bk['t1']]
-        inshot = lambda b: any(bk['rect']['x'] - 10 <= (b['x0'] + b['x1']) / 2 <= bk['rect']['x'] + bk['rect']['w'] + 10 and bk['rect']['y'] - 10 <= (b['y0'] + b['y1']) / 2 <= bk['rect']['y'] + bk['rect']['h'] + 10 for bk in shots_)  # text inside a real screenshot is the screenshot's, not ours
+        TOL = 70 if (M.get('v5') and sb_depth) else 10; inshot = lambda b: any(bk['rect']['x'] - TOL <= (b['x0'] + b['x1']) / 2 <= bk['rect']['x'] + bk['rect']['w'] + TOL and bk['rect']['y'] - TOL <= (b['y0'] + b['y1']) / 2 <= bk['rect']['y'] + bk['rect']['h'] + TOL for bk in shots_)  # depth zoom moves a block a few dozen px from its slot  # text inside a real screenshot is the screenshot's, not ours
         body = [b for b in boxes if not inshot(b) and not (cap_y[0] <= b["y0"] <= cap_y[1]) and b["y0"] > 130 and len(b["t"]) >= 2 and re.search(r"[A-Za-z0-9]{2}", b["t"])]
         small = [b for b in body if b["h"] < 30]; clip = [b for b in boxes if b["x0"] < 10 or b["x1"] > W - 10 or (b["y0"] < 4) or b["y1"] > H - 4]
         hs = [b["h"] for b in body] or [0]; hier = (max(hs) / max(1, st.median(hs))) if hs else 0
