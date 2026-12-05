@@ -22,7 +22,11 @@ def stage(name, dims):
 
 def load(proj):
     p = pathlib.Path(proj); L = lambda f: json.load(open(p / f)) if (p / f).exists() else None
-    return {"p": p, "sb": L("storyboard.json"), "tm": L("timing.json"), "model": L("review/model.json"), "research": L("research.json")}
+    r = L("research.json")
+    # promo: a film about a real repository or product (research.json names one): proof, a catch and a call to action belong in it.
+    # explainer: a film that teaches an idea (no repository): it needs a clear chain of ideas and pictures, not a pitch.
+    kind = "promo" if r and (r.get("repo") or r.get("url")) else "explainer"
+    return {"p": p, "sb": L("storyboard.json"), "tm": L("timing.json"), "model": L("review/model.json"), "research": r, "kind": kind}
 
 NUMW = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
 NUMW.update({"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90})

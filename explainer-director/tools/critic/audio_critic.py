@@ -25,7 +25,7 @@ def run(proj):
     lufs = pyln.Meter(SR).integrated_loudness(y); up = __import__("scipy.signal", fromlist=["resample_poly"]).resample_poly(y, 4, 1, axis=0); tp = float(db(np.abs(up).max())); clip = int((np.abs(y) >= 0.999).sum())
     dims.append(Dim("loudness + true peak", band(lufs, -15.5, -12.5, -20, -9) * 0.6 + atmost(tp, -1.0, 0.5) * 0.4, 16, f"{lufs:.1f} LUFS integrated, true peak {tp:.1f} dBTP", "", "tools/loud.py (two-pass loudnorm, limiter) or the music / sfx gains"))
     dims.append(Dim("clipping", 100 if clip == 0 else max(0, 100 - clip * 2), 10, f"{clip} samples at full scale", "", "lower the mix gain before the limiter"))
-    # 2. clarity and balance from the stems
+    # 2. clarity and balance from the stems (pauses exclude the opening and the fade-out: those are arrangement, not ducking)
     stems = {k: P / f"stem_{k}.wav" for k in ("voice", "music", "sfx")}
     if all(p.exists() for p in stems.values()):
         S = {k: sf.read(p)[0].mean(1) for k, p in stems.items()}; m = min(len(v) for v in S.values()); S = {k: v[:m] for k, v in S.items()}; w = int(0.4 * SR); hop = w // 2
@@ -37,8 +37,8 @@ def run(proj):
         spec = lambda x: np.abs(np.fft.rfft(x[: (len(x) // SR) * SR].reshape(-1, SR), axis=1)); fr = np.fft.rfftfreq(SR, 1 / SR); band4 = (fr > 1000) & (fr < 4000)
         bv, bo = spec(S["voice"])[:, band4].sum(1), spec(S["music"] + S["sfx"])[:, band4].sum(1); mask = float(np.median(db(bv[bv > 0]) - db(bo[bv > 0] + 1e-9))) if (bv > 0).any() else 99
         dims.append(Dim("narration clarity", atleast(med, 14, 6) * 0.45 + atleast(p5, 9, 3) * 0.3 + atleast(mask, 12, 4) * 0.25, 22, f"voice is {med:.1f} dB above music+effects (worst 5%: {p5:.1f} dB); 1-4 kHz band {mask:.1f} dB", "", "deeper duck, EQ pocket, or a different bed"))
-        gp = np.where(~speech)[0]; bed_speech = float(np.nanmedian(np.where(speech, mr, np.nan))); bed_gap = float(np.nanmedian(mr[gp])) if len(gp) else bed_speech
-        dims.append(Dim("music balance", band(bed_gap - bed_speech, 3, 14, 0, 24) * 0.5 + band(float(np.nanmedian(vr[speech])) - bed_speech, 14, 26, 8, 36) * 0.5, 12, f"bed {bed_speech:.1f} dB under speech, {bed_gap:.1f} dB in pauses (ducking {bed_gap - bed_speech:.1f} dB), voice {float(np.nanmedian(vr[speech])) - bed_speech:.1f} dB above the bed", "", "section gains in audio.json, ducking depth"))
+        pm = ~speech; pm[: int(0.8 * SR)] = False; pm[-int(3 * SR):] = False; gp = np.where(pm)[0]; bed_speech = float(np.nanmedian(np.where(speech, mr, np.nan))); bed_gap = float(np.nanmedian(mr[gp])) if len(gp) else bed_speech
+        dims.append(Dim("music balance", (band(bed_gap - bed_speech, 3, 14, 0, 24) if len(gp) >= SR else 100) * 0.5 + band(float(np.nanmedian(vr[speech])) - bed_speech, 14, 26, 8, 36) * 0.5, 12, f"bed {bed_speech:.1f} dB under speech, {bed_gap:.1f} dB in pauses (ducking {bed_gap - bed_speech:.1f} dB{'' if len(gp) >= SR else ', not measurable: under 1 s of pause'}), voice {float(np.nanmedian(vr[speech])) - bed_speech:.1f} dB above the bed", "", "section gains in audio.json, ducking depth"))
         vpk, spk = float(db(np.abs(S["voice"]).max())), float(db(np.abs(S["sfx"]).max())); plan = json.load(open(P / "audio.json")) if (P / "audio.json").exists() else None; rate = (len(plan["sfx"]) / M["duration"] * 10) if plan else 0
         loud_sfx = np.where(speech & (sr_ > vr - 8))[0]
         for g in np.split(loud_sfx, np.where(np.diff(loud_sfx) > w)[0] + 1)[:3] if len(loud_sfx) else []: add(g[0] / SR, "an effect is nearly as loud as the voice", f"effect {float(np.max(sr_[g] - vr[g])):.1f} dB vs voice", "medium", "effect gain too high for its importance", "lower the gain of that event", "tools/audio_plan.mjs")
@@ -48,7 +48,7 @@ def run(proj):
             e = np.abs(S["sfx"]); env = np.convolve(e, np.ones(int(0.01 * SR)) / int(0.01 * SR), "same"); hit = tot = 0; lag = []
             for ev in plan["sfx"]:
                 if ev["kind"].startswith("whoosh"): continue
-                a, b = int((ev["t"] - 0.05) * SR), int((ev["t"] + 0.15) * SR)
+                a, b = max(0, int((ev["t"] - 0.05) * SR)), int((ev["t"] + 0.15) * SR)
                 if b >= m: continue
                 tot += 1; seg = env[a:b]; base = np.median(env[max(0, a - int(0.3 * SR)):a]) + 1e-6
                 if seg.max() > 4 * base and seg.max() > 0.0015: hit += 1; lag.append(a / SR + float(np.argmax(seg > 0.5 * seg.max())) / SR - ev["t"])

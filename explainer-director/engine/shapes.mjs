@@ -24,4 +24,4 @@ const CACHE = {}; export const shape = (name) => (CACHE[name] = CACHE[name] || r
 export const morphPts = (a, b, k) => a.map(([x, y], i) => [x + (b[i][0] - x) * k, y + (b[i][1] - y) * k]);
 // a word that names what the scene is about -> the shape it settles into
 const MAP = [[/direction|path|toward|next|forward|route/, 'arrow'], [/fix|clean|done|ready|solved|works|correct|check/, 'tick'], [/grow|growth|stars|rise|up|more|chart|data|numbers?/, 'bars'], [/filter|narrow|funnel|sort|pick|picks|select/, 'funnel'], [/love|favorite|care|human/, 'heart'], [/fast|speed|instant|power|energy|spark/, 'bolt'], [/box|container|block|app|product|screen/, 'square']];
-export const shapeFor = (words) => { for (const w of words) for (const [re, s] of MAP) if (re.test(String(w).toLowerCase())) return s; return 'star'; };
+export const shapeFor = (words) => { for (const w of words) for (const [re, s] of MAP) if (re.test(String(w).toLowerCase())) return s; return null; }; // null: nothing in the sentence maps to a shape, so the scene stays typographic

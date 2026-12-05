@@ -55,7 +55,11 @@ def run(proj):
     dims.append(Dim("device variety", atleast(len(cnt), 6, 3) * 0.5 + atmost(share, 0.3, 0.55) * 0.3 + atmost(mrun, 2, 4) * 0.2, 8, f"{len(cnt)} device types, top share {share*100:.0f}%, longest repeat x{mrun}", "6+ different devices, none above 30%", "swap one repeated device for another (versus, chart, tiles, flow, code, clip)."))
     # 5 evidence
     ev_sc = sum(1 for s in sc if any(b["real"] and b["t0"] <= s["t0"] + 0.01 < b["t1"] for b in B)); frac = ev_sc / len(sc)
-    dims.append(Dim("real evidence", atleast(frac, 0.45, 0.15), 10, f"{ev_sc}/{len(sc)} scenes show real pictures, clips or data", "screenshots, clips, avatars, real numbers beat drawings", "add a README screenshot, GIF clip or API chart to the plainest scenes."))
+    if d["kind"] == "explainer":  # no real artefacts exist: judge the share of scenes that carry a picture, a diagram, a number or a flow
+        PIC = {"bigicon", "flow", "tiles", "chart", "versus", "hub", "morph", "stat", "timeline", "progress", "steps", "table", "collage", "slider", "magnify", "phone", "code", "chat", "clip", "shot"}
+        pic = sum(1 for s in sc if any(b["type"] in PIC and b["t0"] <= s["t0"] + 0.01 < b["t1"] for b in B)); frac = pic / len(sc)
+        dims.append(Dim("visual content", atleast(frac, 0.7, 0.35), 10, f"{pic}/{len(sc)} scenes carry a picture, diagram or number", "most scenes show the idea, not only its words", "give the plainest text-only scenes an icon card, a flow or a chart."))
+    else: dims.append(Dim("real evidence", atleast(frac, 0.45, 0.15), 10, f"{ev_sc}/{len(sc)} scenes show real pictures, clips or data", "screenshots, clips, avatars, real numbers beat drawings", "add a README screenshot, GIF clip or API chart to the plainest scenes."))
     # 6 layout and contrast
     def ensure(fg, bg, mn):  # same rule as engine/theme.mjs: large display text is drawn in the accent, darkened (or lightened on black) until it reaches mn:1
         tgt = (10, 10, 10) if lum(bg) > 0.4 else (255, 255, 255); c0 = [int(fg[i:i + 2], 16) for i in (1, 3, 5)]; k = 0.0

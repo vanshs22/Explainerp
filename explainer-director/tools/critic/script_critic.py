@@ -37,8 +37,13 @@ def run(proj):
     longest = sents[sl.index(mx)][:70]
     dims.append(Dim("clarity", c, 12, f"avg {avg:.1f} words/sentence, longest {mx}, reading grade {fk:.1f}, long words {long_w:.0f}%", "short spoken sentences, plain words", f"split the longest sentence ('{longest}...') and swap words of 4+ syllables for plain ones."))
     # 4 structure
-    secs = [s.get("sec") for s in sc]; has = {"hook": True, "proof": nums >= 3, "steps": bool(re.search(r"\b(one|two|first|second|step|steps|then)\b", text, re.I)), "catch": bool(CAVEAT.search(" ".join(s["say"] for s in sc[len(sc) // 2:]))), "cta": bool(CTA.search(sc[-1]["say"]) or CTA.search(sc[-2]["say"])), "sections": len(set(secs)) >= 3}
-    miss = [k for k, v in has.items() if not v]; dims.append(Dim("structure", 100 * (len(has) - len(miss)) / len(has), 14, "missing: " + (", ".join(miss) or "nothing"), "hook, proof (numbers), steps, catch, call to action, 3+ sections", "add: " + ", ".join(miss) + "."))
+    secs = [s.get("sec") for s in sc]
+    if d["kind"] == "explainer":  # a teaching film: a hook, a chain of cause and effect or steps, enough scenes to breathe, a last line that lands
+        has = {"hook": True, "chain": bool(re.search(r"\b(because|so|then|which|first|second|next|step|steps|causes?|leads?|makes?)\b", text, re.I)), "scenes": len(sc) >= 6, "ending": len(re.findall(r"[A-Za-z']+", sc[-1]["say"])) >= 4}
+        miss = [k for k, v in has.items() if not v]; dims.append(Dim("structure", 100 * (len(has) - len(miss)) / len(has), 14, "explainer: missing: " + (", ".join(miss) or "nothing"), "a hook, a chain of cause and effect, 6+ scenes, a closing line", "add: " + ", ".join(miss) + "."))
+    else:
+      has = {"hook": True, "proof": nums >= 3, "steps": bool(re.search(r"\b(one|two|first|second|step|steps|then)\b", text, re.I)), "catch": bool(CAVEAT.search(" ".join(s["say"] for s in sc[len(sc) // 2:]))), "cta": bool(CTA.search(sc[-1]["say"]) or CTA.search(sc[-2]["say"])), "sections": len(set(secs)) >= 3}
+      miss = [k for k, v in has.items() if not v]; dims.append(Dim("structure", 100 * (len(has) - len(miss)) / len(has), 14, "missing: " + (", ".join(miss) or "nothing"), "hook, proof (numbers), steps, catch, call to action, 3+ sections", "add: " + ", ".join(miss) + "."))
     # 5 pacing
     dur = (d["tm"] or {}).get("scenes", [{}])[-1].get("speech_t1") or nw / 3.1; wps = nw / dur; per = [len(re.findall(r"[A-Za-z']+", s["say"])) for s in sc]; cv = st.pstdev(per) / st.mean(per)
     p = band(wps, 2.9, 3.5, 2.2, 4.2) * 0.4 + band(dur, 40, 62, 25, 80) * 0.3 + atmost(max(per), 20, 32) * 0.15 + atmost(cv, 0.45, 0.9) * 0.15
@@ -55,9 +60,10 @@ def run(proj):
         if v in (0, 1, 2, 3, 4, 5, 10) or any(abs(v - k) <= max(1, 0.08 * v) for k in known) or any(abs(v - k / 1000) < 0.6 for k in known if k > 999): continue
         unsourced.append(ph)
     sup = SUPER.findall(text); has_c = bool(CAVEAT.search(text))
-    h = (50 if has_c else 0) + atmost(len(unsourced), 0, 4) * 0.3 + atmost(len(sup), 0, 3) * 0.2
+    if d["kind"] == "explainer": h = 50 + atmost(len(sup), 0, 3) * 0.5 + 50 * (1 if len(unsourced) <= 4 else 0.6)  # no pitch, so no caveat is demanded; numbers the author wrote are theirs to confirm, so they are listed, not punished
+    else: h = (50 if has_c else 0) + atmost(len(unsourced), 0, 4) * 0.3 + atmost(len(sup), 0, 3) * 0.2
     dims.append(Dim("honesty", h, 14, f"caveat={'yes' if has_c else 'NO'}, unsourced numbers: {', '.join(unsourced) or 'none'}, superlatives: {', '.join(sup) or 'none'}", "every number traceable to research.json or a card; an honest catch; no unprovable superlatives",
-        "add a caveat scene (limits, alpha, licence); source or remove: " + (", ".join(unsourced + sup) or "-"), blocker=not has_c))
+        ("check these numbers are right (they come from the script): " if d["kind"] == "explainer" else "add a caveat scene (limits, alpha, licence); source or remove: ") + (", ".join(unsourced + sup) or "-"), blocker=(d["kind"] == "promo" and not has_c)))
     # 7 repetition
     tri = [" ".join(words[i:i + 3]).lower() for i in range(nw - 2)]; rep = len([t for t in set(tri) if tri.count(t) > 1]); starts = [s["say"].split()[0].lower() for s in sc]; ms = max(starts.count(x) for x in set(starts)); fill = len(FILLER.findall(text))
     dims.append(Dim("repetition", atmost(rep, 1, 6) * 0.4 + atmost(ms, 3, 6) * 0.3 + atmost(fill, 2, 8) * 0.3, 6, f"{rep} repeated phrases, most common opener x{ms}, {fill} filler words", "no repeated phrasing, varied openers, no filler", "reword repeated phrases/openers; delete filler: " + ", ".join(sorted(set(m.lower() for m in FILLER.findall(text)))[:6]) + "."))

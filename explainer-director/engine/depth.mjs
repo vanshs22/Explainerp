@@ -4,10 +4,10 @@
 import { createCanvas } from '@napi-rs/canvas';
 import { clamp, lerp, ease } from './core.mjs';
 
-export const DEPTH = { hero: 0.45, kinetic: 0.45, stat: 0.5, timeline: 0.5, progress: 0.5, repo: 0.65, table: 0.6, chat: 0.6, profile: 0.65, code: 0.6, tiles: 0.6, steps: 0.6, checklist: 0.6, versus: 0.6, chart: 0.6, flow: 0.6, hub: 0.6, shot: 0.7, slider: 0.7, magnify: 0.7, collage: 0.75, phone: 0.8, notify: 0.9, callout: 0.95 };
+export const DEPTH = { bigicon: 0.6, hero: 0.45, kinetic: 0.45, stat: 0.5, timeline: 0.5, progress: 0.5, repo: 0.65, table: 0.6, chat: 0.6, profile: 0.65, code: 0.6, tiles: 0.6, steps: 0.6, checklist: 0.6, versus: 0.6, chart: 0.6, flow: 0.6, hub: 0.6, shot: 0.7, slider: 0.7, magnify: 0.7, collage: 0.75, phone: 0.8, notify: 0.9, callout: 0.95 };
 export const depthOf = (b) => (b.depth ?? DEPTH[b.type] ?? 0.6);
 // types whose device draws a card-like silhouette that should cast a shadow
-export const SHADOWED = new Set(['repo', 'table', 'chat', 'profile', 'code', 'phone', 'collage', 'shot', 'slider', 'magnify', 'notify', 'tiles', 'chart', 'versus', 'steps', 'checklist', 'flow', 'hub']);
+export const SHADOWED = new Set(['repo', 'table', 'chat', 'profile', 'code', 'phone', 'collage', 'shot', 'slider', 'magnify', 'notify', 'tiles', 'chart', 'versus', 'steps', 'checklist', 'flow', 'hub', 'bigicon']);
 
 // scene camera at time t: zoom z, and the focus point f it is looking at. focus path = [[t, x, y], ...] (arrive at each point on its time, ease between)
 export function focusAt(path, t, fallback) {

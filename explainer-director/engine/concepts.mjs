@@ -2,7 +2,7 @@
 // direction (schema "scene-direction/1"). tools/autoboard.mjs turns the chosen concept into storyboard blocks.
 // Deterministic and local (no model call at runtime). A script scene can force a concept with "pattern": "<id>". The coding agent can also
 // write the scene directions by hand; everything downstream reads only the schema.
-import { hasIcon, brand } from './icons.mjs';
+import { hasIcon, brand } from './icons.mjs'; import { iconFor, isThing } from './lexicon.mjs';
 import { compsFor } from './theme.mjs';
 import { shapeFor } from './shapes.mjs';
 
@@ -49,8 +49,10 @@ export function analyze(sc, i, n, ctx) {
 }
 
 // the longest content word with its article ("a direction") as the headline; the rest of the sentence, in order, as the support line
-function headline(f) { const cs = f.content; if (!cs.length) return { head: f.tk.slice(0, 2).join(' '), rest: f.tk.slice(2).join(' '), k: 0 }; const w = cs.slice().sort((a, b) => b.w.length - a.w.length)[0], art = w.k > 0 && /^(a|an|the)$/i.test(norm(f.tk[w.k - 1])) ? w.k - 1 : w.k, idx = new Set([art, w.k]);
-  return { head: f.tk.slice(art, w.k + 1).join(' ').replace(/[,.;:!?]+$/, ''), rest: f.tk.filter((_, k) => !idx.has(k)).join(' ').replace(/[,.]+$/, '').split(/\s+/).slice(0, 8).join(' '), k: w.k }; }
+function headline(f) { const cs = f.content; if (!cs.length) return { head: f.tk.slice(0, 2).join(' '), rest: f.tk.slice(2).join(' '), k: 0 }; const w = keyWord(cs), art = w.k > 0 && /^(a|an|the)$/i.test(norm(f.tk[w.k - 1])) ? w.k - 1 : w.k;
+  return { head: f.tk.slice(art, w.k + 1).join(' ').replace(/[,.;:!?]+$/, ''), rest: clause(f.tk), k: w.k }; }
+// the sentence as a support line: whole if short, else cut at a comma inside nine words, else at nine words minus any dangling "the / so / of", with an ellipsis
+function clause(tk) { const at = tk.findIndex((w, k) => k >= 2 && k < 9 && /[,;:]$/.test(w)); let n = at >= 0 ? at + 1 : tk.length <= 9 ? tk.length : 9, cut = n < tk.length; while (n > 3 && STOP.has(norm(tk[n - 1]))) { n--; cut = true; } return tk.slice(0, n).join(' ').replace(/[,.;:!?]+$/, '') + (cut && !/[.!?]$/.test(tk[n - 1] || '') ? '…' : ''); }
 // centre a scene's blocks vertically in its stage so a short composition does not hang from the top
 export function centre(blocks, S) { const sl = blocks.filter((b) => Array.isArray(b.slot)); if (!sl.length) return blocks; const y0 = Math.min(...sl.map((b) => b.slot[1])), y1 = Math.max(...sl.map((b) => b.slot[1] + b.slot[3])), sh = Math.round((S.h - (y1 - y0)) / 2 - y0); if (sh < 24) return blocks; const d = Math.min(sh, Math.round(S.h * 0.3)); sl.forEach((b) => (b.slot = [b.slot[0], b.slot[1] + d, b.slot[2], b.slot[3]])); return blocks; }
 
@@ -62,6 +64,15 @@ const pickComp = (style, want, wantH, prev) => { const C = compsFor(style); cons
 const sz = (S, base) => Math.round(base * Math.min(1.35, Math.max(1, S.h / 900))); // type grows with the stage so a plain film does not look thin
 const imageAsset = (ctx, pref) => pref.find((k) => ctx.assets[k]) || null;
 
+const bigNum = (f) => f.nums.find((q) => q.value >= 100) || f.nums.find((q) => q.value >= 10 && q.value < 1000000); // 26 degrees carries a sentence as much as 25,000 stars
+// the word a scene is about: the first thing that has a picture, else the longest word that is not a verb or adjective form (-ly, -ed, -ing, common verbs), else the longest
+const nounish = (w) => isThing(w) && !/(ly|ed|ing)$/i.test(w);
+const keyWord = (cs, skip = new Set()) => { const c = cs.filter((x) => !skip.has(x.k)); return c.find((x) => nounish(x.w) && iconFor(x.w)) || c.filter((x) => nounish(x.w)).sort((a, b) => b.w.length - a.w.length)[0] || c.slice().sort((a, b) => b.w.length - a.w.length)[0]; };
+// distinct picturable words in a sentence, in order: [{w, k, icon}]
+const iconsIn = (f) => { const seen = new Set(), out = []; for (const { w, k } of f.content) { const ic = isThing(w) ? iconFor(w) : null; if (ic && !seen.has(ic)) { seen.add(ic); out.push({ w, k, icon: ic }); } } return out; };
+// "A, so B" / "A because B" / "A which B" -> the clauses, each with at least two content words
+const CAUSE = /^(so|because|which|therefore|causing|making|leading|giving|meaning|then)$/i;
+function causal(f) { const k = f.tk.findIndex((w, i) => i > 1 && CAUSE.test(norm(w))); if (k < 0) return null; const a = f.tk.map((_, i) => i).filter((i) => i < k), b = f.tk.map((_, i) => i).filter((i) => i > k); return content(a.map((i) => f.tk[i])).length >= 2 && content(b.map((i) => f.tk[i])).length >= 2 ? { cut: k, parts: /^because$/i.test(norm(f.tk[k])) ? [b, a] : [a, b] } : null; }
 // ---- the concept library: every pattern proposes {rel, why} for a scene and can build its blocks ---------------------------------------------------
 export const PATTERNS = {
   repo_proof: { cost: 1, evidence: 1, comps: ['hero', 'stack'], h: 1000,
@@ -72,9 +83,12 @@ export const PATTERNS = {
       return [{ type: 'repo', slot: a, props: { avatar: 'avatar', owner: r.owner, name: r.repo.split('/')[1], desc: (r.description || '').replace(/\.$/, '') + '.', stars: r.stars, forks: r.forks, lang: r.language, license: (r.license || '').replace(/\s*[\d.]+$/, ''), age: `${days} days old`, rate: r.stars_per_day }, ev },
         ...(S.h >= 1000 ? [{ type: 'timeline', at: atWord(tk, 0), slot: b, props: { dur: 2.2, nodes: [{ k: 0.06, t: 'day 0', sub: 'repo created' }, { k: 0.94, t: `day ${days}`, sub: 'today' }], counter: { from: 0, to: days, suffix: ' days' } }, ev: [{ at: atWord(tk, tk.length > 6 ? 6 : 0), op: 'run' }, { at: atWord(tk, 0), op: 'node', i: 0 }, { at: atWord(tk, tk.length - 1), op: 'node', i: 1 }] }] : [])]; } },
   stat_focus: { cost: 0, evidence: 0, comps: ['stack', 'hero'], h: 500,
-    rel: (f) => (f.nums.some((n) => n.value >= 100) ? 6.5 + (f.hasStars ? 0.5 : 0) : 0), why: 'one number carries the sentence, so it gets most of the stage',
-    build(f, c, S) { const n = f.nums.filter((q) => q.value >= 100)[0], after = content(f.tk).find((q) => q.k > n.k1), ev = []; const parts = [{ t: String(n.value), role: 'number', size: Math.min(250, Math.floor(S.w / (String(n.value).length * 0.62))), dur: 1.4 }]; part(ev, f.tk, n.k0, 0);
-      if (after) { parts.push({ t: after.w, role: 'support', size: 76 }); part(ev, f.tk, after.k, 1); } return [K([0, 0, S.w, Math.min(S.h, 620)], parts, ev)]; } },
+    rel: (f) => (bigNum(f) ? 6.5 + (f.hasStars ? 0.5 : 0) : 0), why: 'one number carries the sentence, so it gets most of the stage',
+    build(f, c, S) { const n = bigNum(f), after = content(f.tk).find((q) => q.k > n.k1), ev = []; const parts = [{ t: String(n.value), role: 'number', size: Math.min(250, Math.floor(S.w / (String(n.value).length * 0.62))), dur: 1.4 }]; part(ev, f.tk, n.k0, 0);
+      if (after) { parts.push({ t: after.w, role: 'support', size: 76 }); part(ev, f.tk, after.k, 1); }
+      const pic = iconsIn(f).find((q) => q.k < n.k0) || iconsIn(f)[0]; // the number carries the sentence; the thing it measures fills the wait before it lands
+      if (!pic || n.k0 < 2) return [K([0, 0, S.w, Math.min(S.h, 620)], parts, ev)];
+      const [a, b] = colSlots(S, [{ f: 1 }, { h: 430 }], 20); parts[0].size = Math.min(200, parts[0].size); return [{ type: 'bigicon', slot: a, props: { items: [{ t: cap(pic.w), icon: pic.icon }], ghost: 0.3 }, ev: [{ at: atWord(f.tk, pic.k), op: 'item', i: 0 }] }, K(b, parts, ev)]; } },
   hook_collage: { cost: 1, evidence: 1, comps: ['stack', 'hero'], h: 800,
     rel: (f, c) => (c.assets.before && c.assets.after && (c.i === 0 || f.ba) && !c.used.has('hook_collage') && c.i === 0 ? 8.6 : 0), why: 'the promise is a visible change: put the two states in one tilted pile',
     build(f, c, S) { const n = f.nums.filter((q) => q.value >= 100)[0], [a, b] = colSlots(S, [{ f: 1 }, { h: n ? 150 : 0.01 }], 20), ev = []; const items = [{ src: 'before', x: 0, y: 0.03, w: 0.78, h: 0.94, rot: -3, z: 1, label: 'before', bg: '#D8432F', enter: 'swing', delay: 0.05, focus: [0.2, 0.3] }, { src: 'after', x: 0.22, y: 0, w: 0.78, h: 0.94, rot: 4, z: 0, label: 'after', bg: '#2F9E5B', enter: 'drop', focus: [0.2, 0.3] }];
@@ -122,8 +136,9 @@ export const PATTERNS = {
       cl.slice(0, 3).forEach((s, i) => { const w = s.split(/\s+/), t = w.slice(0, 2).map((x) => x.replace(/[,.?!]+$/, '')).join(' '); const k = tk.indexOf(w[0], pos); pos = Math.max(pos, k + 1); parts.push({ t: cap(t) + (i < 2 ? '.' : '.'), role: i % 2 ? 'headline' : 'keyword', size: sz(S, 104) }); part(ev, tk, k < 0 ? 0 : k, i); });
       const q = tk.findIndex((w) => /^(which|what|why|how)$/i.test(w)); if (q >= 0) { parts.push({ t: tk.slice(q).join(' ').replace(/[.]+$/, ''), role: 'note', size: sz(S, 34), accent: true }); part(ev, tk, q, parts.length - 1); } return [K([0, 0, S.w, Math.min(S.h, 690)], parts, ev, { gap: 18 })]; } },
   statement_idea: { cost: 0, evidence: 0, comps: ['statement'], h: 600,
-    rel: (f, c) => (f.words <= 12 && !f.lists.length && !f.nums.length && c.i > 0 && c.i < c.n - 1 && ['discovery', 'explanation', 'transformation', 'surprise'].includes(f.beat) && c.sinceColor >= 4 ? 6.8 : 0), why: 'a short idea with nothing to show is a full-screen statement',
+    rel: (f, c) => (f.words <= 12 && !f.lists.length && !f.nums.length && c.i > 0 && c.i < c.n - 1 && ['discovery', 'explanation', 'transformation', 'surprise'].includes(f.beat) && c.sinceColor >= 4 ? (iconsIn(f).length ? 5.4 : 6.8) : 0), why: 'a short idea with nothing to show is a full-screen statement',
     build(f, c, S) { const h = headline(f), ev = []; part(ev, f.tk, h.k, 0); part(ev, f.tk, 0, 1); const kh = Math.min(560, Math.round(S.h * 0.56)), sh = shapeFor([h.head, ...f.content.map((x) => x.w)]); // the empty half carries the idea as a shape that forms on the headline word
+      if (!sh) return [K([0, 0, S.w, Math.min(S.h, 900)], [{ t: cap(h.head), role: 'headline', size: sz(S, 190) }, { t: cap(h.rest), role: 'support', size: sz(S, 72) }], ev)];
       return [K([0, 0, S.w, kh], [{ t: cap(h.head), role: 'headline', size: sz(S, 150) }, { t: cap(h.rest), role: 'support', size: sz(S, 72) }], ev), { type: 'morph', slot: [0, kh + 20, S.w, Math.max(300, S.h - kh - 20)], props: { from: 'blob', to: sh }, ev: [{ at: atWord(f.tk, h.k), op: 'morph' }] }]; } },
   entity_tiles: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 800,
     rel: (f) => (f.entities.length >= 2 && !f.lists.length ? 7.4 : 0), why: 'named things are a set: one tile each, then the open-ended case',
@@ -136,8 +151,8 @@ export const PATTERNS = {
       const nodes = cl.filter((q) => q.length >= 2).slice(0, 5).map((ix) => { const ws = content(ix.map((k) => tk[k])), key = ws.map((x) => norm(x.w)).find((w) => ICON[w] && hasIcon(ICON[w])); return { ix, t: cap(ws.slice(0, 3).map((x) => x.w).join(' ') || tk[ix[0]]), icon: key ? ICON[key] : 'circle-dot' }; });
       return [{ type: 'flow', slot: [0, 0, S.w, Math.min(S.h, 1000)], props: { nodes: nodes.map(({ t, icon }) => ({ t, icon })) }, ev: nodes.map((n, i) => ({ at: atWord(tk, n.ix[0]), op: 'node', i })) }]; } },
   versus_split: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 750,
-    rel: (f) => (/\b(instead of|rather than|compared (to|with)|versus|vs|than|while)\b/.test(f.low) && f.content.length >= 4 ? 7.7 : 0), why: 'two things set against each other get two equal panels',
-    build(f, c, S) { const tk = f.tk, k = tk.findIndex((w, i) => /^(instead|rather|compared|versus|vs\.?|than|while)$/i.test(norm(w)) || (/^(vs)$/i.test(norm(w)))), cut = k < 1 ? Math.floor(tk.length / 2) : k, L = content(tk.slice(0, cut)), Rr = content(tk.slice(cut + 1)), pick = (arr) => arr.slice(0, 3).map((x) => cap(x.w));
+    rel: (f) => (/\b(instead of|rather than|compared (to|with)|versus|vs|than|while|whereas)\b/.test(f.low) && f.content.length >= 4 ? 7.7 : 0), why: 'two things set against each other get two equal panels',
+    build(f, c, S) { const tk = f.tk, k = tk.findIndex((w, i) => /^(instead|rather|compared|versus|vs\.?|than|while|whereas)$/i.test(norm(w)) || (/^(vs)$/i.test(norm(w)))), cut = k < 1 ? Math.floor(tk.length / 2) : k, L = content(tk.slice(0, cut)), Rr = content(tk.slice(cut + 1)), pick = (arr) => arr.slice(0, 3).map((x) => cap(x.w));
       const side = (arr, col) => ({ title: cap(arr.slice(-1)[0] ? arr.slice(-1)[0].w : '...'), col, items: [arr.slice(-2).map((x) => x.w).join(' ') || '...', ...pick(arr.slice(0, 2)).filter((_, i) => i < 1).map((x) => x.toLowerCase())].slice(0, 2) });
       return [{ type: 'versus', slot: [0, 0, S.w, Math.min(S.h, 800)], props: { left: side(L, 'bad'), right: side(Rr, 'good') }, ev: [{ at: atWord(tk, 0), op: 'left' }, { at: atWord(tk, Math.min(tk.length - 1, cut + 1)), op: 'right' }] }]; } },
   chart_growth: { cost: 1, evidence: 0, comps: ['stack', 'hero'], h: 700,
@@ -148,6 +163,17 @@ export const PATTERNS = {
     rel: (f) => (f.entities.length >= 2 && !f.lists.length ? 7.6 : 0), why: 'one thing that connects to several: a hub with the named things around it',
     build(f, c, S) { const tk = f.tk, E = f.entities.slice(0, 4), lastC = content(tk.slice(Math.max(...E.map((e) => e.k)) + 1)).slice(-2), nodes = E.map((e) => cap(e.w)), at = E.map((e) => e.k); if (lastC.length) { nodes.push(cap(lastC.map((x) => x.w).join(' '))); at.push(lastC[0].k + Math.max(...E.map((e) => e.k)) + 1); }
       const center = (c.research && c.research.repo ? c.research.repo.split('/')[1] : f.content[0] ? f.content[0].w : 'it'); return [{ type: 'hub', slot: [0, 0, S.w, Math.min(S.h, 940)], props: { center, nodes }, ev: at.map((k, i) => ({ at: atWord(tk, Math.min(tk.length - 1, k)), op: 'node', i })) }]; } },
+  concept_icons: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 700,
+    rel: (f) => { const I = iconsIn(f); return I.length >= 2 ? 6.1 : I.length === 1 ? 5.6 : 0; }, why: 'the sentence names things, so each one gets a real picture that pops on its word',
+    build(f, c, S) { const I = iconsIn(f).slice(0, 3), ev = I.map((q, i) => ({ at: atWord(f.tk, q.k), op: 'item', i })), used = new Set(I.map((q) => q.k)), hw = keyWord(f.content, used);
+      if (!hw) return [{ type: 'bigicon', slot: [0, 0, S.w, Math.min(S.h, 900)], props: { items: I.map((q) => ({ t: cap(q.w), icon: q.icon })) }, ev }];
+      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, f.tk, hw.k, 0); return [K(a, [{ t: cap(hw.w), role: 'keyword', size: sz(S, 150) }], hev), { type: 'bigicon', slot: b, props: { items: I.map((q) => ({ t: cap(q.w), icon: q.icon })) }, ev }]; } },
+  cause_effect: { cost: 1, evidence: 0, comps: ['hero', 'stack'], h: 800,
+    rel: (f) => (causal(f) ? 7.3 : 0), why: 'a cause and what it leads to: two linked steps that light in order',
+    build(f, c, S) { const { cut, parts } = causal(f), tk = f.tk, nodes = parts.map((ix) => { const ws = content(ix.map((k) => tk[k])), ic = ws.map((x) => iconFor(x.w)).find(Boolean); return { ix, t: cap(ws.slice(0, 4).map((x) => x.w).join(' ') || tk[ix[0]]), icon: ic || 'circle-dot' }; });
+      const used = new Set(nodes.flatMap((n) => n.ix)), kw = keyWord(f.content.filter((x) => x.w.length > 3)), fl = { type: 'flow', props: { nodes: nodes.map(({ t, icon }) => ({ t, icon })) }, ev: nodes.map((n, i) => ({ at: atWord(tk, n.ix[0]), op: 'node', i })) };
+      if (!kw) return [{ ...fl, slot: [0, 0, S.w, Math.min(S.h, 1000)] }];
+      const [a, b] = colSlots(S, [{ h: 250 }, { f: 1 }], 30), hev = []; part(hev, tk, kw.k, 0); return [K(a, [{ t: cap(kw.w), role: 'keyword', size: sz(S, 150) }], hev), { ...fl, slot: b }]; } },
   evidence_shot: { cost: 1, evidence: 1, comps: ['stack', 'hero'], h: 700,
     rel: (f, c) => (imageAsset(c, ['shot', 'hero', 'readme0', 'before']) && !c.used.has('evidence_shot') ? 5 : 0), why: 'show the real thing',
     build(f, c, S) { const src = imageAsset(c, ['shot', 'hero', 'readme0', 'before']), cs = f.content, ev = cs.slice(0, 3).map((x, i) => ({ at: atWord(f.tk, x.k), op: 'zoom', z: 1.5 + i * 0.2, fx: [0.3, 0.7, 0.5][i], fy: [0.4, 0.3, 0.7][i] })); return [{ type: 'shot', slot: [0, 0, S.w, Math.min(S.h, 900)], props: { src, badge: cap(cs[0] ? cs[0].w : 'Look'), tag: c.assetTag || '' }, ev }]; } },
@@ -170,7 +196,7 @@ export function directScenes(script, ctx0) {
     const cands = Object.entries(PATTERNS).map(([id, P]) => { let r = 0; try { r = P.rel(f, ctx) || 0; } catch { r = 0; } if (!r) return null; let s = r + (P.evidence ? 0.4 : 0) - P.cost * 0.15; if (recent.slice(-2).includes(id)) s -= 3; if (!used.has(id)) s += 0.3; return { id, score: +s.toFixed(2), why: P.why }; }).filter(Boolean).sort((a, b) => b.score - a.score);
     const forced = sc.pattern && PATTERNS[sc.pattern] ? { id: sc.pattern, score: 99, why: 'forced by the script' } : null, pick = forced || cands[0]; const P = PATTERNS[pick.id];
     const comp = forced && sc.comp ? sc.comp : pickComp(style, P.comps, P.h, prevComp); const C = compsFor(style)[comp], S = { w: C.stage.w, h: C.stage.h - (style === 'host' && comp !== 'full' ? 70 : 0) }; // a host film keeps content clear of his head even when the camera zooms
-    let blocks = []; try { blocks = centre(P.build(f, ctx, S, sc), S); } catch (e) { const fb = PATTERNS.kinetic_plain; blocks = centre(fb.build(f, ctx, S, sc), S); pick.why += ` (built by fallback: ${e.message})`; }
+    let blocks = []; try { blocks = centre(P.build(f, ctx, S, sc), S); if (i === 0) blocks.forEach((b) => { if (/^(flow|tiles|bigicon)$/.test(b.type)) b.props.ghost = 0.6; }); } catch (e) { const fb = PATTERNS.kinetic_plain; blocks = centre(fb.build(f, ctx, S, sc), S); pick.why += ` (built by fallback: ${e.message})`; }
     used.add(pick.id); recent.push(pick.id); prevComp = comp; sinceColor = C.color ? 0 : sinceColor + 1;
     const key = [...new Set([...f.nums.map((q) => norm(f.tk[q.k0])), ...f.lists.flat().map((it) => norm(f.tk[it.k])), ...f.content.slice(0, 2).map((q) => norm(q.w))])].filter(Boolean).slice(0, 5);
     dirs.push({ schema: SCHEMA, id: sc.id, narrative: { beat: f.beat, claim: f.claim, tone: f.tone, purpose: f.purpose, audience_reaction: f.reaction, numbers: f.nums.map((q) => q.value), entities: f.tk.filter((w, k) => k && /^[A-Z]/.test(w)).map((w) => w.replace(/[^A-Za-z]/g, '')), emphasis: key },
