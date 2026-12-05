@@ -8,8 +8,7 @@ import { hostFor } from '../engine/hosts.mjs'; import { buildHost } from '../eng
 
 const args = process.argv.slice(2); const proj = path.resolve(args[0]); const opt = (k, d) => (args.includes(k) ? args[args.indexOf(k) + 1] : d);
 const scale = +opt('--scale', 1); const FPS = 30;
-registerFonts();
-const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))); const timing = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json')));
+const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))); registerFonts(sb.fonts); const timing = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json')));
 import { allBlocks as DEV } from '../engine/blocks.mjs';
 const tl = compile(sb, timing); for (const b of tl.blocks) if (!DEV[b.type]) throw new Error(`unknown block type "${b.type}" (have: ${Object.keys(DEV).join(', ')})`); fs.writeFileSync(path.join(proj, 'sfx.json'), JSON.stringify(tl.sfx));
 const FFM = process.env.FFMPEG || (() => { try { return spawnSync(path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '.venv', 'bin', 'python'), ['-c', 'import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())'], { encoding: 'utf8' }).stdout.trim() || 'ffmpeg'; } catch { return 'ffmpeg'; } })(); const A = {};
@@ -37,7 +36,8 @@ if (still) { fs.mkdirSync(path.join(proj, 'stills'), { recursive: true }); for (
 const out = path.resolve(proj, opt('--out', 'video_silent.mp4')); const ff = FFM;
 const f0 = Math.round(+opt('--from', 0) * FPS), f1 = Math.min(total, Math.round(+opt('--to', total / FPS) * FPS));
 // grade: a small per-theme 3D LUT (tools/make_lut.py), then an explicit BT.709 limited-range conversion and tags, so every player shows the same colours
-const lutDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'grades'); const gname = opt('--grade', sb.grade || sb.theme || 'white'); const lut = path.join(lutDir, `${gname}.cube`);
+const lutDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', 'grades'); const gname = opt('--grade', typeof sb.grade === 'object' && sb.grade ? sb.grade.name : sb.grade || sb.theme || 'white'); const lut = path.join(lutDir, `${gname}.cube`);
+if (typeof sb.grade === 'object' && sb.grade && !fs.existsSync(lut)) spawnSync(process.env.PY || 'python3', [path.resolve(path.dirname(new URL(import.meta.url).pathname), 'make_lut.py'), lutDir, JSON.stringify(sb.grade)], { stdio: 'inherit' }); // V7: a grade made for this film's identity
 if (gname !== 'none' && !fs.existsSync(lut)) spawnSync(process.env.PY || 'python3', [path.resolve(path.dirname(new URL(import.meta.url).pathname), 'make_lut.py'), lutDir], { stdio: 'inherit' });
 const vf = [...(gname !== 'none' && fs.existsSync(lut) ? ['format=rgb24', `lut3d=file=${lut}:interp=tetrahedral`] : []), 'scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', 'format=yuv420p'].join(',');
 const p = spawn(ff, ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', process.env.CRF || '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
