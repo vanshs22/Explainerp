@@ -10,3 +10,7 @@ projects/*/*.wav
 projects/*/.cache/
 grades/
 assets/music/
+projects/*/versions/v*/final.mp4
+projects/*/versions/cmp_*
+projects/*/preview/row*.jpg
+projects/*/.cache/

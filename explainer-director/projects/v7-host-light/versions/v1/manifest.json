@@ -1,0 +1,52 @@
+{
+ "n": 1,
+ "label": "v1",
+ "note": "initial render",
+ "at": "2026-12-05T12:40:08.185Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": false,
+  "overall": 89.1,
+  "stages": {
+   "script": 100,
+   "storyboard": 93.8,
+   "frames": 49.1,
+   "voice": 96.4,
+   "motion": 80,
+   "direction": 96.1,
+   "render": 100,
+   "audio": 94.8,
+   "engagement": 100
+  }
+ },
+ "autofix": [
+  "audio.sfx_local@2.35 s1: narration is masked by music or effects at 2.35s",
+  "audio.sfx_local@5.75 s1: narration is masked by music or effects at 5.75s",
+  "audio.sfx_local@7.08 s2: narration is masked by music or effects at 7.08s",
+  "audio.sfx_local@9.19 s2: narration is masked by music or effects at 9.19s",
+  "audio.sfx_local@16.53 s3: an effect is nearly as loud as the voice at 16.53s"
+ ],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s4b",
+   "s5",
+   "s6",
+   "s6b",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11"
+  ],
+  "reused": 0,
+  "seconds": 202.9
+ },
+ "storyboard_sha1": "bced5f16db2ac8ec089b8f9b5f8684cbd18cf062",
+ "overrides_sha1": "a2a1ce98d34f3f6b204d678ea864d85d6d29451e",
+ "final_sha1": "ee95e91168bf0c91204318e8ecca558792eba2cb"
+}

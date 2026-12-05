@@ -1,0 +1,236 @@
+[
+ {
+  "at": "2026-12-05T12:34:50",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 89.0,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 49.1,
+   "voice": 96.4,
+   "motion": 80.0,
+   "direction": 96.1,
+   "render": 100.0,
+   "audio": 94.3,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T12:40:07",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 89.1,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 93.8,
+   "frames": 49.1,
+   "voice": 96.4,
+   "motion": 80.0,
+   "direction": 96.1,
+   "render": 100.0,
+   "audio": 94.8,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T12:46:27",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 93.7,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 67.7,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.1,
+   "render": 100.0,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T13:20:35",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 93.7,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 67.7,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.1,
+   "render": 100.0,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T13:28:37",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 93.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 67.7,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T13:39:13",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 96.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T14:30:52",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 95.4,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T14:33:06",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 95.4,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 93.9,
+   "engagement": 100.0
+  }
+ },
+ {
+  "at": "2026-12-05T14:35:10",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 96.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.1,
+   "engagement": 100.0
+  }
+ }
+]

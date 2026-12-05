@@ -77,3 +77,6 @@ Files: `docs/PLAN-V3.md` (gap analysis + tools adopted), `docs/CRITICS.md`, `eng
 
 ## V6: two film styles from one script
 `script.json` + `tools/autoboard.mjs` (see docs/DIRECTOR.md). `"style": "host"` gives Ravi and the host compositions; `"style": "board"` gives a plain explainer with the same overlays, motion and director. `"preset": "auto"` picks cream, dark, colourful or product colours for the topic and checks contrast. Run `node tests/run.mjs` before and after engine changes. A score is not an approval: a human watches the film and writes `review/approved.json`.
+
+## V7 workflow (two gates)
+`tools/produce.mjs init / plan / approve-storyboard / render / edit / approve-final` (docs/V7.md). Presentation (host or plain) and background (light, dark, auto) are independent settings in `project.json`; the director picks everything else. Gate 1 is the storyboard contact sheet, gate 2 the finished film. After a render, change anything in plain language with `edit`; only the affected scenes render again, and every render is a version that can be compared or reverted. Only `approve-final --by "<name>"` marks a film approved.

@@ -1,0 +1,18 @@
+[
+ {
+  "n": 1,
+  "note": "initial render",
+  "at": "2026-12-05T13:22:47.221Z",
+  "overall": 92.1,
+  "pass": false,
+  "final_sha1": "ebdd52e0f24c7f00cc094e4df5d0698779b1405c"
+ },
+ {
+  "n": 2,
+  "note": "re-render",
+  "at": "2026-12-05T13:33:25.750Z",
+  "overall": 95.1,
+  "pass": true,
+  "final_sha1": "20f0aacb438dc88d7095d0e8ee612f52f7104c1c"
+ }
+]

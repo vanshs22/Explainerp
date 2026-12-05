@@ -1,0 +1,87 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg (final layouts and fonts); not a human approval",
+ "storyboard_sha1": "13e2211635f68e5b1cd175122116520f7ad42d4b",
+ "mute_test": {
+  "followable": true
+ },
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tilted pile with lit edges on dark, large counter"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card and timeline on dark"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "lens and title"
+  },
+  "s4": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "purple statement: large type, bare stage"
+  },
+  "s4b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "tiles and counter"
+  },
+  "s5": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "full-bleed after image"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "ONE LINE and terminal, centred"
+  },
+  "s6b": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "chat window grows with the conversation"
+  },
+  "s7": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "three monogram tiles; thin"
+  },
+  "s8": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "phone with notifications"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "table on dark"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "licence and profile"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "purple call-to-action"
+  }
+ }
+}

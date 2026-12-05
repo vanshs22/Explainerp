@@ -1,0 +1,440 @@
+{
+ "schema": "audio-plan/1",
+ "duration": 61.21,
+ "music": {
+  "auto": true,
+  "want": {
+   "mood": "energetic",
+   "energy": 0.8,
+   "brightness": "bright"
+  },
+  "track": "mixkit-50.mp3",
+  "why": "closest to energetic / energy 0.80 / bright: score 0.539",
+  "alternatives": [
+   {
+    "file": "mixkit-1000.mp3",
+    "score": 0.478,
+    "mood": 0.5,
+    "bpm": 126,
+    "brightness": "bright",
+    "lra": 15.2
+   },
+   {
+    "file": "mixkit-740.mp3",
+    "score": 0.465,
+    "mood": 0.47,
+    "bpm": 123,
+    "brightness": "bright",
+    "lra": 14
+   },
+   {
+    "file": "mixkit-900.mp3",
+    "score": 0.465,
+    "mood": 0.52,
+    "bpm": 130,
+    "brightness": "bright",
+    "lra": 18.1
+   }
+  ],
+  "start": 0,
+  "bedLU": 13,
+  "baseGainDb": 0,
+  "sections": [
+   {
+    "id": "s1",
+    "t0": 0,
+    "t1": 6.04,
+    "beat": "hook",
+    "energy": 0.92,
+    "gainDb": 0.4,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s2",
+    "t0": 6.04,
+    "t1": 9.63,
+    "beat": "introduction",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s3",
+    "t0": 9.63,
+    "t1": 16.71,
+    "beat": "discovery",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s4",
+    "t0": 16.71,
+    "t1": 19.05,
+    "beat": "discovery",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s4b",
+    "t0": 19.05,
+    "t1": 25.04,
+    "beat": "explanation",
+    "energy": 0.72,
+    "gainDb": -1,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s5",
+    "t0": 25.04,
+    "t1": 30.38,
+    "beat": "transformation",
+    "energy": 0.88,
+    "gainDb": 0.2,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s6",
+    "t0": 30.38,
+    "t1": 32.89,
+    "beat": "demonstration",
+    "energy": 0.72,
+    "gainDb": -1,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s6b",
+    "t0": 32.89,
+    "t1": 35.68,
+    "beat": "demonstration",
+    "energy": 0.72,
+    "gainDb": -1,
+    "duckExtraDb": 1.5
+   },
+   {
+    "id": "s7",
+    "t0": 35.68,
+    "t1": 41.06,
+    "beat": "resolution",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 1.5
+   },
+   {
+    "id": "s8",
+    "t0": 41.06,
+    "t1": 45.6,
+    "beat": "resolution",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 1.5
+   },
+   {
+    "id": "s9",
+    "t0": 45.6,
+    "t1": 51.16,
+    "beat": "conflict",
+    "energy": 0.64,
+    "gainDb": -1.5,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s10",
+    "t0": 51.16,
+    "t1": 55.01,
+    "beat": "resolution",
+    "energy": 0.8,
+    "gainDb": -0.4,
+    "duckExtraDb": 0
+   },
+   {
+    "id": "s11",
+    "t0": 55.01,
+    "t1": 61.11,
+    "beat": "cta",
+    "energy": 0.92,
+    "gainDb": 0.4,
+    "duckExtraDb": 0
+   }
+  ],
+  "fadeIn": 0.8,
+  "fadeOut": 2.6,
+  "endAt": 61.21
+ },
+ "ducking": {
+  "depthDb": 7,
+  "attack": 0.04,
+  "release": 0.45
+ },
+ "sfx": [
+  {
+   "t": 0.835,
+   "kind": "tick",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "number counts"
+  },
+  {
+   "t": 2.56,
+   "kind": "thud",
+   "gain": 0.34,
+   "imp": 3,
+   "why": "collage.item"
+  },
+  {
+   "t": 6.035,
+   "kind": "thud",
+   "gain": 0.37,
+   "imp": 4,
+   "why": "repo enters (drop)"
+  },
+  {
+   "t": 7.47,
+   "kind": "pen",
+   "gain": 0.25,
+   "imp": 2,
+   "why": "repo.ring"
+  },
+  {
+   "t": 8.17,
+   "kind": "pop",
+   "gain": 0.445,
+   "imp": 2,
+   "why": "repo.rate"
+  },
+  {
+   "t": 9.331,
+   "kind": "whoosh:2",
+   "gain": 0.404,
+   "imp": 4,
+   "why": "transition iris"
+  },
+  {
+   "t": 10.016,
+   "kind": "pop",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "keyword box"
+  },
+  {
+   "t": 16.707,
+   "kind": "thud",
+   "gain": 0.346,
+   "imp": 3,
+   "why": "colour block"
+  },
+  {
+   "t": 17.242,
+   "kind": "thud",
+   "gain": 0.539,
+   "imp": 3,
+   "why": "headline lands"
+  },
+  {
+   "t": 18.745,
+   "kind": "whoosh:3",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition wipe"
+  },
+  {
+   "t": 19.055,
+   "kind": "pop",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "keyword box"
+  },
+  {
+   "t": 23.355,
+   "kind": "pop",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "tiles item 6"
+  },
+  {
+   "t": 23.855,
+   "kind": "pop",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "tiles item 7"
+  },
+  {
+   "t": 24.255,
+   "kind": "pop",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "tiles item 8"
+  },
+  {
+   "t": 24.739,
+   "kind": "whoosh:2",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition dots"
+  },
+  {
+   "t": 26.799,
+   "kind": "whoosh",
+   "gain": 0.594,
+   "imp": 3,
+   "why": "slider.reveal"
+  },
+  {
+   "t": 30.078,
+   "kind": "whoosh:0",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition zoom"
+  },
+  {
+   "t": 31.038,
+   "kind": "pop",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "keyword box"
+  },
+  {
+   "t": 32.946,
+   "kind": "key",
+   "gain": 0.437,
+   "imp": 2,
+   "why": "typing"
+  },
+  {
+   "t": 34.821,
+   "kind": "pop",
+   "gain": 0.437,
+   "imp": 2,
+   "why": "reply"
+  },
+  {
+   "t": 35.383,
+   "kind": "whoosh:1",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition whip"
+  },
+  {
+   "t": 35.823,
+   "kind": "pop",
+   "gain": 0.437,
+   "imp": 2,
+   "why": "tiles enters (pop)"
+  },
+  {
+   "t": 37.068,
+   "kind": "pop",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "tiles item 1"
+  },
+  {
+   "t": 41.058,
+   "kind": "thud",
+   "gain": 0.694,
+   "imp": 4,
+   "why": "phone enters (drop)"
+  },
+  {
+   "t": 42.668,
+   "kind": "ding",
+   "gain": 0.649,
+   "imp": 3,
+   "why": "notification"
+  },
+  {
+   "t": 44.643,
+   "kind": "ding",
+   "gain": 0.649,
+   "imp": 3,
+   "why": "notification"
+  },
+  {
+   "t": 45.304,
+   "kind": "whoosh:2",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition iris"
+  },
+  {
+   "t": 45.744,
+   "kind": "key",
+   "gain": 0.437,
+   "imp": 2,
+   "why": "table enters (wipe)"
+  },
+  {
+   "t": 47.849,
+   "kind": "tick",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "table.row"
+  },
+  {
+   "t": 49.074,
+   "kind": "tick",
+   "gain": 0.312,
+   "imp": 1,
+   "why": "table.row"
+  },
+  {
+   "t": 50.856,
+   "kind": "whoosh:0",
+   "gain": 0.719,
+   "imp": 4,
+   "why": "transition zoom"
+  },
+  {
+   "t": 51.691,
+   "kind": "thud",
+   "gain": 0.539,
+   "imp": 3,
+   "why": "headline lands"
+  },
+  {
+   "t": 52.966,
+   "kind": "ding",
+   "gain": 0.583,
+   "imp": 3,
+   "why": "profile.credit"
+  },
+  {
+   "t": 55.019,
+   "kind": "pop",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "keyword box"
+  },
+  {
+   "t": 55.394,
+   "kind": "thud",
+   "gain": 0.539,
+   "imp": 3,
+   "why": "headline lands"
+  },
+  {
+   "t": 57.974,
+   "kind": "pop",
+   "gain": 0.412,
+   "imp": 2,
+   "why": "keyword box"
+  }
+ ],
+ "stats": {
+  "sfxPer10s": 6,
+  "kinds": {
+   "tick": 3,
+   "thud": 7,
+   "pen": 1,
+   "pop": 12,
+   "whoosh:2": 3,
+   "whoosh:3": 1,
+   "whoosh": 1,
+   "whoosh:0": 2,
+   "key": 2,
+   "whoosh:1": 1,
+   "ding": 3
+  }
+ }
+}

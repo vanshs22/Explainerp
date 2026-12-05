@@ -1,0 +1,1074 @@
+{
+ "style": "board",
+ "theme": "black",
+ "accent": "#6B4EFF",
+ "palette": "violet",
+ "duration": 60.007,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "audit",
+  "fix",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "A free skill with twenty five thousand stars fixes the purple gradient that exposes vibe coded apps.",
+   "t0": 0,
+   "t1": 6.035,
+   "speech_t1": 5.895,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "twenty",
+    "free",
+    "skill"
+   ],
+   "host": null,
+   "label": "// 00 · hook",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called unslop, and it got there in just thirty five days.",
+   "t0": 6.035,
+   "t1": 9.631,
+   "speech_t1": 9.491,
+   "nwords": 12,
+   "in": "whip",
+   "tone": null,
+   "key": [
+    "thirty",
+    "called",
+    "unslop"
+   ],
+   "host": null,
+   "label": "// 01 · introduction",
+   "hostAt": null,
+   "comp": "hero",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s3",
+   "sec": "audit",
+   "say": "First it audits, listing the signs of slop: purple gradients, glows, emoji icons, shouty copy, and uneven spacing.",
+   "t0": 9.631,
+   "t1": 16.707,
+   "speech_t1": 16.407,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "purple",
+    "glows",
+    "emoji",
+    "shouty",
+    "uneven"
+   ],
+   "host": null,
+   "label": "// 02 · discovery",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s4",
+   "sec": "audit",
+   "say": "Then it picks a direction from your product.",
+   "t0": 16.707,
+   "t1": 19.045,
+   "speech_t1": 18.745,
+   "nwords": 8,
+   "in": null,
+   "tone": null,
+   "key": [
+    "picks",
+    "direction"
+   ],
+   "host": null,
+   "label": "// 03 · discovery",
+   "hostAt": null,
+   "comp": "statement",
+   "stageBottom": null,
+   "color": true
+  },
+  {
+   "id": "s4b",
+   "sec": "audit",
+   "say": "Next come nine passes: spacing, color, icons, copy, type, layout, details, visuals, motion.",
+   "t0": 19.045,
+   "t1": 25.039,
+   "speech_t1": 24.899,
+   "nwords": 13,
+   "in": "wipe",
+   "tone": null,
+   "key": [
+    "nine",
+    "spacing",
+    "color",
+    "icons",
+    "copy"
+   ],
+   "host": null,
+   "label": "// 04 · explanation",
+   "hostAt": null,
+   "comp": "hero",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s5",
+   "sec": "fix",
+   "say": "Same dashboard, same data. Watch the purple, the glow, and the exclamation marks disappear.",
+   "t0": 25.039,
+   "t1": 30.378,
+   "speech_t1": 30.078,
+   "nwords": 14,
+   "in": "iris",
+   "tone": null,
+   "key": [
+    "same",
+    "dashboard"
+   ],
+   "host": null,
+   "label": "// 05 · transformation",
+   "hostAt": null,
+   "comp": "full",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s6",
+   "sec": "fix",
+   "say": "Install it with one line in Claude Code,",
+   "t0": 30.378,
+   "t1": 32.886,
+   "speech_t1": 32.586,
+   "nwords": 8,
+   "in": "zoom",
+   "tone": null,
+   "key": [
+    "one",
+    "install"
+   ],
+   "host": null,
+   "label": "// 06 · demonstration",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s6b",
+   "sec": "fix",
+   "say": "then type slash unslop and point it at your screen.",
+   "t0": 32.886,
+   "t1": 35.683,
+   "speech_t1": 35.543,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [
+    "type",
+    "slash"
+   ],
+   "host": null,
+   "label": "// 07 · demonstration",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s7",
+   "sec": "fix",
+   "say": "It also works in Codex and Antigravity, and even on a live site when all you have is a link.",
+   "t0": 35.683,
+   "t1": 41.058,
+   "speech_t1": 40.918,
+   "nwords": 20,
+   "in": "whip",
+   "tone": null,
+   "key": [
+    "works",
+    "codex"
+   ],
+   "host": null,
+   "label": "// 08 · resolution",
+   "hostAt": null,
+   "comp": "hero",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s8",
+   "sec": "fix",
+   "say": "It can even make a short story video of your screen cleaning itself up, ready to post.",
+   "t0": 41.058,
+   "t1": 45.604,
+   "speech_t1": 45.464,
+   "nwords": 17,
+   "in": null,
+   "tone": null,
+   "key": [
+    "make",
+    "short"
+   ],
+   "host": null,
+   "label": "// 09 · resolution",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s9",
+   "sec": "catch",
+   "say": "The catch: it fixes how your product looks, not what it does, and it asks before it edits anything.",
+   "t0": 45.604,
+   "t1": 51.156,
+   "speech_t1": 50.856,
+   "nwords": 19,
+   "in": "iris",
+   "tone": null,
+   "key": [
+    "catch",
+    "fixes"
+   ],
+   "host": null,
+   "label": "// 10 · conflict",
+   "hostAt": null,
+   "comp": "hero",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "And the license is CC BY, so credit Damir if you remix it.",
+   "t0": 51.156,
+   "t1": 55.009,
+   "speech_t1": 54.709,
+   "nwords": 13,
+   "in": "zoom",
+   "tone": null,
+   "key": [
+    "license",
+    "credit"
+   ],
+   "host": null,
+   "label": "// 11 · resolution",
+   "hostAt": null,
+   "comp": "stack",
+   "stageBottom": null,
+   "color": false
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Star it, run it on your ugliest purple dashboard, and tell me which slop sign you hate most.",
+   "t0": 55.009,
+   "t1": 61.107,
+   "speech_t1": 60.007,
+   "nwords": 18,
+   "in": null,
+   "tone": null,
+   "key": [
+    "star",
+    "run"
+   ],
+   "host": null,
+   "label": "// 12 · cta",
+   "hostAt": null,
+   "comp": "statement",
+   "stageBottom": null,
+   "color": true
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "collage",
+   "t0": 0,
+   "t1": 6.035,
+   "rect": {
+    "x": 60,
+    "y": 330,
+    "w": 960,
+    "h": 960
+   },
+   "text": "before | before | #D8432F | swing | after | after | #2F9E5B | drop",
+   "numbers": [
+    0,
+    0.03,
+    0.78,
+    0.94,
+    -3,
+    1,
+    0.05,
+    0.2,
+    0.3,
+    0.22,
+    0,
+    0.78,
+    0.94,
+    4,
+    0,
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "item",
+     "t": 2.56,
+     "i": 1
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s1_1",
+   "type": "kinetic",
+   "t0": 0,
+   "t1": 6.035,
+   "rect": {
+    "x": 60,
+    "y": 1310,
+    "w": 960,
+    "h": 150
+   },
+   "text": "25000 | number",
+   "numbers": [
+    130,
+    1.5
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 0.8350000000000001,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 6.035,
+   "t1": 9.631,
+   "rect": {
+    "x": 60,
+    "y": 365,
+    "w": 960,
+    "h": 720
+   },
+   "text": "avatar | heydamir | unslop | A Claude skill that turns vibecoded, AI-looking UI into a designed interface. | JavaScript | CC BY | 35 days old",
+   "numbers": [
+    25587,
+    1648,
+    731
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 5.9453
+    },
+    {
+     "op": "ring",
+     "t": 7.4703
+    },
+    {
+     "op": "rate",
+     "t": 8.1703
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s2_1",
+   "type": "timeline",
+   "t0": 5.9453,
+   "t1": 9.631,
+   "rect": {
+    "x": 60,
+    "y": 1125,
+    "w": 960,
+    "h": 290
+   },
+   "text": "day 0 | repo created | day 35 | today |  days",
+   "numbers": [
+    2.2,
+    0.06,
+    0.94,
+    0,
+    35
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "node",
+     "t": 5.9453,
+     "i": 0
+    },
+    {
+     "op": "run",
+     "t": 7.6953
+    },
+    {
+     "op": "node",
+     "t": 8.7703,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s3_0",
+   "type": "magnify",
+   "t0": 9.631,
+   "t1": 16.707,
+   "rect": {
+    "x": 60,
+    "y": 330,
+    "w": 960,
+    "h": 960
+   },
+   "text": "before | purple gradients | glows | emoji icons | shouty copy | uneven spacing",
+   "numbers": [
+    150,
+    2.3
+   ],
+   "assets": [
+    "before"
+   ],
+   "ev": [
+    {
+     "op": "look",
+     "t": 11.8913
+    },
+    {
+     "op": "look",
+     "t": 12.8363
+    },
+    {
+     "op": "look",
+     "t": 13.3113
+    },
+    {
+     "op": "look",
+     "t": 14.4363
+    },
+    {
+     "op": "look",
+     "t": 15.3113
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_1",
+   "type": "kinetic",
+   "t0": 9.631,
+   "t1": 16.707,
+   "rect": {
+    "x": 60,
+    "y": 1310,
+    "w": 960,
+    "h": 150
+   },
+   "text": "The audit | keyword",
+   "numbers": [
+    100
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 9.9163,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4_0",
+   "type": "kinetic",
+   "t0": 16.707,
+   "t1": 19.045,
+   "rect": {
+    "x": 60,
+    "y": 615,
+    "w": 960,
+    "h": 560
+   },
+   "text": "A direction | headline | Then it picks from your product | support",
+   "numbers": [
+    188,
+    90
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 16.6173,
+     "i": 1
+    },
+    {
+     "op": "part",
+     "t": 17.2423,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_0",
+   "type": "kinetic",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 300,
+    "w": 960,
+    "h": 200
+   },
+   "text": "Nine Passes | keyword",
+   "numbers": [
+    96
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 18.9553,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_1",
+   "type": "tiles",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 530,
+    "w": 960,
+    "h": 720
+   },
+   "text": "Spacing | ruler | Color | palette | Icons | shapes | Copy | message-square | Type | type | Layout | layout-dashboard | Details | zoom-in | Visuals | image | Motion | play",
+   "numbers": [
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 20.480300000000003,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 21.0503,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 21.485300000000002,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 22.0853,
+     "i": 3
+    },
+    {
+     "op": "pop",
+     "t": 22.4953,
+     "i": 4
+    },
+    {
+     "op": "pop",
+     "t": 22.875300000000003,
+     "i": 5
+    },
+    {
+     "op": "pop",
+     "t": 23.355300000000003,
+     "i": 6
+    },
+    {
+     "op": "pop",
+     "t": 23.855300000000003,
+     "i": 7
+    },
+    {
+     "op": "pop",
+     "t": 24.255300000000002,
+     "i": 8
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s4b_2",
+   "type": "progress",
+   "t0": 19.045,
+   "t1": 25.039,
+   "rect": {
+    "x": 60,
+    "y": 1280,
+    "w": 960,
+    "h": 200
+   },
+   "text": "items",
+   "numbers": [
+    9
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "tick",
+     "t": 20.480300000000003,
+     "i": 0
+    },
+    {
+     "op": "tick",
+     "t": 21.0503,
+     "i": 1
+    },
+    {
+     "op": "tick",
+     "t": 21.485300000000002,
+     "i": 2
+    },
+    {
+     "op": "tick",
+     "t": 22.0853,
+     "i": 3
+    },
+    {
+     "op": "tick",
+     "t": 22.4953,
+     "i": 4
+    },
+    {
+     "op": "tick",
+     "t": 22.875300000000003,
+     "i": 5
+    },
+    {
+     "op": "tick",
+     "t": 23.355300000000003,
+     "i": 6
+    },
+    {
+     "op": "tick",
+     "t": 23.855300000000003,
+     "i": 7
+    },
+    {
+     "op": "tick",
+     "t": 24.255300000000002,
+     "i": 8
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s5_0",
+   "type": "slider",
+   "t0": 25.039,
+   "t1": 30.378,
+   "rect": {
+    "x": 60,
+    "y": 320,
+    "w": 960,
+    "h": 1100
+   },
+   "text": "before | after | before | after | the repo's own example",
+   "numbers": [
+    0.2,
+    0.3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "reveal",
+     "t": 26.799300000000002
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s6_0",
+   "type": "kinetic",
+   "t0": 30.378,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 515,
+    "w": 960,
+    "h": 270
+   },
+   "text": "ONE LINE | keyword",
+   "numbers": [
+    130
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 30.937600000000003,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6_1",
+   "type": "code",
+   "t0": 30.2876,
+   "t1": 32.886,
+   "rect": {
+    "x": 60,
+    "y": 805,
+    "w": 960,
+    "h": 470
+   },
+   "text": "terminal | claude plugin install unslop |   --marketplace heydamir/unslop",
+   "numbers": [
+    38
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 30.2876,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 31.1626,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s6b_0",
+   "type": "chat",
+   "t0": 32.886,
+   "t1": 35.683,
+   "rect": {
+    "x": 60,
+    "y": 545,
+    "w": 960,
+    "h": 700
+   },
+   "text": "claude code | user | /unslop this dashboard | ai | Audit, then a direction, then nine passes. Ready to edit?",
+   "numbers": [
+    660
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "msg",
+     "t": 32.9463,
+     "i": 0
+    },
+    {
+     "op": "msg",
+     "t": 34.2963,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_0",
+   "type": "kinetic",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 300,
+    "w": 960,
+    "h": 260
+   },
+   "text": "Works | support | with | keyword",
+   "numbers": [
+    70,
+    112
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 36.068000000000005,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_1",
+   "type": "tiles",
+   "t0": 35.683,
+   "t1": 41.058,
+   "rect": {
+    "x": 60,
+    "y": 590,
+    "w": 960,
+    "h": 890
+   },
+   "text": "Codex | C | Antigravity | A | Site link | globe",
+   "numbers": [
+    3
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 36.493,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 37.068000000000005,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 39.233000000000004,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s8_0",
+   "type": "phone",
+   "t0": 41.058,
+   "t1": 45.604,
+   "rect": {
+    "x": 80,
+    "y": 455,
+    "w": 420,
+    "h": 880
+   },
+   "text": "frames | preview",
+   "numbers": [],
+   "assets": [
+    "frames"
+   ],
+   "ev": [],
+   "real": true
+  },
+  {
+   "id": "s8_1",
+   "type": "notify",
+   "t0": 42.6682,
+   "t1": 45.604,
+   "rect": {
+    "x": 510,
+    "y": 605,
+    "w": 510,
+    "h": 420
+   },
+   "text": "send | Screen cleaning itself up |  | send | Ready to post | ",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 42.6682,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 44.6433,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "kinetic",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 300,
+    "w": 960,
+    "h": 200
+   },
+   "text": "The Catch | headline",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 45.5143,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "table",
+   "t0": 45.604,
+   "t1": 51.156,
+   "rect": {
+    "x": 60,
+    "y": 524,
+    "w": 960,
+    "h": 956
+   },
+   "text": " | result | How your product looks | yes | What it does | no | Asks before it edits anything | yes",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "row",
+     "t": 46.3392,
+     "i": 0
+    },
+    {
+     "op": "row",
+     "t": 47.8492,
+     "i": 1
+    },
+    {
+     "op": "row",
+     "t": 49.074200000000005,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_0",
+   "type": "kinetic",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 525,
+    "w": 960,
+    "h": 400
+   },
+   "text": "CC BY 4.0 | headline | free to remix, with credit | note",
+   "numbers": [
+    150
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 51.6909,
+     "i": 0
+    },
+    {
+     "op": "part",
+     "t": 53.9159,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s10_1",
+   "type": "profile",
+   "t0": 51.156,
+   "t1": 55.009,
+   "rect": {
+    "x": 60,
+    "y": 965,
+    "w": 960,
+    "h": 300
+   },
+   "text": "avatar | Damir Sokolovsky | @heydamir",
+   "numbers": [],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "credit",
+     "t": 52.965900000000005
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s11_0",
+   "type": "kinetic",
+   "t0": 55.009,
+   "t1": 63.107,
+   "rect": {
+    "x": 60,
+    "y": 550,
+    "w": 960,
+    "h": 690
+   },
+   "text": "Star it. | keyword | Run it. | headline | Tell me. | keyword | which slop sign you hate most | note",
+   "numbers": [
+    131,
+    131,
+    131,
+    43,
+    18
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "part",
+     "t": 54.9185,
+     "i": 0
+    },
+    {
+     "op": "part",
+     "t": 55.3935,
+     "i": 1
+    },
+    {
+     "op": "part",
+     "t": 57.8735,
+     "i": 2
+    },
+    {
+     "op": "part",
+     "t": 58.1985,
+     "i": 3
+    }
+   ],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 41,
+ "unknownBlocks": []
+}

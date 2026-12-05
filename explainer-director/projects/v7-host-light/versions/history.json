@@ -1,0 +1,66 @@
+[
+ {
+  "n": 1,
+  "note": "initial render",
+  "at": "2026-12-05T12:40:08.185Z",
+  "overall": 89.1,
+  "pass": false,
+  "final_sha1": "ee95e91168bf0c91204318e8ecca558792eba2cb"
+ },
+ {
+  "n": 2,
+  "note": "re-render",
+  "at": "2026-12-05T12:46:27.545Z",
+  "overall": 93.7,
+  "pass": false,
+  "final_sha1": "7e9011d037e566bb99569d9b2f2b8e94dcfe9d4c"
+ },
+ {
+  "n": 3,
+  "note": "re-render",
+  "at": "2026-12-05T13:20:35.867Z",
+  "overall": 93.7,
+  "pass": false,
+  "final_sha1": "8319303aff2fa408cc70073d9d5bb982df6a9f14"
+ },
+ {
+  "n": 4,
+  "note": "re-render",
+  "at": "2026-12-05T13:28:38.276Z",
+  "overall": 93.8,
+  "pass": false,
+  "final_sha1": "bf8850df9c15b0bac2c614de230441a4a22490b8"
+ },
+ {
+  "n": 5,
+  "note": "re-render",
+  "at": "2026-12-05T13:39:13.727Z",
+  "overall": 96.8,
+  "pass": true,
+  "final_sha1": "bf8850df9c15b0bac2c614de230441a4a22490b8"
+ },
+ {
+  "n": 6,
+  "note": "At 00:12, make the title bigger.",
+  "at": "2026-12-05T14:30:52.351Z",
+  "overall": 95.4,
+  "pass": true,
+  "final_sha1": "466a831d7298f18e2bd2e13281095a109e54da81"
+ },
+ {
+  "n": 7,
+  "note": "Make the music more energetic.",
+  "at": "2026-12-05T14:33:06.495Z",
+  "overall": 95.4,
+  "pass": true,
+  "final_sha1": "b3f511cbdc194b7921d4cb3663aa4294a8171d7c"
+ },
+ {
+  "n": 8,
+  "note": "revert to v5",
+  "at": "2026-12-05T14:35:11.179Z",
+  "overall": 96.8,
+  "pass": true,
+  "final_sha1": "bf8850df9c15b0bac2c614de230441a4a22490b8"
+ }
+]

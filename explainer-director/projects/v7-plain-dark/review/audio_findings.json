@@ -1,0 +1,72 @@
+[
+ {
+  "t": 2.35,
+  "scene": "s1",
+  "problem": "narration is masked by music or effects",
+  "evidence": "voice only -6.8 dB above everything else (needs >= 8 dB)",
+  "severity": "high",
+  "root_cause": "bed or effect too loud under speech",
+  "fix": "raise the duck depth for this scene or lower its section gain",
+  "module": "tools/audio_plan.mjs / tools/mix.py"
+ },
+ {
+  "t": 5.79,
+  "scene": "s1",
+  "problem": "narration is masked by music or effects",
+  "evidence": "voice only -0.4 dB above everything else (needs >= 8 dB)",
+  "severity": "high",
+  "root_cause": "bed or effect too loud under speech",
+  "fix": "raise the duck depth for this scene or lower its section gain",
+  "module": "tools/audio_plan.mjs / tools/mix.py"
+ },
+ {
+  "t": 7.08,
+  "scene": "s2",
+  "problem": "narration is masked by music or effects",
+  "evidence": "voice only 1.4 dB above everything else (needs >= 8 dB)",
+  "severity": "high",
+  "root_cause": "bed or effect too loud under speech",
+  "fix": "raise the duck depth for this scene or lower its section gain",
+  "module": "tools/audio_plan.mjs / tools/mix.py"
+ },
+ {
+  "t": 9.18,
+  "scene": "s2",
+  "problem": "narration is masked by music or effects",
+  "evidence": "voice only -7.8 dB above everything else (needs >= 8 dB)",
+  "severity": "high",
+  "root_cause": "bed or effect too loud under speech",
+  "fix": "raise the duck depth for this scene or lower its section gain",
+  "module": "tools/audio_plan.mjs / tools/mix.py"
+ },
+ {
+  "t": 2.35,
+  "scene": "s1",
+  "problem": "an effect is nearly as loud as the voice",
+  "evidence": "effect 6.0 dB vs voice",
+  "severity": "medium",
+  "root_cause": "effect gain too high for its importance",
+  "fix": "lower the gain of that event",
+  "module": "tools/audio_plan.mjs"
+ },
+ {
+  "t": 5.8,
+  "scene": "s1",
+  "problem": "an effect is nearly as loud as the voice",
+  "evidence": "effect 0.2 dB vs voice",
+  "severity": "medium",
+  "root_cause": "effect gain too high for its importance",
+  "fix": "lower the gain of that event",
+  "module": "tools/audio_plan.mjs"
+ },
+ {
+  "t": 16.53,
+  "scene": "s3",
+  "problem": "an effect is nearly as loud as the voice",
+  "evidence": "effect 8.0 dB vs voice",
+  "severity": "medium",
+  "root_cause": "effect gain too high for its importance",
+  "fix": "lower the gain of that event",
+  "module": "tools/audio_plan.mjs"
+ }
+]

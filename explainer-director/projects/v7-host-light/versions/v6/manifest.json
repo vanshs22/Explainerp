@@ -1,0 +1,34 @@
+{
+ "n": 6,
+ "label": "v6",
+ "note": "At 00:12, make the title bigger.",
+ "at": "2026-12-05T14:30:52.351Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 95.4,
+  "stages": {
+   "script": 100,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.1,
+   "engagement": 100
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s3"
+  ],
+  "reused": 12,
+  "seconds": 59.9
+ },
+ "storyboard_sha1": "51b471ca39d5c3736a8679ee37b816493a40e224",
+ "overrides_sha1": "4d5f708627ed92b8549a9ca631ea0914c38962e6",
+ "final_sha1": "466a831d7298f18e2bd2e13281095a109e54da81"
+}

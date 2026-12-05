@@ -1,0 +1,32 @@
+{
+ "n": 8,
+ "label": "v8",
+ "note": "revert to v5",
+ "at": "2026-12-05T14:35:11.179Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 96.8,
+  "stages": {
+   "script": 100,
+   "storyboard": 94.3,
+   "frames": 92.1,
+   "voice": 96.4,
+   "motion": 98.9,
+   "direction": 96.4,
+   "render": 100,
+   "audio": 94.1,
+   "engagement": 100
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [],
+  "reused": 13,
+  "seconds": 0.2
+ },
+ "storyboard_sha1": "a1eccd444ea2b53b70d1ef09a577e5f35e60301c",
+ "overrides_sha1": "a2a1ce98d34f3f6b204d678ea864d85d6d29451e",
+ "final_sha1": "bf8850df9c15b0bac2c614de230441a4a22490b8"
+}

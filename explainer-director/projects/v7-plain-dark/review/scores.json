@@ -1,0 +1,640 @@
+{
+ "script": {
+  "stage": "script",
+  "score": 100.0,
+  "dims": [
+   {
+    "name": "hook",
+    "score": 100.0,
+    "weight": 14,
+    "value": "17 words, number=yes, greeting=no",
+    "note": "first sentence must promise something in 8-16 words with a number or a strong word and no greeting",
+    "fix": "scene s1: rewrite as [promise] + [hard number] in 8-16 words, no greeting, e.g. 'N things that ... for free'.",
+    "blocker": false
+   },
+   {
+    "name": "specificity",
+    "score": 100.0,
+    "weight": 10,
+    "value": "4 numbers, 5 proper names, 7.0 per 100 words",
+    "note": "numbers and names make claims believable",
+    "fix": "add a hard number or a named thing to the vaguest scenes (replace 'fast' with 'in 3 seconds', 'a tool' with its name).",
+    "blocker": false
+   },
+   {
+    "name": "clarity",
+    "score": 100.0,
+    "weight": 12,
+    "value": "avg 14.4 words/sentence, longest 20, reading grade 6.0, long words 1%",
+    "note": "short spoken sentences, plain words",
+    "fix": "split the longest sentence ('It also works in Codex and Antigravity, and even on a live site when a...') and swap words of 4+ syllables for plain ones.",
+    "blocker": false
+   },
+   {
+    "name": "structure",
+    "score": 100.0,
+    "weight": 14,
+    "value": "missing: nothing",
+    "note": "hook, proof (numbers), steps, catch, call to action, 3+ sections",
+    "fix": "add: .",
+    "blocker": false
+   },
+   {
+    "name": "pacing",
+    "score": 100.0,
+    "weight": 10,
+    "value": "3.12 words/s, 60 s, scene words 8-20",
+    "note": "3.0-3.5 words/s, 40-62 s, 6-20 words per scene",
+    "fix": "trim scenes over 20 words or merge scenes under 5; aim for 45-60 s.",
+    "blocker": false
+   },
+   {
+    "name": "honesty",
+    "score": 100.0,
+    "weight": 14,
+    "value": "caveat=yes, unsourced numbers: none, superlatives: none",
+    "note": "every number traceable to research.json or a card; an honest catch; no unprovable superlatives",
+    "fix": "add a caveat scene (limits, alpha, licence); source or remove: -",
+    "blocker": false
+   },
+   {
+    "name": "repetition",
+    "score": 100.0,
+    "weight": 6,
+    "value": "0 repeated phrases, most common opener x2, 1 filler words",
+    "note": "no repeated phrasing, varied openers, no filler",
+    "fix": "reword repeated phrases/openers; delete filler: just.",
+    "blocker": false
+   },
+   {
+    "name": "cta + callback",
+    "score": 100.0,
+    "weight": 6,
+    "value": "cta=yes, echoes the hook=yes",
+    "note": "one clear ask, and the last line echoes the first",
+    "fix": "end with one ask ('tell me what you'd build') and reuse a hook word in the last two scenes.",
+    "blocker": false
+   },
+   {
+    "name": "voice-ability",
+    "score": 100.0,
+    "weight": 6,
+    "value": "risky tokens: none",
+    "note": "write numbers as spoken, no symbols, urls or ALLCAPS",
+    "fix": "spell out or rephrase: .",
+    "blocker": false
+   },
+   {
+    "name": "open loops",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 questions, 12 bridges",
+    "note": "a question or promise early that the next scenes pay off",
+    "fix": "turn one statement in the first third into a question the next scene answers.",
+    "blocker": false
+   }
+  ],
+  "fixes": [],
+  "blockers": [],
+  "at": "2026-12-05T13:31:59"
+ },
+ "storyboard": {
+  "stage": "storyboard",
+  "score": 94.4,
+  "dims": [
+   {
+    "name": "coverage",
+    "score": 100.0,
+    "weight": 14,
+    "value": "scenes without a picture 0; spoken numbers not on screen: none; names not on screen: s6:Code",
+    "note": "every sentence has a picture; every number and name spoken is also on a card",
+    "fix": "put the number/name on a card in that scene (stat, chip, label) or cut it from the sentence: s6:Code.",
+    "blocker": false
+   },
+   {
+    "name": "mute test (text proxy)",
+    "score": 100.0,
+    "weight": 8,
+    "value": "avg 51% of spoken content words visible; weak scenes: s1, s5, s8",
+    "note": "with the sound off a viewer should still get the point",
+    "fix": "add a label or chip carrying the key words in: s1, s5, s8.",
+    "blocker": false
+   },
+   {
+    "name": "overlay budget",
+    "score": 92.5,
+    "weight": 14,
+    "value": "9.9 weighted appearances/10 s, 1 bursts (19.0s), 0 stamps, 0 camera punches",
+    "note": "calm: 6-12 appearances per 10 s, no bursts, few stamps and thrusts",
+    "fix": "remove or delay one overlay inside each burst; turn a stamp into a state change; delete `punch` entries.",
+    "blocker": false
+   },
+   {
+    "name": "device variety",
+    "score": 79.0,
+    "weight": 8,
+    "value": "14 device types, top share 39%, longest repeat x3",
+    "note": "6+ different devices, none above 30%",
+    "fix": "swap one repeated device for another (versus, chart, tiles, flow, code, clip).",
+    "blocker": false
+   },
+   {
+    "name": "real evidence",
+    "score": 100.0,
+    "weight": 10,
+    "value": "6/13 scenes show real pictures, clips or data",
+    "note": "screenshots, clips, avatars, real numbers beat drawings",
+    "fix": "add a README screenshot, GIF clip or API chart to the plainest scenes.",
+    "blocker": false
+   },
+   {
+    "name": "layout + contrast",
+    "score": 100.0,
+    "weight": 10,
+    "value": "ink 17.5:1, accent-on-board 6.3:1, overlapping blocks none, outside the stage none",
+    "note": "accent text >= 3:1 on the board, blocks never overlap, nothing under the host",
+    "fix": "pick a darker accent (`palette`) or use it only for large text; move overlapping blocks to different slots.",
+    "blocker": false
+   },
+   {
+    "name": "scene length",
+    "score": 87.9,
+    "weight": 8,
+    "value": "mean 4.7 s; over 6 s: s3; under 1.6 s: none",
+    "note": "2-5 s per scene",
+    "fix": "split long scenes at a comma; merge the very short ones: s3.",
+    "blocker": false
+   },
+   {
+    "name": "transitions",
+    "score": 90.0,
+    "weight": 7,
+    "value": "7 transitions (iris, whip, wipe, zoom), 3 section changes, repeated back-to-back 0, closer than 4 s 0",
+    "note": "one transition per section change, 3 different kinds, never the same twice in a row",
+    "fix": "use dots, push, wipe and a tone flip across sections; remove transitions inside a section.",
+    "blocker": false
+   },
+   {
+    "name": "anchoring + dead air",
+    "score": 90.4,
+    "weight": 8,
+    "value": "longest stretch with no card event 3.5 s (from 26.8s); first visual at 0.00 s",
+    "note": "a card event every <= 3 s; the hook is on screen at frame 0",
+    "fix": "give the card in the quiet stretch an event on a spoken word (zoom, cursor, check, count).",
+    "blocker": false
+   },
+   {
+    "name": "unknown devices",
+    "score": 100.0,
+    "weight": 5,
+    "value": "none",
+    "note": "",
+    "fix": "use a device from the library",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "device variety",
+    "score": 79,
+    "fix": "swap one repeated device for another (versus, chart, tiles, flow, code, clip)."
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-05T13:31:59"
+ },
+ "frames": {
+  "stage": "frames",
+  "score": 84.2,
+  "dims": [
+   {
+    "name": "legibility",
+    "score": 50.0,
+    "weight": 14,
+    "value": "11 text boxes under 30 px, 1 low-contrast boxes, OCR confidence 0.97",
+    "note": "every text readable on a phone: >= 30 px, contrast >= 3:1",
+    "fix": "enlarge the small text: s3:MON; s3:TUE; s8:October20; s8:$48,210; fix contrast in: s2",
+    "blocker": false
+   },
+   {
+    "name": "clipping",
+    "score": 100.0,
+    "weight": 10,
+    "value": "0 text boxes touching the frame edge: ",
+    "note": "no text near or over the edge",
+    "fix": "shrink or wrap the text, or move the block inward in: ",
+    "blocker": false
+   },
+   {
+    "name": "hierarchy",
+    "score": 100.0,
+    "weight": 10,
+    "value": "largest/median text height 1.79",
+    "note": "one clearly dominant element per frame",
+    "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s1, s5, s6, s6b, s11",
+    "blocker": false
+   },
+   {
+    "name": "balance + space",
+    "score": 85.0,
+    "weight": 10,
+    "value": "coverage 0.55, centre offset 0.01; empty: none; crowded: s1, s2, s3, s4b",
+    "note": "content fills 15-70% of the stage and sits near the centre",
+    "fix": "fill or enlarge the content in ; trim s1, s2, s3, s4b.",
+    "blocker": false
+   },
+   {
+    "name": "host vs content",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 text boxes inside the host zone",
+    "note": "nothing but the host in the host zone",
+    "fix": "move the block up or shrink it in: ",
+    "blocker": false
+   },
+   {
+    "name": "text overlap",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 pairs of text boxes overlap",
+    "note": "no text over other text",
+    "fix": "separate the colliding text in:  (shorter caption chunk, smaller title, or move the sticker)",
+    "blocker": false
+   },
+   {
+    "name": "captions visible",
+    "score": 100.0,
+    "weight": 6,
+    "value": "0 scenes where OCR finds none of the spoken words",
+    "note": "captions on screen in every scene",
+    "fix": "check caption position/size in ",
+    "blocker": false
+   },
+   {
+    "name": "visual review (LLM eyes)",
+    "score": 77.7,
+    "weight": 30,
+    "value": "13 scenes judged, mean 78; weak: s4, s5, s6b, s7; mute test: True",
+    "note": "composition, hierarchy, polish judged 0-10 per scene by looking at the frames",
+    "fix": "fix what the notes say in: s4, s5, s6b, s7. [s4] purple statement: large type, bare stage [s5] full-bleed after image [s6b] chat window grows with the conversation [s7] three monogram tiles; thin",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "legibility",
+    "score": 50,
+    "fix": "enlarge the small text: s3:MON; s3:TUE; s8:October20; s8:$48,210; fix contrast in: s2"
+   },
+   {
+    "dim": "visual review (LLM eyes)",
+    "score": 78,
+    "fix": "fix what the notes say in: s4, s5, s6b, s7. [s4] purple statement: large type, bare stage [s5] full-bleed after image [s6b] chat window grows with the conversation [s7] three monogram tiles; thin"
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-05T13:32:19"
+ },
+ "voice": {
+  "stage": "voice",
+  "score": 96.4,
+  "dims": [
+   {
+    "name": "intelligibility (whisper)",
+    "score": 100.0,
+    "weight": 22,
+    "value": "word error rate 2.7% (4 wrong, 0 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you'",
+    "note": "an independent listener should hear exactly the script",
+    "fix": "change the voice, the spelling or the sentence for: s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you' (write the word the way it is said, or add a comma for a pause).",
+    "blocker": false
+   },
+   {
+    "name": "word-time agreement",
+    "score": 100.0,
+    "weight": 10,
+    "value": "whisper vs model: spread p90 168 ms (offset -53 ms, whisper runs early)",
+    "note": "two independent clocks (whisper itself jitters ~100 ms) agree within 220 ms",
+    "fix": "re-run tools/voice.py; if only some words disagree, check their spelling in the script.",
+    "blocker": false
+   },
+   {
+    "name": "loudness",
+    "score": 79.5,
+    "weight": 14,
+    "value": "-17.0 LUFS integrated, sample peak -2.0 dBFS",
+    "note": "-16..-13 LUFS, peak below -1 dB",
+    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.",
+    "blocker": false
+   },
+   {
+    "name": "music under voice",
+    "score": 100.0,
+    "weight": 8,
+    "value": "gaps are -12.4 dB vs speech",
+    "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
+    "fix": "lower `music()` gain in mix.py or the sfx gain.",
+    "blocker": false
+   },
+   {
+    "name": "pitch variety",
+    "score": 100.0,
+    "weight": 10,
+    "value": "pitch spread 3.5 semitones",
+    "note": "2-6 semitones: alive, not shouting, not monotone",
+    "fix": "try another voice (voice.name), vary punctuation (question marks, commas), shorten long flat sentences.",
+    "blocker": false
+   },
+   {
+    "name": "pace + pauses",
+    "score": 100.0,
+    "weight": 10,
+    "value": "rate CV 0.16, too fast none, too slow none, first sound at -0.01 s",
+    "note": "even pace, 0.1-0.4 s between scenes, sound at frame 0",
+    "fix": "set `speed` on the fast/slow scenes (scene.speed) or rewrite them: ",
+    "blocker": false
+   },
+   {
+    "name": "effects density",
+    "score": 100.0,
+    "weight": 6,
+    "value": "6.8 sound effects per 10 s",
+    "note": "a soft effect on each visual event, not on everything",
+    "fix": "remove effects on repeated events (mix.py de-duplicates within 90 ms).",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "loudness",
+    "score": 80,
+    "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-05T13:32:30"
+ },
+ "motion": {
+  "stage": "motion",
+  "score": 91.0,
+  "dims": [
+   {
+    "name": "rhythm",
+    "score": 81.0,
+    "weight": 16,
+    "value": "6.5 visible changes/10 s, median gap 1.00 s, max gap 5.3 s, longest still 2.37 s",
+    "note": "something changes every ~1 s, never a dead second",
+    "fix": "give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 46-51s, 52-55s",
+    "blocker": false
+   },
+   {
+    "name": "calm (no thrusts)",
+    "score": 100.0,
+    "weight": 16,
+    "value": "0 unplanned background flashes, 0 camera punches",
+    "note": "no flashes or jolts except on a planned transition",
+    "fix": "background flash at : remove the event that causes it; delete `punch` entries.",
+    "blocker": false
+   },
+   {
+    "name": "event sync",
+    "score": 90.0,
+    "weight": 22,
+    "value": "4/5 events land within -140..+80 ms of their word (median -57 ms), 0 produce no visible change",
+    "note": "every event is visible and lands on its word",
+    "fix": "check these events: s2_1:node lag -217ms.",
+    "blocker": false
+   },
+   {
+    "name": "export colour tags",
+    "score": 100.0,
+    "weight": 4,
+    "value": "bt709 / tv range tagged",
+    "note": "H.264 stream tagged BT.709, limited range",
+    "fix": "re-render with tools/render.mjs (it writes the tags and the grade)",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "rhythm",
+    "score": 81,
+    "fix": "give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 46-51s, 52-55s"
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-05T13:32:33"
+ },
+ "direction": {
+  "stage": "direction",
+  "score": 100.0,
+  "dims": [
+   {
+    "name": "direction data",
+    "score": 100.0,
+    "weight": 1,
+    "value": "storyboard has no sb.direct: nothing to judge",
+    "note": "",
+    "fix": "",
+    "blocker": false
+   }
+  ],
+  "fixes": [],
+  "blockers": [],
+  "at": "2026-12-05T13:32:33"
+ },
+ "render": {
+  "stage": "render",
+  "score": 100.0,
+  "dims": [
+   {
+    "name": "opening frame",
+    "score": 100.0,
+    "weight": 10,
+    "value": "29.0% of the stage band has content at t=0",
+    "note": "",
+    "fix": "put the promise on screen at frame 0",
+    "blocker": false
+   },
+   {
+    "name": "vertical balance",
+    "score": 100.0,
+    "weight": 12,
+    "value": "0 scenes unbalanced: none",
+    "note": "",
+    "fix": "centre or enlarge the content of: ",
+    "blocker": false
+   },
+   {
+    "name": "blank frames",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 unplanned or over-long flat frames",
+    "note": "",
+    "fix": "overlap exit and enter",
+    "blocker": false
+   },
+   {
+    "name": "visual review is current",
+    "score": 100.0,
+    "weight": 10,
+    "value": "review matches the storyboard",
+    "note": "",
+    "fix": "look at the frames again and rewrite review/visual.json with storyboard_sha1",
+    "blocker": false
+   }
+  ],
+  "fixes": [],
+  "blockers": [],
+  "at": "2026-12-05T13:32:37"
+ },
+ "audio": {
+  "stage": "audio",
+  "score": 95.1,
+  "dims": [
+   {
+    "name": "loudness + true peak",
+    "score": 100.0,
+    "weight": 16,
+    "value": "-14.1 LUFS integrated, true peak -1.9 dBTP",
+    "note": "",
+    "fix": "tools/loud.py (two-pass loudnorm, limiter) or the music / sfx gains",
+    "blocker": false
+   },
+   {
+    "name": "clipping",
+    "score": 100.0,
+    "weight": 10,
+    "value": "0 samples at full scale",
+    "note": "",
+    "fix": "lower the mix gain before the limiter",
+    "blocker": false
+   },
+   {
+    "name": "narration clarity",
+    "score": 78.5,
+    "weight": 22,
+    "value": "voice is 20.6 dB above music+effects (worst 5%: 4.7 dB); 1-4 kHz band 28.2 dB",
+    "note": "",
+    "fix": "deeper duck, EQ pocket, or a different bed",
+    "blocker": false
+   },
+   {
+    "name": "music balance",
+    "score": 100.0,
+    "weight": 12,
+    "value": "bed -43.1 dB under speech, -39.4 dB in pauses (ducking 3.7 dB), voice 22.6 dB above the bed",
+    "note": "",
+    "fix": "section gains in audio.json, ducking depth",
+    "blocker": false
+   },
+   {
+    "name": "effects balance",
+    "score": 100.0,
+    "weight": 10,
+    "value": "effects peak -15.2 dB vs voice peak, 6.0 effects per 10 s",
+    "note": "",
+    "fix": "fewer or softer effects",
+    "blocker": false
+   },
+   {
+    "name": "effects in sync",
+    "score": 100.0,
+    "weight": 10,
+    "value": "25/27 planned effects sound within -50..+150 ms of their cue (median -12 ms)",
+    "note": "",
+    "fix": "mix.py placement (align by attack)",
+    "blocker": false
+   },
+   {
+    "name": "ending",
+    "score": 100.0,
+    "weight": 8,
+    "value": "final level -19.2 dB vs before, largest jump 0.01, silent tail 0.0 s",
+    "note": "",
+    "fix": "music fade-out and tail",
+    "blocker": false
+   },
+   {
+    "name": "no unintended gaps",
+    "score": 100.0,
+    "weight": 8,
+    "value": "0 half-second silences inside the film",
+    "note": "",
+    "fix": "music bed",
+    "blocker": false
+   }
+  ],
+  "fixes": [
+   {
+    "dim": "narration clarity",
+    "score": 79,
+    "fix": "deeper duck, EQ pocket, or a different bed"
+   }
+  ],
+  "blockers": [],
+  "at": "2026-12-05T13:33:21"
+ },
+ "engagement": {
+  "stage": "engagement",
+  "score": 98.0,
+  "dims": [
+   {
+    "name": "opening",
+    "score": 100.0,
+    "weight": 22,
+    "value": "mean change 2.24 over the first 2 s, 4 visual events in the first 3 s",
+    "note": "",
+    "fix": "more events in the first scene",
+    "blocker": false
+   },
+   {
+    "name": "visual progression",
+    "score": 90.0,
+    "weight": 20,
+    "value": "mean scene-to-scene difference 18.3/64, longest run of look-alikes 0",
+    "note": "",
+    "fix": "vary composition and device between neighbours",
+    "blocker": false
+   },
+   {
+    "name": "quiet or static sections",
+    "score": 100.0,
+    "weight": 18,
+    "value": "0 stretches of 3 s with almost no change",
+    "note": "",
+    "fix": "give the scene a visual progression",
+    "blocker": false
+   },
+   {
+    "name": "key moments emphasised",
+    "score": 100.0,
+    "weight": 14,
+    "value": "0/0 key words have a visual event within 0.45 s",
+    "note": "",
+    "fix": "attach an event to the key word",
+    "blocker": false
+   },
+   {
+    "name": "memorable moments",
+    "score": 100.0,
+    "weight": 10,
+    "value": "1.5 headline / number scenes per 10 s",
+    "note": "",
+    "fix": "state the idea of the scene in one large line",
+    "blocker": false
+   },
+   {
+    "name": "ending feels complete",
+    "score": 100.0,
+    "weight": 16,
+    "value": "last 0.5 s mean change 0.01; last scene: n/a",
+    "note": "",
+    "fix": "hold the last frame; close with an ask or a summary line",
+    "blocker": false
+   }
+  ],
+  "fixes": [],
+  "blockers": [],
+  "at": "2026-12-05T13:33:25"
+ }
+}
