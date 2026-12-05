@@ -2,7 +2,7 @@
 
 Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and write review/approved.json {approved_by, final_sha1}**. A passing score is not an approval.
 
-**PASS**  overall 92.5 (A)  stages run: script, storyboard, frames, voice, motion, direction, render, audio, engagement  (gate: every stage >= 75, overall >= 85, no blockers)
+**PASS**  overall 94.4 (A)  stages run: script, storyboard, frames, voice, motion, direction, render, audio, engagement  (gate: every stage >= 75, overall >= 85, no blockers)
 
 | stage | score | grade | weakest dimension |
 |---|---|---|---|
@@ -10,10 +10,10 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | storyboard | 96.1 | A+ | scene length (88) |
 | frames | 78.5 | C | hierarchy (42) |
 | voice | 96.4 | A+ | loudness (80) |
-| motion | 76.3 | C | event sync (50) |
+| motion | 91.5 | A | rhythm (83) |
 | direction | 100.0 | A+ | direction data (100) |
 | render | 100.0 | A+ | opening frame (100) |
-| audio | 94.8 | A | music balance (79) |
+| audio | 95.1 | A+ | narration clarity (87) |
 | engagement | 94.1 | A | visual progression (74) |
 
 ## script  100.0
@@ -66,18 +66,18 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | intelligibility (whisper) | 100 | 22 | word error rate 2.7% (4 wrong, 0 missing, 1 extra); s1:'thousand'->'stars', s7:'codex'->'anti', s7:'antigravity'->'even', s10:'damir'->'you' |
 | word-time agreement | 100 | 10 | whisper vs model: spread p90 168 ms (offset -53 ms, whisper runs early) |
 | loudness | 80 | 14 | -17.0 LUFS integrated, sample peak -2.0 dBFS |
-| music under voice | 100 | 8 | gaps are -16.4 dB vs speech |
+| music under voice | 100 | 8 | gaps are -15.9 dB vs speech |
 | pitch variety | 100 | 10 | pitch spread 3.5 semitones |
 | pace + pauses | 100 | 10 | rate CV 0.16, too fast none, too slow none, first sound at -0.01 s |
 | effects density | 100 | 6 | 7.2 sound effects per 10 s |
 
-## motion  76.3
+## motion  91.5
 
 | dimension | score | weight | measured |
 |---|---|---|---|
 | rhythm | 83 | 16 | 6.5 visible changes/10 s, median gap 1.00 s, max gap 5.2 s, longest still 2.33 s |
 | calm (no thrusts) | 100 | 16 | 0 unplanned background flashes, 0 camera punches |
-| event sync | 50 | 22 | 3/5 events land within -140..+80 ms of their word (median -76 ms), 1 produce no visible change |
+| event sync | 90 | 22 | 4/5 events land within -140..+80 ms of their word (median -80 ms), 0 produce no visible change |
 | export colour tags | 100 | 4 | bt709 / tv range tagged |
 
 ## direction  100.0
@@ -95,17 +95,17 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 | blank frames | 100 | 8 | 0 unplanned or over-long flat frames |
 | visual review is current | 100 | 10 | review matches the storyboard |
 
-## audio  94.8
+## audio  95.1
 
 | dimension | score | weight | measured |
 |---|---|---|---|
-| loudness + true peak | 100 | 16 | -14.1 LUFS integrated, true peak -1.9 dBTP |
+| loudness + true peak | 100 | 16 | -14.1 LUFS integrated, true peak -2.0 dBTP |
 | clipping | 100 | 10 | 0 samples at full scale |
-| narration clarity | 94 | 22 | voice is 25.2 dB above music+effects (worst 5%: 7.7 dB); 1-4 kHz band 30.1 dB |
-| music balance | 79 | 12 | bed -47.0 dB under speech, -45.1 dB in pauses (ducking 1.9 dB), voice 26.4 dB above the bed |
+| narration clarity | 87 | 22 | voice is 21.7 dB above music+effects (worst 5%: 6.3 dB); 1-4 kHz band 27.3 dB |
+| music balance | 95 | 12 | bed -43.4 dB under speech, -40.7 dB in pauses (ducking 2.7 dB), voice 22.8 dB above the bed |
 | effects balance | 100 | 10 | effects peak -12.8 dB vs voice peak, 5.8 effects per 10 s |
 | effects in sync | 89 | 10 | 23/27 planned effects sound within -50..+150 ms of their cue (median -10 ms) |
-| ending | 100 | 8 | final level -27.5 dB vs before, largest jump 0.01, silent tail 0.2 s |
+| ending | 100 | 8 | final level -25.4 dB vs before, largest jump 0.02, silent tail 0.1 s |
 | no unintended gaps | 100 | 8 | 0 half-second silences inside the film |
 
 ## engagement  94.1
@@ -121,22 +121,20 @@ Production status: **NOT HUMAN-APPROVED: a person must look at final.mp4 and wri
 
 ## Fix list (biggest gain first)
 
-1. **[motion/event sync] 50**: check these events: s2_1:node lag -284ms, s7_0:node@39.2s.
-2. **[frames/legibility] 50**: enlarge the small text: s3:MON; s3:TUE; fix contrast in: s2
-3. **[frames/visual review (LLM eyes)] 79**: fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; change rings not visible in the sampled frame [s6b] chat window grows with the conversation [s7] hub with three linked nodes; airy but not thin
-4. **[frames/hierarchy] 42**: make the key number/word 1.6x larger than its labels in the flat scenes: s1, s5, s6, s6b, s8
-5. **[engagement/visual progression] 74**: vary composition and device between neighbours
-6. **[motion/rhythm] 83**: give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 38-41s, 46-51s, 52-55s
-7. **[voice/loudness] 80**: re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.
-8. **[audio/music balance] 79**: section gains in audio.json, ducking depth
+1. **[frames/legibility] 50**: enlarge the small text: s3:MON; s3:TUE; fix contrast in: s2
+2. **[frames/visual review (LLM eyes)] 79**: fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; change rings not visible in the sampled frame [s6b] chat window grows with the conversation [s7] hub with three linked nodes; airy but not thin
+3. **[frames/hierarchy] 42**: make the key number/word 1.6x larger than its labels in the flat scenes: s1, s5, s6, s6b, s8
+4. **[engagement/visual progression] 74**: vary composition and device between neighbours
+5. **[motion/rhythm] 83**: give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 38-41s, 46-51s, 52-55s
+6. **[voice/loudness] 80**: re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py.
 
 ## History
 
-- 2026-12-05T16:30:39  90.0  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.1, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 75.0, 'audio': 94.5, 'engagement': 94.1}
-- 2026-12-05T16:33:10  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
-- 2026-12-05T16:39:02  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
 - 2026-12-05T16:49:49  89.9  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 75.4, 'direction': 100.0, 'render': 75.0, 'audio': 94.5, 'engagement': 93.9}
 - 2026-12-05T16:53:08  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
 - 2026-12-05T16:58:16  89.8  {'script': 100.0, 'storyboard': 96.1, 'frames': 76.6, 'voice': 96.4, 'motion': 76.2, 'direction': 100.0, 'render': 75.0, 'audio': 94.5, 'engagement': 93.8}
 - 2026-12-05T17:00:44  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.5, 'engagement': 94.1}
 - 2026-12-05T17:48:39  92.5  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 94.8, 'engagement': 94.1}
+- 2026-12-05T19:13:01  90.1  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 75.0, 'audio': 95.1, 'engagement': 94.1}
+- 2026-12-05T19:18:08  92.6  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 76.3, 'direction': 100.0, 'render': 100.0, 'audio': 95.1, 'engagement': 94.1}
+- 2026-12-05T19:23:25  94.4  {'script': 100.0, 'storyboard': 96.1, 'frames': 78.5, 'voice': 96.4, 'motion': 91.5, 'direction': 100.0, 'render': 100.0, 'audio': 95.1, 'engagement': 94.1}

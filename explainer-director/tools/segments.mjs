@@ -13,7 +13,7 @@ const num = (k, v) => (typeof v === 'number' ? +v.toFixed(3) : v);
 
 export function planSegments(proj) {
   const sb = JSON.parse(fs.readFileSync(path.join(proj, 'storyboard.json'))), tm = JSON.parse(fs.readFileSync(path.join(proj, 'timing.json'))); registerFonts(sb.fonts); const tl = compile(sb, tm), total = Math.ceil(tl.duration * FPS) + 12;
-  const host = sb.style === 'host' ? hostFor(sb)(sb, tl, tm, FPS) : null, eh = engineHash(), { scenes: _s, audioOverrides: _a, musicIdentity: _m, music: _mu, voice: _v, claims: _c, pronounce: _p, ...film } = sb; delete film.identity; // audio, voice and facts do not change a pixel
+  const host = sb.style === 'host' ? hostFor(sb)(sb, tl, tm, FPS) : null, eh = engineHash(), { scenes: _s, audioOverrides: _a, musicIdentity: _m, music: _mu, voice: _v, claims: _c, pronounce: _p, actingOverrides: _ao, ...film } = sb; delete film.identity; // audio, voice and facts do not change a pixel
   const assets = Object.entries(sb.assets || {}).map(([k, p]) => { const f = path.resolve(proj, p), st = fs.existsSync(f) ? fs.statSync(f) : { size: 0, mtimeMs: 0 }; return [k, st.size, Math.round(st.mtimeMs)]; });
   const slim = (s) => ({ id: s.id, t0: s.t0, t1: s.t1, in: s.in, comp: s.comp, cam: s.cam, life: s.life, words: s.words.map((w) => [w.w, +w.t0.toFixed(3)]), chunks: s.chunks.map((c) => [c.t0, c.words.map((w) => w.w + (w.key ? '*' : ''))]) });
   const segs = tl.scenes.map((s, i) => {

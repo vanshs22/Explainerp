@@ -280,7 +280,7 @@ export function buildRavi(sb, tl, timing, FPS) {
     let name = 'neutral', mix = null; for (const e of exprCues) if (e.t <= t) { name = e.e; mix = e.mix || null; } if (!exprCues.length && dom) name = dom.d.expr || 'neutral'; const X0 = EXPR[name] || E0; let X = X0;
     if (mix && EXPR[mix.name]) { X = {}; for (const k of EXPR_KEYS) X[k] = X0[k] + (EXPR[mix.name][k] - X0[k]) * mix.w; name = `${name}+${mix.name}`; } // two expressions at once: smiling while skeptical, surprised while looking at something
     const phase = !dom ? 'idle' : t < dom.t - 0.55 * (dom.d.prep ?? 0.45) ? 'anticipation' : t < dom.t ? 'stroke' : t < dom.t + 0.6 ? 'action' : t < dom.t + holdOf(dom) ? 'hold' : 'recovery';
-    const hi = plan.findIndex((g, i) => g.holds && ws[i] > 0.02), hold = hi >= 0 ? { k: ws[hi], id: plan[hi].holds, x: at.x + fl * A.L.x * at.scale, y: at.y + A.L.y * at.scale } : null; // where the held object should be: in his hand
+    const hi = plan.findIndex((g, i) => g.holds && ws[i] > 0.02), hold = hi >= 0 ? { k: ws[hi], id: plan[hi].holds, x: at.x + fl * A.L.x * at.scale, y: at.y + A.L.y * at.scale, r: 150 * at.scale } : null; // where the held object should be: in his hand
     for (const n of EXPR_KEYS) sp[n].step(X[n], dt);
     const laugh = sp.laugh.x; if (keys.has(f)) { ctl.nod.v += 0.8; sp.brow.v += 2.2; if (dom) arms.L.y.v -= 60; } ctl.nod.step(laugh * 0.22 * Math.sin(t * 13) * 0.5, dt);
     // gaze: toward whatever the director says is interesting (a card that just arrived, the thing he points at), else the camera with small saccades

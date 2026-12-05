@@ -39,7 +39,7 @@
    }
   ],
   "start": 0,
-  "bedLU": 14,
+  "bedLU": 12,
   "baseGainDb": 0,
   "sections": [
    {
@@ -165,7 +165,7 @@
   "endAt": 61.21
  },
  "ducking": {
-  "depthDb": 11,
+  "depthDb": 9,
   "attack": 0.04,
   "release": 0.45
  },

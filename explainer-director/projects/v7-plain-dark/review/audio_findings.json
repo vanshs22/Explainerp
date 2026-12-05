@@ -1,39 +1,39 @@
 [
  {
-  "t": 2.36,
+  "t": 2.35,
   "scene": "s1",
   "problem": "narration is masked by music or effects",
-  "evidence": "voice only -2.5 dB above everything else (needs >= 8 dB)",
+  "evidence": "voice only -3.6 dB above everything else (needs >= 8 dB)",
   "severity": "high",
   "root_cause": "bed or effect too loud under speech",
   "fix": "raise the duck depth for this scene or lower its section gain",
   "module": "tools/audio_plan.mjs / tools/mix.py"
  },
  {
-  "t": 5.81,
+  "t": 5.69,
   "scene": "s1",
   "problem": "narration is masked by music or effects",
-  "evidence": "voice only 6.9 dB above everything else (needs >= 8 dB)",
+  "evidence": "voice only 5.2 dB above everything else (needs >= 8 dB)",
   "severity": "high",
   "root_cause": "bed or effect too loud under speech",
   "fix": "raise the duck depth for this scene or lower its section gain",
   "module": "tools/audio_plan.mjs / tools/mix.py"
  },
  {
-  "t": 7.1,
+  "t": 7.08,
   "scene": "s2",
   "problem": "narration is masked by music or effects",
-  "evidence": "voice only 1.7 dB above everything else (needs >= 8 dB)",
+  "evidence": "voice only -1.5 dB above everything else (needs >= 8 dB)",
   "severity": "high",
   "root_cause": "bed or effect too loud under speech",
   "fix": "raise the duck depth for this scene or lower its section gain",
   "module": "tools/audio_plan.mjs / tools/mix.py"
  },
  {
-  "t": 9.27,
+  "t": 9.2,
   "scene": "s2",
   "problem": "narration is masked by music or effects",
-  "evidence": "voice only -3.3 dB above everything else (needs >= 8 dB)",
+  "evidence": "voice only -6.2 dB above everything else (needs >= 8 dB)",
   "severity": "high",
   "root_cause": "bed or effect too loud under speech",
   "fix": "raise the duck depth for this scene or lower its section gain",

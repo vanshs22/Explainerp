@@ -1,0 +1,35 @@
+{
+ "n": 16,
+ "label": "v16",
+ "note": "Make Ravi look more surprised at 00:44.",
+ "at": "2026-12-05T18:53:12.818Z",
+ "stage": "rendered",
+ "qa": {
+  "pass": true,
+  "overall": 95.2,
+  "stages": {
+   "script": 100,
+   "storyboard": 95.9,
+   "frames": 88.3,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
+ },
+ "autofix": [],
+ "rendered": {
+  "total": 13,
+  "rendered": [
+   "s8",
+   "s9"
+  ],
+  "reused": 11,
+  "seconds": 64.6
+ },
+ "storyboard_sha1": "522c241794684bfefffb0a35051f1ff9c501c822",
+ "overrides_sha1": "14a189f0a634019c95b6a829a99f8535a3bfc32a",
+ "final_sha1": "f12917112f40e0bef5c91f682d5c847a68a3af91"
+}

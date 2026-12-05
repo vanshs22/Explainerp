@@ -209,14 +209,14 @@
       "why": "the claim is about a real repository, so show its real card and age"
      },
      {
+      "id": "stat_focus",
+      "score": 6.8,
+      "why": "one number carries the sentence, so it gets most of the stage"
+     },
+     {
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
@@ -287,9 +287,9 @@
       "why": "a list is a set of things: tiles light up one by one with the word"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
      }
     ]
    },
@@ -389,7 +389,7 @@
     },
     {
      "role": "support",
-     "text": "Then it picks from your product"
+     "text": "Then it picks a direction from your product"
     }
    ],
    "camera": {
@@ -442,14 +442,14 @@
       "why": "a list is a set of things: tiles light up one by one with the word"
      },
      {
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
+     },
+     {
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
@@ -521,14 +521,14 @@
       "why": "a change is best shown as the same picture before and after"
      },
      {
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
+     },
+     {
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
@@ -674,9 +674,9 @@
       "why": "something that ends up on a phone is shown on a phone"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
      }
     ]
    },
@@ -744,9 +744,9 @@
       "why": "named things are a set: one tile each, then the open-ended case"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
      }
     ]
    },
@@ -806,14 +806,14 @@
       "why": "something that ends up on a phone is shown on a phone"
      },
      {
+      "id": "concept_icons",
+      "score": 6.25,
+      "why": "the sentence names things, so each one gets a real picture that pops on its word"
+     },
+     {
       "id": "evidence_shot",
       "score": 5.55,
       "why": "show the real thing"
-     },
-     {
-      "id": "kinetic_plain",
-      "score": 3.3,
-      "why": "fallback: the sentence's own key words, typeset"
      }
     ]
    },
@@ -1037,9 +1037,9 @@
       "why": "a command is read off a terminal"
      },
      {
-      "id": "evidence_shot",
-      "score": 5.55,
-      "why": "show the real thing"
+      "id": "cause_effect",
+      "score": 7.45,
+      "why": "a cause and what it leads to: two linked steps that light in order"
      }
     ]
    },

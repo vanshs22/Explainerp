@@ -388,5 +388,135 @@
    "audio": 93.6,
    "engagement": 99.3
   }
+ },
+ {
+  "at": "2026-12-05T18:49:59",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 95.2,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.3,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
+ },
+ {
+  "at": "2026-12-05T18:53:12",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 95.2,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.3,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
+ },
+ {
+  "at": "2026-12-05T18:55:23",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 95.2,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.3,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 86.1,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
+ },
+ {
+  "at": "2026-12-05T19:15:26",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 96.6,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.4,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
+ },
+ {
+  "at": "2026-12-05T19:30:22",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion",
+   "direction",
+   "render",
+   "audio",
+   "engagement"
+  ],
+  "overall": 96.6,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 95.9,
+   "frames": 88.4,
+   "voice": 96.4,
+   "motion": 99.3,
+   "direction": 96.4,
+   "render": 100.0,
+   "audio": 94.5,
+   "engagement": 99.3
+  }
  }
 ]

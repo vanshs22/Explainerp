@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:47:14"
+  "at": "2026-12-05T19:22:01"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -195,7 +195,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:47:14"
+  "at": "2026-12-05T19:22:01"
  },
  "frames": {
   "stage": "frames",
@@ -292,7 +292,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:47:35"
+  "at": "2026-12-05T19:22:21"
  },
  "voice": {
   "stage": "voice",
@@ -318,7 +318,7 @@
    },
    {
     "name": "loudness",
-    "score": 79.6,
+    "score": 79.5,
     "weight": 14,
     "value": "-17.0 LUFS integrated, sample peak -2.0 dBFS",
     "note": "-16..-13 LUFS, peak below -1 dB",
@@ -329,7 +329,7 @@
     "name": "music under voice",
     "score": 100.0,
     "weight": 8,
-    "value": "gaps are -16.4 dB vs speech",
+    "value": "gaps are -15.9 dB vs speech",
     "note": "bed 12-22 dB below the voice (bed + sfx in gaps)",
     "fix": "lower `music()` gain in mix.py or the sfx gain.",
     "blocker": false
@@ -365,16 +365,16 @@
   "fixes": [
    {
     "dim": "loudness",
-    "score": 80,
+    "score": 79,
     "fix": "re-run tools/loud.py (build does) or lower the music/sfx gain in mix.py."
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:47:46"
+  "at": "2026-12-05T19:22:32"
  },
  "motion": {
   "stage": "motion",
-  "score": 76.3,
+  "score": 91.5,
   "dims": [
    {
     "name": "rhythm",
@@ -396,11 +396,11 @@
    },
    {
     "name": "event sync",
-    "score": 50.0,
+    "score": 90.0,
     "weight": 22,
-    "value": "3/5 events land within -140..+80 ms of their word (median -76 ms), 1 produce no visible change",
+    "value": "4/5 events land within -140..+80 ms of their word (median -80 ms), 0 produce no visible change",
     "note": "every event is visible and lands on its word",
-    "fix": "check these events: s2_1:node lag -284ms, s7_0:node@39.2s.",
+    "fix": "check these events: s2_1:node lag -284ms.",
     "blocker": false
    },
    {
@@ -415,18 +415,13 @@
   ],
   "fixes": [
    {
-    "dim": "event sync",
-    "score": 50,
-    "fix": "check these events: s2_1:node lag -284ms, s7_0:node@39.2s."
-   },
-   {
     "dim": "rhythm",
     "score": 83,
     "fix": "give the quiet stretch a card event, or shorten the sentence: 6-10s, 21-25s, 38-41s, 46-51s, 52-55s"
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:47:49"
+  "at": "2026-12-05T19:22:35"
  },
  "direction": {
   "stage": "direction",
@@ -444,7 +439,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:47:49"
+  "at": "2026-12-05T19:22:35"
  },
  "render": {
   "stage": "render",
@@ -489,17 +484,17 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:47:53"
+  "at": "2026-12-05T19:22:39"
  },
  "audio": {
   "stage": "audio",
-  "score": 94.8,
+  "score": 95.1,
   "dims": [
    {
     "name": "loudness + true peak",
     "score": 100.0,
     "weight": 16,
-    "value": "-14.1 LUFS integrated, true peak -1.9 dBTP",
+    "value": "-14.1 LUFS integrated, true peak -2.0 dBTP",
     "note": "",
     "fix": "tools/loud.py (two-pass loudnorm, limiter) or the music / sfx gains",
     "blocker": false
@@ -515,18 +510,18 @@
    },
    {
     "name": "narration clarity",
-    "score": 93.5,
+    "score": 86.6,
     "weight": 22,
-    "value": "voice is 25.2 dB above music+effects (worst 5%: 7.7 dB); 1-4 kHz band 30.1 dB",
+    "value": "voice is 21.7 dB above music+effects (worst 5%: 6.3 dB); 1-4 kHz band 27.3 dB",
     "note": "",
     "fix": "deeper duck, EQ pocket, or a different bed",
     "blocker": false
    },
    {
     "name": "music balance",
-    "score": 79.4,
+    "score": 94.7,
     "weight": 12,
-    "value": "bed -47.0 dB under speech, -45.1 dB in pauses (ducking 1.9 dB), voice 26.4 dB above the bed",
+    "value": "bed -43.4 dB under speech, -40.7 dB in pauses (ducking 2.7 dB), voice 22.8 dB above the bed",
     "note": "",
     "fix": "section gains in audio.json, ducking depth",
     "blocker": false
@@ -553,7 +548,7 @@
     "name": "ending",
     "score": 100.0,
     "weight": 8,
-    "value": "final level -27.5 dB vs before, largest jump 0.01, silent tail 0.2 s",
+    "value": "final level -25.4 dB vs before, largest jump 0.02, silent tail 0.1 s",
     "note": "",
     "fix": "music fade-out and tail",
     "blocker": false
@@ -568,15 +563,9 @@
     "blocker": false
    }
   ],
-  "fixes": [
-   {
-    "dim": "music balance",
-    "score": 79,
-    "fix": "section gains in audio.json, ducking depth"
-   }
-  ],
+  "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:48:36"
+  "at": "2026-12-05T19:23:21"
  },
  "engagement": {
   "stage": "engagement",
@@ -645,6 +634,6 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:48:39"
+  "at": "2026-12-05T19:23:25"
  }
 }

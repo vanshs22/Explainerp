@@ -1,6 +1,6 @@
 {
- "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.7 render; not a human approval",
- "storyboard_sha1": "dc8e927730e6a710aa0d10bbbc0937746d3d10ca",
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.8 render; not a human approval",
+ "storyboard_sha1": "1116dc627bed8074b610d108f23858199b98103a",
  "mute_test": {
   "followable": true
  },
@@ -26,8 +26,8 @@
   "s4": {
    "composition": 8,
    "hierarchy": 8,
-   "polish": 7,
-   "notes": "colour block now holds a large arrow that morphs in; host still small, but the area is no longer bare"
+   "polish": 8,
+   "notes": "colour block with a large arrow; the support line is now a full clause"
   },
   "s4b": {
    "composition": 8,
@@ -39,7 +39,7 @@
    "composition": 7,
    "hierarchy": 7,
    "polish": 7,
-   "notes": "full-bleed after image; the sampled frame does not show the change rings, so this is not confirmed here"
+   "notes": "full-bleed after image; Ravi only peeks in; the change rings are not visible in the sampled frame"
   },
   "s6": {
    "composition": 8,
@@ -57,13 +57,13 @@
    "composition": 7,
    "hierarchy": 8,
    "polish": 7,
-   "notes": "hub: unslop in the centre with three linked nodes; better than three tiles, still airy below the hub"
+   "notes": "hub with three linked nodes; the lower third is empty"
   },
   "s8": {
    "composition": 8,
    "hierarchy": 8,
    "polish": 8,
-   "notes": "phone is a lit 3D slab; Ravi picks it up late in the scene; his hand is hidden behind it"
+   "notes": "lit 3D phone slab; Ravi's hand now closes over it, so he holds it"
   },
   "s9": {
    "composition": 8,

@@ -412,7 +412,7 @@
         "size": 155
        },
        {
-        "t": "Then it picks from your product",
+        "t": "Then it picks a direction from your product",
         "role": "support",
         "size": 74
        }

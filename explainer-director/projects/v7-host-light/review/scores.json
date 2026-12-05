@@ -96,7 +96,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:44:54"
+  "at": "2026-12-05T19:28:53"
  },
  "storyboard": {
   "stage": "storyboard",
@@ -204,11 +204,11 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:44:54"
+  "at": "2026-12-05T19:28:53"
  },
  "frames": {
   "stage": "frames",
-  "score": 88.3,
+  "score": 88.4,
   "dims": [
    {
     "name": "legibility",
@@ -232,7 +232,7 @@
     "name": "hierarchy",
     "score": 100.0,
     "weight": 10,
-    "value": "largest/median text height 1.50",
+    "value": "largest/median text height 1.52",
     "note": "one clearly dominant element per frame",
     "fix": "make the key number/word 1.6x larger than its labels in the flat scenes: s5, s8, s11",
     "blocker": false
@@ -241,7 +241,7 @@
     "name": "balance + space",
     "score": 90.0,
     "weight": 10,
-    "value": "coverage 0.63, centre offset 0.02; empty: none; crowded: s1, s4b, s5",
+    "value": "coverage 0.62, centre offset 0.02; empty: none; crowded: s1, s4b, s5",
     "note": "content fills 15-70% of the stage and sits near the centre",
     "fix": "fill or enlarge the content in ; trim s1, s4b, s5.",
     "blocker": false
@@ -275,11 +275,11 @@
    },
    {
     "name": "visual review (LLM eyes)",
-    "score": 78.7,
+    "score": 79.0,
     "weight": 30,
     "value": "13 scenes judged, mean 79; weak: s5, s6b, s7; mute test: True",
     "note": "composition, hierarchy, polish judged 0-10 per scene by looking at the frames",
-    "fix": "fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; the sampled frame does not show the change rings, so this is not confirmed here [s6b] chat grows with the conversation; the reply now arrives mid-scene [s7] hub: unslop in the centre with three linked nodes; better than three tiles, still airy below the hub",
+    "fix": "fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; Ravi only peeks in; the change rings are not visible in the sampled frame [s6b] chat grows with the conversation; the reply now arrives mid-scene [s7] hub with three linked nodes; the lower third is empty",
     "blocker": false
    }
   ],
@@ -287,7 +287,7 @@
    {
     "dim": "visual review (LLM eyes)",
     "score": 79,
-    "fix": "fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; the sampled frame does not show the change rings, so this is not confirmed here [s6b] chat grows with the conversation; the reply now arrives mid-scene [s7] hub: unslop in the centre with three linked nodes; better than three tiles, still airy below the hub"
+    "fix": "fix what the notes say in: s5, s6b, s7. [s5] full-bleed after image; Ravi only peeks in; the change rings are not visible in the sampled frame [s6b] chat grows with the conversation; the reply now arrives mid-scene [s7] hub with three linked nodes; the lower third is empty"
    },
    {
     "dim": "host vs content",
@@ -296,7 +296,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:45:17"
+  "at": "2026-12-05T19:29:16"
  },
  "voice": {
   "stage": "voice",
@@ -374,7 +374,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:45:28"
+  "at": "2026-12-05T19:29:27"
  },
  "motion": {
   "stage": "motion",
@@ -384,7 +384,7 @@
     "name": "rhythm",
     "score": 97.6,
     "weight": 16,
-    "value": "8.3 visible changes/10 s, median gap 1.07 s, max gap 3.5 s, longest still 1.03 s",
+    "value": "8.5 visible changes/10 s, median gap 1.03 s, max gap 3.5 s, longest still 1.03 s",
     "note": "something changes every ~1 s, never a dead second",
     "fix": "give the quiet stretch a card event, or shorten the sentence: 38-41s",
     "blocker": false
@@ -402,7 +402,7 @@
     "name": "event sync",
     "score": 100.0,
     "weight": 22,
-    "value": "4/4 events land within -140..+80 ms of their word (median -42 ms), 0 produce no visible change",
+    "value": "4/4 events land within -140..+80 ms of their word (median -68 ms), 0 produce no visible change",
     "note": "every event is visible and lands on its word",
     "fix": "check these events: .",
     "blocker": false
@@ -419,7 +419,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:45:31"
+  "at": "2026-12-05T19:29:30"
  },
  "direction": {
   "stage": "direction",
@@ -518,7 +518,7 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:45:31"
+  "at": "2026-12-05T19:29:30"
  },
  "render": {
   "stage": "render",
@@ -590,11 +590,11 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:45:35"
+  "at": "2026-12-05T19:29:34"
  },
  "audio": {
   "stage": "audio",
-  "score": 93.6,
+  "score": 94.5,
   "dims": [
    {
     "name": "loudness + true peak",
@@ -625,9 +625,9 @@
    },
    {
     "name": "music balance",
-    "score": 90.9,
+    "score": 98.4,
     "weight": 12,
-    "value": "bed -42.6 dB under speech, -40.1 dB in pauses (ducking 2.5 dB), voice 22.0 dB above the bed",
+    "value": "bed -42.6 dB under speech, -39.6 dB in pauses (ducking 2.9 dB), voice 22.0 dB above the bed",
     "note": "",
     "fix": "section gains in audio.json, ducking depth",
     "blocker": false
@@ -677,7 +677,7 @@
    }
   ],
   "blockers": [],
-  "at": "2026-12-05T17:46:17"
+  "at": "2026-12-05T19:30:18"
  },
  "engagement": {
   "stage": "engagement",
@@ -740,6 +740,6 @@
   ],
   "fixes": [],
   "blockers": [],
-  "at": "2026-12-05T17:46:21"
+  "at": "2026-12-05T19:30:22"
  }
 }

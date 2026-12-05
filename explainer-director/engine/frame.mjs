@@ -149,5 +149,7 @@ export function makeFrame(tl, sb, A, hostDraw, hostState) {
     }
     if (hostDraw) hostDraw(ctx, fi, th); // the host stays on top of every transition
     drawBlocks(true);
+    { const hs = hostDraw && hostState && tl.direction && tl.direction.holds && tl.direction.holds.length ? hostState(fi ?? Math.round(t * 30)) : null; // the hand closes over the object he holds: Ravi again, clipped to the hand
+      if (hs && hs.k > 0.3) { ctx.save(); ctx.beginPath(); ctx.arc(hs.x, hs.y - hs.r * 0.1, hs.r, 0, 7); ctx.clip(); hostDraw(ctx, fi, th); ctx.restore(); } }
   };
 }

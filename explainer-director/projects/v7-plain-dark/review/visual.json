@@ -1,6 +1,6 @@
 {
- "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.7 render; not a human approval",
- "storyboard_sha1": "fa8ac28c83e4449efbf1e5c58c999967aa72c07a",
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg of the V7.8 render; not a human approval",
+ "storyboard_sha1": "74e2690df1b2c2cfa39b90b98c5fda52c081acef",
  "mute_test": {
   "followable": true
  },
