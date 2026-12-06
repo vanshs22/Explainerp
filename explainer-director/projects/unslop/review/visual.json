@@ -1,0 +1,86 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg (Ravi, cream, new captions)",
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "slider before/after with ring on the welcome line; caption keyword bold with dot shadow"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "repo card clear, stars ringed; lower card half is plain"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 7,
+   "polish": 8,
+   "notes": "real screenshot zooms into each slop sign; caption carries the word"
+  },
+  "s4": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "two big lines, bottom half of the stage is empty"
+  },
+  "s4b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "nine tiles fill in word by word"
+  },
+  "s5": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "the dark screen is the 'after' half of the slider with a green unslopped tag"
+  },
+  "s6": {
+   "composition": 7,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "huge One line, terminal below, some empty space under the terminal"
+  },
+  "s6b": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "terminal with the command and the pass list, filled out"
+  },
+  "s7": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "four tiles with brand logos"
+  },
+  "s8": {
+   "composition": 7,
+   "hierarchy": 7,
+   "polish": 7,
+   "notes": "screenshot strip is small; chips under it fill the space"
+  },
+  "s9": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "headline and two chips, a little plain"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "CC BY 4.0 is the hero; two chips below"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "star chip plus typed reply card"
+  }
+ },
+ "mute_test": {
+  "followable": true
+ }
+}

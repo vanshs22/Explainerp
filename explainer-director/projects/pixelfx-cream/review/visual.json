@@ -1,0 +1,77 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg (Ravi host, cream theme)",
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "244 big, montage below, Ravi holds a finger up on 'free'"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card clear, stars ringed, plain cream paper"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "six category tiles + 21 line"
+  },
+  "s4": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "torch clip centred, caption above"
+  },
+  "s5": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "default vs new palette side by side, code below"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "code above the effect clip"
+  },
+  "s7": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "four engine tiles"
+  },
+  "s8": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "gap between clip and the three chips; Ravi's open palm on 'reels'"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "61 with a clip and a combo"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "four-step list, readable"
+  },
+  "s11": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "sparse middle; two chips float, Ravi's face smaller than other scenes"
+  },
+  "s12": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "question card with the reply posted"
+  }
+ }
+}

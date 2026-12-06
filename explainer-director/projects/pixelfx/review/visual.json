@@ -1,0 +1,80 @@
+{
+ "reviewer": "agent, looking at review/frames_sheet_*.jpg (Leo host)",
+ "scenes": {
+  "s1": {
+   "composition": 8,
+   "hierarchy": 9,
+   "polish": 8,
+   "notes": "244 lands with the montage; Leo opens palms on 'free'"
+  },
+  "s2": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "repo card clear, stars ringed"
+  },
+  "s3": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "six tiles + 21 categories"
+  },
+  "s4": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "torch clip makes the 'frame by frame vs a few lines' point"
+  },
+  "s5": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "default vs blue side by side"
+  },
+  "s6": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "code above the effect it makes"
+  },
+  "s7": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "logo tiles present from the start, lit per name"
+  },
+  "s8": {
+   "composition": 7,
+   "hierarchy": 8,
+   "polish": 7,
+   "notes": "clip still sparse at its settled frame; Leo's explaining hand helps"
+  },
+  "s9": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "61 + sword combo"
+  },
+  "s10": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "flow complete, loop visible"
+  },
+  "s11": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "catch section reads, Leo on the white board without the spotlight"
+  },
+  "s12": {
+   "composition": 8,
+   "hierarchy": 8,
+   "polish": 8,
+   "notes": "one ask, legible"
+  }
+ },
+ "mute_test": {
+  "followable": true
+ }
+}

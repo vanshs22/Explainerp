@@ -1,0 +1,38 @@
+[
+ {
+  "at": "2026-12-03T09:26:12",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 90.8,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9,
+   "frames": 65.3,
+   "voice": 98.3,
+   "motion": 92.7
+  }
+ },
+ {
+  "at": "2026-12-03T09:27:08",
+  "stages": [
+   "script",
+   "storyboard",
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 96.3,
+  "scores": {
+   "script": 100.0,
+   "storyboard": 97.9,
+   "frames": 92.5,
+   "voice": 98.3,
+   "motion": 92.7
+  }
+ }
+]

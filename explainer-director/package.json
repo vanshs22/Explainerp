@@ -1,0 +1,15 @@
+{
+  "name": "explainer-director",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Director + renderer for short explainer videos (board and host styles). No browser, no paid API.",
+  "scripts": {
+    "render": "node tools/render.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.65",
+    "lucide": "^1.86.0",
+    "simple-icons": "^16.39.0"
+  }
+}

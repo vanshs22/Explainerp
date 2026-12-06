@@ -1,0 +1,42 @@
+[
+ {
+  "at": "2026-12-02T10:47:05",
+  "stages": [
+   "script",
+   "storyboard"
+  ],
+  "overall": 91.0,
+  "scores": {
+   "script": 95.3,
+   "storyboard": 87.5
+  }
+ },
+ {
+  "at": "2026-12-02T10:48:26",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 55.6,
+  "scores": {
+   "frames": 58.0,
+   "voice": 87.2,
+   "motion": 29.6
+  }
+ },
+ {
+  "at": "2026-12-02T10:50:29",
+  "stages": [
+   "frames",
+   "voice",
+   "motion"
+  ],
+  "overall": 74.4,
+  "scores": {
+   "frames": 63.5,
+   "voice": 96.0,
+   "motion": 69.0
+  }
+ }
+]

@@ -1,0 +1,937 @@
+{
+ "style": "host",
+ "theme": "white",
+ "accent": "#2F6BFF",
+ "palette": null,
+ "duration": 58.609,
+ "voice": {
+  "name": "am_michael",
+  "speed": 1.3
+ },
+ "sections": [
+  "hook",
+  "what",
+  "how",
+  "safe",
+  "catch"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "sec": "hook",
+   "say": "This free repo studies any app, website, or game, then builds you your own version.",
+   "t0": 0,
+   "t1": 4.61,
+   "speech_t1": 4.47,
+   "nwords": 15,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 00 · the hook"
+  },
+  {
+   "id": "s2",
+   "sec": "hook",
+   "say": "It's called Craft Anything, and it hit forty seven thousand stars in just thirty two days.",
+   "t0": 4.61,
+   "t1": 9.452,
+   "speech_t1": 9.312,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [
+    "Craft",
+    "Anything,"
+   ],
+   "host": null,
+   "label": "// 01 · the repo"
+  },
+  {
+   "id": "s3",
+   "sec": "what",
+   "say": "So how does it work? Four steps.",
+   "t0": 9.452,
+   "t1": 11.655,
+   "speech_t1": 11.355,
+   "nwords": 7,
+   "in": "dots",
+   "tone": null,
+   "key": [
+    "Four"
+   ],
+   "host": [
+    [
+     "Four",
+     "count4"
+    ]
+   ],
+   "label": "// 02 · how it works"
+  },
+  {
+   "id": "s4",
+   "sec": "how",
+   "say": "One, study. It inspects the original: its pages, its layout, how it runs.",
+   "t0": 11.655,
+   "t1": 16.121,
+   "speech_t1": 15.981,
+   "nwords": 13,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 03 · step one"
+  },
+  {
+   "id": "s5",
+   "sec": "how",
+   "say": "Two, build. A coding agent writes a brand new project, in whatever language you ask for.",
+   "t0": 16.121,
+   "t1": 21.349,
+   "speech_t1": 21.209,
+   "nwords": 16,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 04 · step two"
+  },
+  {
+   "id": "s6",
+   "sec": "how",
+   "say": "Three, check. It compares your build with the original, and lists whatever doesn't match yet.",
+   "t0": 21.349,
+   "t1": 26.237,
+   "speech_t1": 26.097,
+   "nwords": 15,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 05 · step three"
+  },
+  {
+   "id": "s7",
+   "sec": "how",
+   "say": "Four, ready. Open it, play it, or ask for changes.",
+   "t0": 26.237,
+   "t1": 29.371,
+   "speech_t1": 29.231,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 06 · step four"
+  },
+  {
+   "id": "s8",
+   "sec": "safe",
+   "say": "By default it works clean room, so it never reads the original's code.",
+   "t0": 29.371,
+   "t1": 33.351,
+   "speech_t1": 33.051,
+   "nwords": 13,
+   "in": "dots",
+   "tone": null,
+   "key": [
+    "clean",
+    "never"
+   ],
+   "host": null,
+   "label": "// 07 · is it safe?"
+  },
+  {
+   "id": "s8b",
+   "sec": "safe",
+   "say": "Only what a visitor can see. Deep mode reads everything, for private use.",
+   "t0": 33.351,
+   "t1": 37.683,
+   "speech_t1": 37.543,
+   "nwords": 13,
+   "in": null,
+   "tone": null,
+   "key": [
+    "visitor",
+    "Deep"
+   ],
+   "host": null,
+   "label": "// 07 · is it safe?"
+  },
+  {
+   "id": "s9",
+   "sec": "safe",
+   "say": "It runs on Mac, Windows, Linux, FreeBSD, and even in your browser.",
+   "t0": 37.683,
+   "t1": 41.949,
+   "speech_t1": 41.809,
+   "nwords": 12,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 08 · where it runs"
+  },
+  {
+   "id": "s9b",
+   "sec": "catch",
+   "say": "And it moves fast: almost two thousand commits in its first month.",
+   "t0": 41.949,
+   "t1": 45.587,
+   "speech_t1": 45.447,
+   "nwords": 12,
+   "in": null,
+   "tone": null,
+   "key": [
+    "thousand",
+    "commits"
+   ],
+   "host": null,
+   "label": "// 09 · how fast it moves"
+  },
+  {
+   "id": "s10",
+   "sec": "catch",
+   "say": "It's written almost entirely in Rust, with an Apache license.",
+   "t0": 45.587,
+   "t1": 49.131,
+   "speech_t1": 48.991,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 10 · under the hood"
+  },
+  {
+   "id": "s11",
+   "sec": "catch",
+   "say": "Fair warning. It's early alpha, and it needs your own coding agent, like Claude Code.",
+   "t0": 49.131,
+   "t1": 54.169,
+   "speech_t1": 53.869,
+   "nwords": 15,
+   "in": "dots",
+   "tone": "black",
+   "key": [],
+   "host": [
+    [
+     "Fair",
+     "stop"
+    ]
+   ],
+   "label": "// 11 · the catch"
+  },
+  {
+   "id": "s12",
+   "sec": "catch",
+   "say": "Only rebuild what you're allowed to.",
+   "t0": 54.169,
+   "t1": 56.251,
+   "speech_t1": 55.951,
+   "nwords": 6,
+   "in": "dots",
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 12 · one rule"
+  },
+  {
+   "id": "s13",
+   "sec": "catch",
+   "say": "If you try it, tell me what you'd craft first.",
+   "t0": 56.251,
+   "t1": 59.709,
+   "speech_t1": 58.609,
+   "nwords": 10,
+   "in": null,
+   "tone": null,
+   "key": [],
+   "host": null,
+   "label": "// 13 · your turn"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "s1_0",
+   "type": "hero",
+   "t0": 0,
+   "t1": 4.61,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 520
+   },
+   "text": "Study *any* app. | Build *your own.*",
+   "numbers": [
+    112
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": -0.35,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 3.085,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s1_1",
+   "type": "stamp",
+   "t0": 0,
+   "t1": 4.61,
+   "rect": {
+    "x": 60,
+    "y": 970,
+    "w": 960,
+    "h": 300
+   },
+   "text": "100% FREE | good",
+   "numbers": [
+    -5,
+    110
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "slam",
+     "t": 0.11
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s2_0",
+   "type": "repo",
+   "t0": 4.61,
+   "t1": 9.452,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "avatar | storytold | craft-anything | Understand how any software works, and craft your own. | Rust | Apache-2.0",
+   "numbers": [
+    47096,
+    9295,
+    1472
+   ],
+   "assets": [
+    "avatar"
+   ],
+   "ev": [
+    {
+     "op": "stars",
+     "t": 4.995
+    },
+    {
+     "op": "ring",
+     "t": 7.42
+    },
+    {
+     "op": "rate",
+     "t": 8.195
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s3_0",
+   "type": "steps",
+   "t0": 9.452,
+   "t1": 11.655,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "Study | inspect the original | search | Build | an agent writes your version | code | Check | compare it with the original | check | Ready | open it, play it, refine it | play",
+   "numbers": [],
+   "assets": [],
+   "ev": [],
+   "real": false
+  },
+  {
+   "id": "s4_0",
+   "type": "shot",
+   "t0": 11.655,
+   "t1": 16.121,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "site | *1* · Study | real screenshot · project README",
+   "numbers": [],
+   "assets": [
+    "site"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 12.5953
+    },
+    {
+     "op": "cursor",
+     "t": 13.9453
+    },
+    {
+     "op": "ring",
+     "t": 13.9453
+    },
+    {
+     "op": "zoom",
+     "t": 14.6203
+    },
+    {
+     "op": "cursor",
+     "t": 14.6203
+    },
+    {
+     "op": "zoom",
+     "t": 15.2703
+    },
+    {
+     "op": "cursor",
+     "t": 15.2703
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s5_0",
+   "type": "shot",
+   "t0": 16.121,
+   "t1": 21.349,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "make | *2* · Build | real screenshot · project README",
+   "numbers": [],
+   "assets": [
+    "make"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 17.231
+    },
+    {
+     "op": "cursor",
+     "t": 17.631
+    },
+    {
+     "op": "ring",
+     "t": 17.631
+    },
+    {
+     "op": "zoom",
+     "t": 19.981
+    },
+    {
+     "op": "cursor",
+     "t": 20.506
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s6_0",
+   "type": "checklist",
+   "t0": 21.349,
+   "t1": 26.237,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "STEP 3 · CHECK  (illustrated) | Layout and spacing | Fonts and colours | Menus and buttons | How alike",
+   "numbers": [
+    93
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "meter",
+     "t": 22.259400000000003
+    },
+    {
+     "op": "check",
+     "t": 23.4344,
+     "i": 0
+    },
+    {
+     "op": "check",
+     "t": 24.259400000000003,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s7_0",
+   "type": "shot",
+   "t0": 26.237,
+   "t1": 29.371,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "game | *4* · Ready | real screenshot · project README",
+   "numbers": [],
+   "assets": [
+    "game"
+   ],
+   "ev": [
+    {
+     "op": "zoom",
+     "t": 27.021700000000003
+    },
+    {
+     "op": "cursor",
+     "t": 27.4967
+    },
+    {
+     "op": "ring",
+     "t": 27.4967
+    },
+    {
+     "op": "zoom",
+     "t": 28.021700000000003
+    },
+    {
+     "op": "cursor",
+     "t": 28.396700000000003
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s8_0",
+   "type": "versus",
+   "t0": 29.371,
+   "t1": 37.683,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "Clean room | accent | default mode | never reads code | only what you see | Deep | muted | opt in | reads code and files | private use",
+   "numbers": [],
+   "assets": [],
+   "ev": [
+    {
+     "op": "li",
+     "t": 29.456000000000003,
+     "i": 0
+    },
+    {
+     "op": "left",
+     "t": 30.231
+    },
+    {
+     "op": "li",
+     "t": 31.356,
+     "i": 1
+    },
+    {
+     "op": "li",
+     "t": 31.631,
+     "i": 1
+    },
+    {
+     "op": "li",
+     "t": 33.7864,
+     "i": 2
+    },
+    {
+     "op": "right",
+     "t": 35.0114
+    },
+    {
+     "op": "ri",
+     "t": 35.0114,
+     "i": 0
+    },
+    {
+     "op": "ri",
+     "t": 35.5614,
+     "i": 1
+    },
+    {
+     "op": "ri",
+     "t": 36.556400000000004,
+     "i": 2
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_0",
+   "type": "hero",
+   "t0": 37.683,
+   "t1": 41.949,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 200
+   },
+   "text": "Runs *anywhere*",
+   "numbers": [
+    110
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 37.683,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9_1",
+   "type": "chips",
+   "t0": 37.683,
+   "t1": 41.949,
+   "rect": {
+    "x": 60,
+    "y": 670,
+    "w": 960,
+    "h": 560
+   },
+   "text": "Mac | laptop | Windows | window | Linux | terminal | FreeBSD | server | Web browser | globe",
+   "numbers": [
+    80
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 38.5277,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 39.002700000000004,
+     "i": 1
+    },
+    {
+     "op": "pop",
+     "t": 39.432700000000004,
+     "i": 2
+    },
+    {
+     "op": "pop",
+     "t": 39.6577,
+     "i": 3
+    },
+    {
+     "op": "pop",
+     "t": 41.0077,
+     "i": 4
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s9b_0",
+   "type": "chart",
+   "t0": 41.949,
+   "t1": 45.587,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "// commits per week · github api | Oct 25 | Nov 1 | Nov 8 | Nov 15 | Nov 22 | Nov 29 | commits",
+   "numbers": [
+    12,
+    472,
+    534,
+    594,
+    194,
+    159,
+    2.2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "grow",
+     "t": 43.0687
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s10_0",
+   "type": "stat",
+   "t0": 45.587,
+   "t1": 49.131,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 640
+   },
+   "text": "// language breakdown · github api | % Rust | ",
+   "numbers": [
+    98.5,
+    1,
+    1.2
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "count",
+     "t": 45.6974
+    }
+   ],
+   "real": true
+  },
+  {
+   "id": "s10_1",
+   "type": "stamp",
+   "t0": 45.587,
+   "t1": 49.131,
+   "rect": {
+    "x": 60,
+    "y": 1050,
+    "w": 960,
+    "h": 240
+   },
+   "text": "APACHE-2.0 | good",
+   "numbers": [
+    3,
+    96
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "slam",
+     "t": 47.7974
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_0",
+   "type": "hero",
+   "t0": 49.131,
+   "t1": 54.169,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 330
+   },
+   "text": "The *catch*",
+   "numbers": [
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 49.131,
+     "i": 0
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_1",
+   "type": "stamp",
+   "t0": 49.131,
+   "t1": 54.169,
+   "rect": {
+    "x": 60,
+    "y": 770,
+    "w": 960,
+    "h": 260
+   },
+   "text": "EARLY ALPHA | accent",
+   "numbers": [
+    -4,
+    120
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "slam",
+     "t": 50.5157
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s11_2",
+   "type": "chips",
+   "t0": 49.131,
+   "t1": 54.169,
+   "rect": {
+    "x": 60,
+    "y": 1050,
+    "w": 960,
+    "h": 240
+   },
+   "text": "your coding agent | bolt | Claude Code | code",
+   "numbers": [
+    52
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "pop",
+     "t": 52.2057,
+     "i": 0
+    },
+    {
+     "op": "pop",
+     "t": 52.8707,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s12_0",
+   "type": "hero",
+   "t0": 54.169,
+   "t1": 56.251,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "Only rebuild what | you're *allowed* to.",
+   "numbers": [
+    100
+   ],
+   "assets": [],
+   "ev": [
+    {
+     "op": "line",
+     "t": 54.169,
+     "i": 0
+    },
+    {
+     "op": "line",
+     "t": 54.829,
+     "i": 1
+    }
+   ],
+   "real": false
+  },
+  {
+   "id": "s13_0",
+   "type": "cta",
+   "t0": 56.251,
+   "t1": 59.709,
+   "rect": {
+    "x": 60,
+    "y": 410,
+    "w": 960,
+    "h": 880
+   },
+   "text": "// your turn | What would you rebuild first? | a snake game",
+   "numbers": [],
+   "assets": [],
+   "ev": [],
+   "real": false
+  }
+ ],
+ "punches": [],
+ "sfx": 53,
+ "unknownBlocks": [],
+ "host": {
+  "plan": [
+   {
+    "t": 0.19,
+    "g": "thumbs",
+    "why": "free"
+   },
+   {
+    "t": 6.75,
+    "g": "wow",
+    "why": "big number"
+   },
+   {
+    "t": 11.6453,
+    "g": "count1",
+    "why": "enumeration"
+   },
+   {
+    "t": 16.111,
+    "g": "count2",
+    "why": "enumeration"
+   },
+   {
+    "t": 21.3394,
+    "g": "count3",
+    "why": "enumeration"
+   },
+   {
+    "t": 26.2267,
+    "g": "count4",
+    "why": "enumeration"
+   },
+   {
+    "t": 31.436,
+    "g": "stop",
+    "why": "warning"
+   },
+   {
+    "t": 36.4864,
+    "g": "explain",
+    "why": "long silence of the hands"
+   },
+   {
+    "t": 43.3487,
+    "g": "wow",
+    "why": "big number"
+   },
+   {
+    "t": 49.1207,
+    "g": "stop",
+    "why": "manual"
+   },
+   {
+    "t": 56.341,
+    "g": "present",
+    "why": "to the viewer"
+   }
+  ],
+  "gestures_per_min": 11.261069119077273,
+  "min_gap": 4.4657,
+  "rest_frac": 0.6029900332225914,
+  "zigzag_per10s": 0,
+  "vmax": 2212.0800473837885,
+  "lip_corr": 0.38882306095416197,
+  "lip_lag": 1,
+  "mouth_open_in_silence": 0.014044943820224719,
+  "mouth_shapes": 18,
+  "look": "kai"
+ }
+}
